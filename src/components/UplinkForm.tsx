@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { initializeApp } from "firebase/app";
 import { getFirestore, collection, addDoc } from "firebase/firestore";
+import { fill } from "@/lib/content/text";
+import { SITE } from "@/lib/site";
+import ui from "@/content/ui.json";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "YOUR_API_KEY",
@@ -23,14 +26,8 @@ try {
   console.error("Firebase Initialization Error.", e);
 }
 
-const SUBJECTS = [
-  { value: "", label: "Choose one" },
-  { value: "enterprise", label: "Industrial software and integration" },
-  { value: "ai", label: "Edge AI and machine learning" },
-  { value: "xr", label: "XR, AR, or digital twins" },
-  { value: "product", label: "A mobile app or SaaS product" },
-  { value: "other", label: "Something else" },
-];
+const T = ui.contactForm;
+const SUBJECTS = T.subjects;
 
 export default function UplinkForm() {
   const [name, setName] = useState("");
@@ -39,6 +36,7 @@ export default function UplinkForm() {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [statusColor, setStatusColor] = useState("var(--on-surface-variant)");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -46,16 +44,17 @@ export default function UplinkForm() {
 
     setIsSending(true);
     setStatusColor("var(--on-surface-variant)");
-    setStatus("Sending...");
+    setFailed(false);
+    setStatus(T.sending);
 
     try {
       if (!db) {
         // No form backend configured for this build: hand the message to the visitor's email app instead.
-        const topic = SUBJECTS.find((s) => s.value === subject)?.label ?? "Project inquiry";
-        const body = `${message}\n\nName: ${name}\nEmail: ${email}`;
-        window.location.href = `mailto:contact@nikared.com?subject=${encodeURIComponent(`Project inquiry: ${topic}`)}&body=${encodeURIComponent(body)}`;
+        const topic = SUBJECTS.find((s) => s.value === subject)?.label ?? T.defaultTopic;
+        const body = fill(T.mailBody, { message, name, email });
+        window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(fill(T.mailSubject, { topic }))}&body=${encodeURIComponent(body)}`;
         setStatusColor("var(--secondary)");
-        setStatus("Opening your email app with your message. If nothing opens, write to contact@nikared.com.");
+        setStatus(fill(T.mailFallback, { email: SITE.email }));
         return;
       }
 
@@ -68,7 +67,7 @@ export default function UplinkForm() {
       });
 
       setStatusColor("var(--secondary)");
-      setStatus("Message sent. We'll be in touch within 24 to 48 hours.");
+      setStatus(T.sent);
       setName("");
       setEmail("");
       setSubject("");
@@ -76,32 +75,29 @@ export default function UplinkForm() {
 
       setTimeout(() => setStatus(""), 5000);
     } catch (error: unknown) {
-      const msg = error instanceof Error ? error.message : "Unknown error";
+      const msg = error instanceof Error ? error.message : T.unknownError;
       console.error("Message send error:", error);
       setStatusColor("var(--on-error-container)");
-      setStatus(`Couldn't send that. ${msg}`);
+      setFailed(true);
+      setStatus(fill(T.failed, { error: msg }));
     } finally {
       setIsSending(false);
     }
   };
 
-  const buttonLabel = isSending
-    ? "Sending..."
-    : status.startsWith("Couldn't")
-    ? "Try again"
-    : "Send message";
+  const buttonLabel = isSending ? T.sending : failed ? T.retry : T.send;
 
   return (
     <form id="uplink-form" onSubmit={handleSubmit} className="flex-col gap-12 mt-12" style={{ maxWidth: "80%" }}>
 
       <div>
         <label htmlFor="access-id" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
-          Name *
+          {T.fields.name.label}
         </label>
         <input
           id="access-id"
           type="text"
-          placeholder="Your name"
+          placeholder={T.fields.name.placeholder}
           required
           value={name}
           onChange={e => setName(e.target.value)}
@@ -111,12 +107,12 @@ export default function UplinkForm() {
 
       <div>
         <label htmlFor="secure-frequency" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
-          Email *
+          {T.fields.email.label}
         </label>
         <input
           id="secure-frequency"
           type="email"
-          placeholder="you@company.com"
+          placeholder={T.fields.email.placeholder}
           required
           value={email}
           onChange={e => setEmail(e.target.value)}
@@ -126,7 +122,7 @@ export default function UplinkForm() {
 
       <div>
         <label htmlFor="mission-type" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
-          What are you looking to build? *
+          {T.fields.subject.label}
         </label>
         <select
           id="mission-type"
@@ -145,11 +141,11 @@ export default function UplinkForm() {
 
       <div>
         <label htmlFor="payload" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
-          Message *
+          {T.fields.message.label}
         </label>
         <textarea
           id="payload"
-          placeholder="A few lines about what you're building"
+          placeholder={T.fields.message.placeholder}
           required
           rows={4}
           value={message}

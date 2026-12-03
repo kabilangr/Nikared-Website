@@ -1,0 +1,13 @@
+{
+  "byline": "By the Nika Red engineering team",
+  "helpLabel": "How we can help",
+  "help": [
+    "This article draws on our {service} work. ",
+    { "label": "See what we deliver", "href": "/services/{slug}" },
+    " or ",
+    { "label": "tell us about your project", "href": "/contact" },
+    "."
+  ],
+  "relatedTitle": { "text": "Keep", "accent": "reading" },
+  "relatedCount": 3
+}

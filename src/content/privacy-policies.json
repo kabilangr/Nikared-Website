@@ -1,0 +1,251 @@
+[
+  {
+    "slug": "alavi",
+    "app": "Alavi: Data meter & firewall (com.nikared.alavi)",
+    "effective": "25 November 2026",
+    "summary": "Alavi does not collect, share or sell any data. Everything it reads stays on your phone. The app does not have Android's internet permission, so it cannot send data anywhere, not even to us. There are no accounts, ads, analytics or crash-reporting services.",
+    "sections": [
+      {
+        "heading": "What Alavi reads on your phone, and why",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alavi only reads information it needs to show your data usage and to block the apps you choose. You can decline any permission. The features that need it then stop working, and the rest of the app keeps working."
+          },
+          {
+            "type": "table",
+            "head": [
+              "Information",
+              "Why Alavi uses it"
+            ],
+            "rows": [
+              [
+                "Per-app network usage (Usage access)",
+                "To show how much mobile data and Wi-Fi each app uses, to show your history, and to check data plans and per-app limits."
+              ],
+              [
+                "Which app is on screen (Usage access)",
+                "Only if you use \"Only block in the background\": the firewall needs to know whether that app is open. Alavi does not keep a record of which apps you open."
+              ],
+              [
+                "List of installed apps",
+                "To show each app's name and icon next to its usage, and to let you choose apps to block or schedule."
+              ],
+              [
+                "SIM card details (slot, name, carrier)",
+                "To show mobile data for each SIM and to apply rules and data plans to a chosen SIM."
+              ],
+              [
+                "Network state",
+                "To know whether you're on Wi-Fi or mobile data, so the right block rules apply."
+              ],
+              [
+                "Battery level and charging state",
+                "For the battery screen, which shows battery use and health on this phone."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "The firewall (VPN service)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alavi's firewall uses Android's VpnService to create a local VPN on your phone. It is not a VPN to a server: traffic never goes to Alavi or anyone else."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Only the apps you choose to block (by rule, data limit or schedule) are routed into the local VPN, and their traffic is dropped there.",
+              "Alavi does not read, inspect, log, change or redirect the contents of any traffic.",
+              "Apps you don't block are not routed through the VPN at all.",
+              "The firewall runs only when you turn it on. Android asks for your consent first, and you can turn it off at any time from the app, the Quick Settings tile or Android's VPN settings."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Where your data is stored",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "Usage history, block rules, limits, schedules, data plans and settings are stored only in the app's private storage on your phone.",
+              "Usage history is kept for up to about two years so you can compare billing cycles. Older entries are deleted automatically.",
+              "Android backup and device-to-device transfer are turned off for Alavi, so this data is not copied to Google Drive or to a new phone.",
+              "To delete everything, clear Alavi's storage in Android Settings, or uninstall the app."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Notifications",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Notifications are created on your phone. They show that the firewall is running, warn you about your data plan, tell you when an app reaches its data limit, and point out unusually high usage. You can turn them off in Alavi's settings or in Android Settings."
+          }
+        ]
+      },
+      {
+        "heading": "Sharing with third parties",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alavi shares no data with anyone. It contains no advertising, analytics, tracking or crash-reporting SDKs, and it has no servers. Google Play may collect information about your download and installation under Google's privacy policy. Alavi has no access to that information."
+          }
+        ]
+      },
+      {
+        "heading": "Children",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alavi is not directed at children and does not knowingly collect information from anyone, including children under 13."
+          }
+        ]
+      },
+      {
+        "heading": "Changes to this policy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "If this policy changes, the new version will be posted on this page with a new effective date. If a future version of Alavi ever needed to handle data differently, this policy would be updated before that version is released."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "puttagam",
+    "app": "Puttagam: App Lock & Vault (com.nikared.applock)",
+    "effective": "1 December 2026",
+    "summary": "Puttagam has no accounts, no servers and no analytics. Your data never leaves your device. We do not collect, sell, share or transmit your personal information, and the app does not use the internet.",
+    "sections": [
+      {
+        "heading": "What stays on your device",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Everything below is created and stored only on your device, and is never sent to us or anyone else."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Your PIN. It is never stored. The app keeps only a cryptographic value derived from it, tied to a key held in the Android Keystore.",
+              "Your vault. Files and photos you add are encrypted with AES-256 before they are saved. Their names and folder structure are encrypted too. A recovery key is shown once at setup; only you hold it. We cannot recover your PIN or files if you lose both your PIN and recovery key.",
+              "Biometric unlock (optional). Fingerprint or face data stays inside Android's biometric system. The app never sees it. It only receives a yes or no result that releases an encryption key protected by the device's hardware-backed Keystore.",
+              "Your settings. The list of apps you chose to lock, schedules, and preferences.",
+              "Intruder photos (optional, off by default). If you turn this on and grant camera access, the app takes a front-camera photo after repeated wrong PIN attempts. Photos are encrypted on your device, shown only after you unlock the app, and you can delete them at any time."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Permissions and why we need them",
+        "blocks": [
+          {
+            "type": "table",
+            "head": [
+              "Permission",
+              "Why"
+            ],
+            "rows": [
+              [
+                "Usage access",
+                "To detect which app is open so the lock screen can appear over apps you chose to lock. The information is used on the spot and is not stored or sent."
+              ],
+              [
+                "Display over other apps",
+                "To show the lock screen on top of a locked app."
+              ],
+              [
+                "Foreground service and notification",
+                "To keep protection running. Android requires a visible notification."
+              ],
+              [
+                "Run at startup",
+                "To restart protection after your phone reboots."
+              ],
+              [
+                "Camera (optional)",
+                "Only for the intruder photo feature."
+              ],
+              [
+                "Biometric",
+                "Only if you choose biometric unlock."
+              ],
+              [
+                "Device administrator (optional)",
+                "Only if you turn on uninstall protection. It stops the app being removed without your PIN. It gives the app no access to your data."
+              ],
+              [
+                "Ignore battery optimisation",
+                "So Android does not stop protection in the background."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "You can withdraw any permission in Android Settings. Some features will stop working."
+          }
+        ]
+      },
+      {
+        "heading": "Calculator disguise",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "If you enable it, the app's icon and name change to \"Calculator\" on your device. Nothing else about how it handles your data changes."
+          }
+        ]
+      },
+      {
+        "heading": "Backups",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The app opts out of Android cloud backup and device-to-device transfer. Your vault and settings are not included in backups. If you move to a new phone, they do not transfer."
+          }
+        ]
+      },
+      {
+        "heading": "Children",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Puttagam is not directed at children under 13, and we do not knowingly collect information from anyone."
+          }
+        ]
+      },
+      {
+        "heading": "Data deletion",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Because we hold none of your data, there is nothing for us to delete. To remove everything the app stores, clear its data in Android Settings or uninstall it. If uninstall protection is on, turn it off in the app first."
+          }
+        ]
+      },
+      {
+        "heading": "Security",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Vault files use AES-256-GCM. Your PIN protects the vault key with a memory-hard key-derivation function. Keys that unlock the app by biometric are held in the Android Keystore. No system is perfectly secure, and we cannot guarantee protection against a device that is compromised or rooted."
+          }
+        ]
+      },
+      {
+        "heading": "Changes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "If this policy changes, we will update the date above and note changes in the app's release notes."
+          }
+        ]
+      }
+    ]
+  }
+]

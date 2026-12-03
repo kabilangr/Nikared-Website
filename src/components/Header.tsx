@@ -4,15 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import ui from "@/content/ui.json";
 
-const navLinks = [
-  { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
-  { label: "Industries", href: "/industries" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+const navLinks = ui.header.links;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,8 +17,8 @@ export default function Header() {
     <>
       <header className="glass-panel">
         <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <img src="/logo.svg" alt="Nika Red" style={{ height: "30px", width: "auto" }} />
-          <span className="label-md" style={{ fontSize: "1rem", color: "var(--text-strong)" }}>Nika Red</span>
+          <img src="/logo.svg" alt={ui.header.logoAlt} style={{ height: "30px", width: "auto" }} />
+          <span className="label-md" style={{ fontSize: "1rem", color: "var(--text-strong)" }}>{ui.header.brand}</span>
         </Link>
 
         <nav className="label-md hidden-mobile">
@@ -59,7 +53,7 @@ export default function Header() {
           <button
             className="hamburger show-mobile"
             onClick={() => setMenuOpen(true)}
-            aria-label="Open navigation"
+            aria-label={ui.header.openMenu}
           >
             <span className="material-symbols-outlined" style={{ fontSize: "1.75rem" }}>menu</span>
           </button>
@@ -73,7 +67,7 @@ export default function Header() {
             <button
               className="hamburger"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close navigation"
+              aria-label={ui.header.closeMenu}
             >
               <span className="material-symbols-outlined" style={{ fontSize: "1.75rem" }}>close</span>
             </button>

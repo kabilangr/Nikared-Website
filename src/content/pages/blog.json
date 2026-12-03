@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Engineering Blog",
+    "description": "Practical articles on SCADA modernization, edge AI, predictive maintenance, digital twins, AR, on-device AI, and payments from the engineers at Nika Red.",
+    "path": "/blog"
+  },
+  "crumb": "Blog",
+  "feed": { "href": "/blog/feed.xml", "label": "Subscribe via RSS" },
+  "hero": {
+    "eyebrow": "Field notes",
+    "title": { "text": "Engineering", "accent": "blog" },
+    "intro": "What we have learned building software for factories, warehouses, and infrastructure, and from shipping our own apps. Practical guidance on industrial integration, edge AI, spatial computing, and product engineering, written by the people who do the work."
+  },
+  "cta": {
+    "title": { "text": "Facing one of these", "accent": "problems", "after": "?" },
+    "body": "If an article describes something you are dealing with, we are happy to talk it through. No sales pitch, just an engineering conversation.",
+    "label": "Talk to an engineer"
+  }
+}

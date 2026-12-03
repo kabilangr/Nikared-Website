@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { fill } from "@/lib/content/text";
+import ui from "@/content/ui.json";
 
 function readTheme(): "light" | "dark" {
   if (typeof document === "undefined") return "dark";
@@ -21,7 +23,7 @@ export default function ThemeToggle() {
     <button
       className="theme-toggle"
       onClick={toggle}
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      aria-label={fill(ui.themeToggle.label, { mode: theme === "light" ? ui.themeToggle.dark : ui.themeToggle.light })}
       suppressHydrationWarning
     >
       <span className="material-symbols-outlined" style={{ fontSize: "1.25rem" }} suppressHydrationWarning>

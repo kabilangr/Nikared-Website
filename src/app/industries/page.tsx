@@ -3,22 +3,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { CtaCard, PageHero } from "@/components/PageBits";
+import { CtaCard, PageHero, SectionHeading, trail } from "@/components/PageBits";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, itemListSchema } from "@/lib/structured-data";
 import { INDUSTRIES } from "@/lib/content/industries";
+import { fill } from "@/lib/content/text";
+import copy from "@/content/pages/industries.json";
 
-export const metadata = pageMetadata({
-  title: "Industries",
-  description:
-    "Nika Red builds industrial software, edge AI, XR, and field apps for manufacturing, logistics and supply chain, energy and infrastructure, and heavy machinery OEMs.",
-  path: "/industries",
-});
+export const metadata = pageMetadata(copy.meta);
 
-const crumbs = [
-  { name: "Home", path: "/" },
-  { name: "Industries", path: "/industries" },
-];
+const crumbs = trail({ name: copy.meta.title, path: copy.meta.path });
 
 export default function Industries() {
   return (
@@ -32,13 +26,7 @@ export default function Industries() {
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero
-          eyebrow="Who we work with"
-          title="Industries we"
-          accent="serve"
-          crumbs={crumbs}
-          intro="Our work is shaped by the constraints of physical operations: machines that cannot stop, sites with weak connectivity, data locked inside equipment, and people who need tools they can trust on a busy shift. These are the sectors where those constraints matter most, and where software that respects them pays for itself."
-        />
+        <PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} intro={copy.hero.intro} crumbs={crumbs} />
 
         <div className="card-grid-2">
           {INDUSTRIES.map((ind, i) => (
@@ -48,9 +36,9 @@ export default function Industries() {
                 <h2 className="card-title" style={{ fontSize: "1.75rem" }}>{ind.name}</h2>
                 <p className="body-md mb-8">{ind.description}</p>
                 <ul className="service-deliverables mb-8">
-                  {ind.useCases.slice(0, 3).map((u) => <li key={u.title}>{u.title}</li>)}
+                  {ind.useCases.slice(0, copy.useCaseCount).map((u) => <li key={u.title}>{u.title}</li>)}
                 </ul>
-                <span className="tech-link label-md">Explore {ind.name.toLowerCase()} →</span>
+                <span className="tech-link label-md">{fill(copy.explore, { name: ind.name.toLowerCase() })}</span>
               </Link>
             </ScrollReveal>
           ))}
@@ -58,15 +46,9 @@ export default function Industries() {
 
         <ScrollReveal>
           <div className="py-20">
-            <h2 className="display-lg mb-12 section-heading-lg" style={{ fontSize: "2.75rem" }}>
-              The same rules, <span className="text-primary italic">every sector</span>
-            </h2>
+            <SectionHeading title={copy.rules.title} />
             <div className="card-grid-3">
-              {[
-                { icon: "visibility", title: "Read before we write", body: "We connect read-only to existing machines and systems first. Production carries on unchanged while we learn how the operation really behaves." },
-                { icon: "monitoring", title: "Baseline before we build", body: "We agree the numbers that matter, such as downtime, accuracy, or time to repair, and record them before anything changes, so results are measured rather than claimed." },
-                { icon: "key", title: "Yours when we leave", body: "Code, infrastructure, and documentation live in your accounts. Your team or another partner can run and extend everything we build." },
-              ].map((r) => (
+              {copy.rules.items.map((r) => (
                 <div key={r.title} className="kinetic-card-low" style={{ padding: "2rem" }}>
                   <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.25rem" }}>{r.icon}</span>
                   <h3 className="card-title">{r.title}</h3>
@@ -77,7 +59,7 @@ export default function Industries() {
           </div>
         </ScrollReveal>
 
-        <CtaCard title="Don't see your" accent="industry" body="If your operation depends on machines, sensors, or people working in complex physical spaces, the same approach applies. Tell us what you run and what is getting in the way." label="Tell us about it" />
+        <CtaCard cta={copy.cta} />
       </section>
 
       <Footer />

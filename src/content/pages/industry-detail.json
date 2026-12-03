@@ -1,0 +1,18 @@
+{
+  "metaTitle": "Software for {name}",
+  "challengesTitle": { "text": "Common", "accent": "challenges" },
+  "useCasesTitle": "What we build for {name}",
+  "startEyebrow": "Where to start",
+  "systemsLabel": "Systems we typically connect to",
+  "systemsAria": "Systems and standards",
+  "measuresTitle": { "text": "What to", "accent": "measure" },
+  "measuresIntro": "Every project should prove its value in numbers the operation already cares about. We agree these with you and record a baseline before anything changes.",
+  "servicesTitle": { "text": "Relevant", "accent": "services" },
+  "faqTitle": { "text": "Common", "accent": "questions" },
+  "postsTitle": { "text": "Further", "accent": "reading" },
+  "postsCount": 3,
+  "cta": {
+    "title": { "text": "Working in", "accent": "{name}", "after": "?" },
+    "body": "Tell us about your operation and the problem you want to solve. We will tell you honestly whether we are the right fit."
+  }
+}

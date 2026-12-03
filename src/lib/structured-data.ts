@@ -28,18 +28,8 @@ export function organizationSchema() {
     description: SITE.description,
     foundingDate: SITE.foundingDate,
     email: SITE.email,
-    slogan: "Industrial Intelligence, Forged in Code",
-    knowsAbout: [
-      "Industrial software engineering",
-      "Edge AI and on-device machine learning",
-      "Computer vision for quality control",
-      "Predictive maintenance",
-      "SCADA and PLC integration",
-      "Digital twins",
-      "Spatial computing and extended reality (XR)",
-      "Legacy system modernization",
-      "Mobile app and SaaS product engineering",
-    ],
+    slogan: SITE.slogan,
+    knowsAbout: SITE.knowsAbout,
     address: {
       "@type": "PostalAddress",
       addressLocality: SITE.locality,
@@ -50,12 +40,12 @@ export function organizationSchema() {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: SITE.email,
-      areaServed: "Worldwide",
-      availableLanguage: ["English"],
+      areaServed: SITE.areaServed,
+      availableLanguage: SITE.languages,
     },
     areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
+      { "@type": "Country", name: SITE.country },
+      { "@type": "Place", name: SITE.areaServed },
     ],
   };
 }
@@ -84,21 +74,15 @@ export function professionalServiceSchema() {
     name: `${SITE.name} | ${SITE.tagline}`,
     url: absUrl("/services"),
     provider: { "@id": ORG_ID },
-    description:
-      "Industrial software, edge AI, XR and spatial computing, and product engineering for manufacturing, logistics, energy, infrastructure, and consumer products.",
+    description: SITE.professionalService.description,
     areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
+      { "@type": "Country", name: SITE.country },
+      { "@type": "Place", name: SITE.areaServed },
     ],
-    serviceType: [
-      "Industrial software development",
-      "Edge AI engineering",
-      "XR and spatial computing",
-      "Product engineering",
-    ],
+    serviceType: SITE.professionalService.serviceTypes,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Core disciplines",
+      name: SITE.professionalService.catalogName,
       itemListElement: services.map((s) => ({
         "@type": "Offer",
         itemOffered: {
@@ -153,8 +137,8 @@ export function serviceSchema(s: { slug: string; name: string; description: stri
     serviceType: s.name,
     provider: { "@id": ORG_ID },
     areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
+      { "@type": "Country", name: SITE.country },
+      { "@type": "Place", name: SITE.areaServed },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -208,9 +192,8 @@ export function blogSchema(posts: PostLike[]) {
     "@type": "Blog",
     "@id": `${absUrl("/blog")}#blog`,
     url: absUrl("/blog"),
-    name: `${SITE.name} Engineering Blog`,
-    description:
-      "Practical articles on industrial software, edge AI, and XR from the engineers at Nika Red.",
+    name: SITE.blog.name,
+    description: SITE.blog.description,
     inLanguage: "en",
     publisher: { "@id": ORG_ID },
     blogPost: posts.map((p) => ({

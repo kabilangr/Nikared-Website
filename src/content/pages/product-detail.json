@@ -1,0 +1,18 @@
+{
+  "comingSoonSuffix": " (coming soon)",
+  "metaTitle": "{name}: {category}{soon}",
+  "allProducts": { "label": "All products", "href": "/products" },
+  "featuresTitle": { "text": "What", "accent": "it does" },
+  "audienceTitle": "Who it is for",
+  "availabilityTitle": "Availability",
+  "plansOn": "Current plans on {host} ↗",
+  "engineeringTitle": "How we built it",
+  "stackTitle": "Built with",
+  "clientLink": { "label": "We build products like this for clients →", "href": "/services/product-engineering" },
+  "othersTitle": "Also from Nika Red",
+  "cta": {
+    "title": { "text": "Building something", "accent": "similar", "after": "?" },
+    "body": "We take products from idea to launch, and we have done it for ourselves. Tell us what you have in mind.",
+    "label": "Talk to us"
+  }
+}

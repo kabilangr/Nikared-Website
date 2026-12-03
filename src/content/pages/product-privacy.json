@@ -1,0 +1,17 @@
+{
+  "crumb": "Privacy policy",
+  "metaTitle": "{name} Privacy Policy",
+  "metaDescription": "How {name} handles your data. It has no account, no analytics, and no servers, and everything it stores stays on your phone.",
+  "title": { "text": "{name}", "accent": "Privacy Policy" },
+  "byline": "{app} · Developer: {developer} · Effective {date}",
+  "summaryLabel": "In short:",
+  "contactTitle": "Contact",
+  "contact": [
+    "Questions about this policy: ",
+    { "label": "{email}", "href": "mailto:{email}", "plain": true },
+    ". This policy covers the {name} app only. For this website, see the ",
+    { "label": "Nika Red privacy policy", "href": "/privacy" },
+    "."
+  ],
+  "back": "← Back to {name}"
+}

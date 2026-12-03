@@ -5,7 +5,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { CtaCard, FaqList, PageHero, PostCard, SectionHeading } from "@/components/PageBits";
+import { CtaCard, FaqList, PageHero, PostCard, SectionHeading, trail } from "@/components/PageBits";
+import { ContentLink } from "@/components/Text";
+import { fill } from "@/lib/content/text";
+import copy from "@/content/pages/service-detail.json";
+import servicesPage from "@/content/pages/services.json";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/structured-data";
 import { SERVICES, getService } from "@/lib/content/services";
@@ -32,12 +36,8 @@ export default async function ServicePage({ params }: Props) {
   const s = getService(slug);
   if (!s) notFound();
 
-  const crumbs = [
-    { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
-    { name: s.name, path: `/services/${s.slug}` },
-  ];
-  const posts = getPostsForService(s.slug).slice(0, 3);
+  const crumbs = trail({ name: servicesPage.meta.title, path: servicesPage.meta.path }, { name: s.name, path: `/services/${s.slug}` });
+  const posts = getPostsForService(s.slug).slice(0, copy.postsCount);
   const industries = INDUSTRIES.filter((i) => i.services.includes(s.slug));
   const others = SERVICES.filter((o) => o.slug !== s.slug);
 
@@ -47,18 +47,18 @@ export default async function ServicePage({ params }: Props) {
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero eyebrow={`${s.number} · ${s.shortName}`} title={s.headline} accent={s.headlineAccent} intro={s.intro} crumbs={crumbs}>
+        <PageHero eyebrow={fill(copy.eyebrow, { number: s.number, name: s.shortName })} title={{ text: s.headline, accent: s.headlineAccent }} intro={s.intro} crumbs={crumbs}>
           <p className="label-sm audience-note">{s.audience}</p>
           <div className="flex gap-4 mt-8 hero-actions">
-            <Link href="/contact" className="btn-primary label-md" style={{ textDecoration: "none" }}>Discuss your project</Link>
-            <Link href="/services" className="btn-secondary label-md" style={{ textDecoration: "none" }}>All services</Link>
+            <ContentLink link={copy.primary} className="btn-primary label-md" style={{ textDecoration: "none" }} />
+            <ContentLink link={copy.secondary} className="btn-secondary label-md" style={{ textDecoration: "none" }} />
           </div>
         </PageHero>
 
         {/* Problems */}
         <ScrollReveal>
           <div className="py-20">
-            <SectionHeading accent="we solve">Problems</SectionHeading>
+            <SectionHeading title={copy.problemsTitle} />
             <div className="card-grid-3">
               {s.problems.map((p) => (
                 <div key={p.title} className="kinetic-card-low hoverable" style={{ padding: "2rem" }}>
@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="kinetic-card tech-accent">
             <div className="flex items-center gap-4 mb-8">
               <span className="material-symbols-outlined text-primary" style={{ fontSize: "2.5rem" }}>{s.icon}</span>
-              <h2 className="label-md text-primary card-heading-lg" style={{ fontSize: "2rem" }}>What we deliver</h2>
+              <h2 className="label-md text-primary card-heading-lg" style={{ fontSize: "2rem" }}>{copy.deliverablesTitle}</h2>
             </div>
             <div className="card-grid-2">
               {s.deliverables.map((d) => (
@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: Props) {
         {/* Approach */}
         <ScrollReveal>
           <div className="py-20">
-            <SectionHeading accent="approach">Our</SectionHeading>
+            <SectionHeading title={copy.approachTitle} />
             <div className="work-grid">
               {s.approach.map((step, i) => (
                 <div key={step.title} className="kinetic-card-low hoverable" style={{ padding: "2rem" }}>
@@ -107,7 +107,7 @@ export default async function ServicePage({ params }: Props) {
         {/* Stack */}
         <ScrollReveal>
           <div className="pb-20">
-            <h2 className="label-sm text-primary mb-4">Technologies we work with</h2>
+            <h2 className="label-sm text-primary mb-4">{copy.stackTitle}</h2>
             <ul className="chip-list">
               {s.stack.map((t) => (
                 <li key={t} className="label-sm ghost-border">{t}</li>
@@ -120,13 +120,13 @@ export default async function ServicePage({ params }: Props) {
         {industries.length > 0 && (
           <ScrollReveal>
             <div className="pb-20">
-              <SectionHeading accent="we serve">Industries</SectionHeading>
+              <SectionHeading title={copy.industriesTitle} />
               <div className="work-grid">
                 {industries.map((ind) => (
                   <Link key={ind.slug} href={`/industries/${ind.slug}`} className="kinetic-card-low hoverable link-card">
                     <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{ind.icon}</span>
                     <h3 className="card-title">{ind.name}</h3>
-                    <span className="tech-link label-md">Learn more →</span>
+                    <span className="tech-link label-md">{copy.industryLink}</span>
                   </Link>
                 ))}
               </div>
@@ -137,7 +137,7 @@ export default async function ServicePage({ params }: Props) {
         {/* FAQ */}
         <ScrollReveal>
           <div className="pb-20">
-            <SectionHeading accent="questions">Frequently asked</SectionHeading>
+            <SectionHeading title={copy.faqTitle} />
             <FaqList faqs={s.faqs} />
           </div>
         </ScrollReveal>
@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: Props) {
         {posts.length > 0 && (
           <ScrollReveal>
             <div className="pb-20">
-              <SectionHeading accent="reading">Further</SectionHeading>
+              <SectionHeading title={copy.postsTitle} />
               <div className="card-grid-3">
                 {posts.map((p) => <PostCard key={p.slug} post={p} />)}
               </div>
@@ -157,7 +157,7 @@ export default async function ServicePage({ params }: Props) {
         {/* Other services */}
         <ScrollReveal>
           <div>
-            <h2 className="label-sm text-primary mb-4">Other disciplines</h2>
+            <h2 className="label-sm text-primary mb-4">{copy.othersTitle}</h2>
             <div className="card-grid-2">
               {others.map((o) => (
                 <Link key={o.slug} href={`/services/${o.slug}`} className="kinetic-card-low hoverable link-card">
@@ -170,7 +170,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </ScrollReveal>
 
-        <CtaCard title="Ready to discuss" accent="your project" body={`Tell us about the problem and the environment. We will tell you how ${s.name.toLowerCase()} could help and what a first phase would look like.`} />
+        <CtaCard cta={{ title: copy.cta.title, body: fill(copy.cta.body, { service: s.name.toLowerCase() }) }} />
       </section>
 
       <Footer />

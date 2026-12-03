@@ -25,10 +25,10 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${esc(SITE.name)} Engineering Blog</title>
+    <title>${esc(SITE.blog.name)}</title>
     <link>${absUrl("/blog")}</link>
     <atom:link href="${SITE_URL}/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Practical articles on industrial software, edge AI, and XR from the engineers at Nika Red.</description>
+    <description>${esc(SITE.blog.description)}</description>
     <language>en</language>
 ${posts[0] ? `    <lastBuildDate>${new Date(`${posts[0].date}T00:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items}
   </channel>

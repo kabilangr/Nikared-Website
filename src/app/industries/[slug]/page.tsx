@@ -5,7 +5,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { CtaCard, FaqList, PageHero, PostCard, SectionHeading } from "@/components/PageBits";
+import { CtaCard, FaqList, PageHero, PostCard, SectionHeading, trail } from "@/components/PageBits";
+import { fill } from "@/lib/content/text";
+import copy from "@/content/pages/industry-detail.json";
+import industriesPage from "@/content/pages/industries.json";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema } from "@/lib/structured-data";
 import { INDUSTRIES, getIndustry } from "@/lib/content/industries";
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ind = getIndustry(slug);
   if (!ind) return {};
-  return pageMetadata({ title: `Software for ${ind.name}`, description: ind.description, path: `/industries/${ind.slug}` });
+  return pageMetadata({ title: fill(copy.metaTitle, { name: ind.name }), description: ind.description, path: `/industries/${ind.slug}` });
 }
 
 export default async function IndustryPage({ params }: Props) {
@@ -32,13 +35,9 @@ export default async function IndustryPage({ params }: Props) {
   const ind = getIndustry(slug);
   if (!ind) notFound();
 
-  const crumbs = [
-    { name: "Home", path: "/" },
-    { name: "Industries", path: "/industries" },
-    { name: ind.name, path: `/industries/${ind.slug}` },
-  ];
+  const crumbs = trail({ name: industriesPage.meta.title, path: industriesPage.meta.path }, { name: ind.name, path: `/industries/${ind.slug}` });
   const services = ind.services.map(getService).filter((s) => s !== undefined);
-  const posts = ind.posts.map(getPost).filter((p) => p !== undefined).slice(0, 3);
+  const posts = ind.posts.map(getPost).filter((p) => p !== undefined).slice(0, copy.postsCount);
 
   return (
     <main style={{ paddingBottom: "100px" }}>
@@ -46,11 +45,11 @@ export default async function IndustryPage({ params }: Props) {
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero eyebrow={ind.name} title={ind.headline} accent={ind.headlineAccent} intro={ind.intro} crumbs={crumbs} />
+        <PageHero eyebrow={ind.name} title={{ text: ind.headline, accent: ind.headlineAccent }} intro={ind.intro} crumbs={crumbs} />
 
         <ScrollReveal>
           <div className="py-20" style={{ paddingTop: 0 }}>
-            <SectionHeading accent="challenges">Common</SectionHeading>
+            <SectionHeading title={copy.challengesTitle} />
             <div className="work-grid">
               {ind.challenges.map((c) => (
                 <div key={c.title} className="kinetic-card-low hoverable" style={{ padding: "2rem" }}>
@@ -64,7 +63,7 @@ export default async function IndustryPage({ params }: Props) {
 
         <ScrollReveal>
           <div className="kinetic-card tech-accent">
-            <h2 className="label-md text-primary card-heading-lg mb-8" style={{ fontSize: "2rem" }}>What we build for {ind.name.toLowerCase()}</h2>
+            <h2 className="label-md text-primary card-heading-lg mb-8" style={{ fontSize: "2rem" }}>{fill(copy.useCasesTitle, { name: ind.name.toLowerCase() })}</h2>
             <div className="card-grid-2">
               {ind.useCases.map((u) => {
                 const svc = getService(u.service);
@@ -84,11 +83,11 @@ export default async function IndustryPage({ params }: Props) {
           <div className="py-20">
             <div className="grid-asymmetric-right" style={{ gap: "3rem", alignItems: "start" }}>
               <div>
-                <p className="label-sm text-primary mb-4">Where to start</p>
+                <p className="label-sm text-primary mb-4">{copy.startEyebrow}</p>
                 <h2 className="display-lg mb-8 section-heading-lg" style={{ fontSize: "2.25rem", lineHeight: 1.15 }}>{ind.firstProject.title}</h2>
                 <p className="body-md mb-8">{ind.firstProject.summary}</p>
-                <p className="label-sm mb-4">Systems we typically connect to</p>
-                <ul className="chip-list" aria-label="Systems and standards">
+                <p className="label-sm mb-4">{copy.systemsLabel}</p>
+                <ul className="chip-list" aria-label={copy.systemsAria}>
                   {ind.systems.map((t) => <li key={t} className="label-sm ghost-border">{t}</li>)}
                 </ul>
               </div>
@@ -106,10 +105,8 @@ export default async function IndustryPage({ params }: Props) {
 
         <ScrollReveal>
           <div style={{ paddingBottom: "var(--spacing-20)" }}>
-            <SectionHeading accent="measure">What to</SectionHeading>
-            <p className="body-md mb-12" style={{ maxWidth: "70ch", marginTop: "-1.5rem" }}>
-              Every project should prove its value in numbers the operation already cares about. We agree these with you and record a baseline before anything changes.
-            </p>
+            <SectionHeading title={copy.measuresTitle} />
+            <p className="body-md mb-12" style={{ maxWidth: "70ch", marginTop: "-1.5rem" }}>{copy.measuresIntro}</p>
             <div className="work-grid">
               {ind.measures.map((m) => (
                 <div key={m.title} className="kinetic-card-low" style={{ padding: "2rem" }}>
@@ -123,7 +120,7 @@ export default async function IndustryPage({ params }: Props) {
 
         <ScrollReveal>
           <div style={{ paddingBottom: "var(--spacing-20)" }}>
-            <SectionHeading accent="services">Relevant</SectionHeading>
+            <SectionHeading title={copy.servicesTitle} />
             <div className="card-grid-2">
               {services.map((s) => (
                 <Link key={s.slug} href={`/services/${s.slug}`} className="kinetic-card-low hoverable link-card">
@@ -138,7 +135,7 @@ export default async function IndustryPage({ params }: Props) {
 
         <ScrollReveal>
           <div style={{ paddingBottom: "var(--spacing-20)" }}>
-            <SectionHeading accent="questions">Common</SectionHeading>
+            <SectionHeading title={copy.faqTitle} />
             <FaqList faqs={ind.faqs} />
           </div>
         </ScrollReveal>
@@ -146,7 +143,7 @@ export default async function IndustryPage({ params }: Props) {
         {posts.length > 0 && (
           <ScrollReveal>
             <div>
-              <SectionHeading accent="reading">Further</SectionHeading>
+              <SectionHeading title={copy.postsTitle} />
               <div className="card-grid-3">
                 {posts.map((p) => <PostCard key={p.slug} post={p} />)}
               </div>
@@ -154,7 +151,7 @@ export default async function IndustryPage({ params }: Props) {
           </ScrollReveal>
         )}
 
-        <CtaCard title="Working in" accent={ind.name.toLowerCase()} body="Tell us about your operation and the problem you want to solve. We will tell you honestly whether we are the right fit." />
+        <CtaCard cta={{ title: { ...copy.cta.title, accent: fill(copy.cta.title.accent, { name: ind.name.toLowerCase() }) }, body: copy.cta.body }} />
       </section>
 
       <Footer />

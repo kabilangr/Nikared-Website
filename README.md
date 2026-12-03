@@ -1,6 +1,6 @@
 # Nika Red website
 
-Source for [nikared.com](https://nikared.com), the website of Nika Red, an engineering studio in Chennai. The site covers our services, industries, products (Valam, Viduthi, Alavi), blog, and contact form.
+Source for [nikared.com](https://nikared.com), the website of Nika Red, an engineering studio in Chennai. The site covers our services, industries, products (Valam, Maligai, Viduthi, Alavi, Puttagam), blog, and contact form.
 
 Built with Next.js 16 (App Router), React 19, and TypeScript. It is exported as a static site and hosted on GitHub Pages.
 
@@ -28,12 +28,14 @@ npm run dev      # http://localhost:3000
 src/
   app/              Routes: home, about, services, industries, products, blog, contact, privacy, terms
                     plus sitemap.ts, robots.ts, manifest.ts, and the blog RSS feed
-  components/       Shared UI (Header, Footer, ThemeToggle, UplinkForm, NeuralCanvas, page building blocks)
+  content/          All site text and data, as JSON (see "Editing content")
+  components/       Shared UI (Header, Footer, ThemeToggle, UplinkForm, NeuralCanvas, page building
+                    blocks, Text for headings and inline links, Legal for policy pages)
   lib/
-    site.ts         Site-wide constants: domain, company details, contact email
+    site.ts         Loads site.json; domain and URL helpers
     metadata.ts     Page metadata helpers
     structured-data.ts  JSON-LD schema builders
-    content/        Page content as typed data: services, industries, products, blog posts
+    content/        Types and helpers for the JSON: lookups, product links, fill() templates
 public/             Static assets: logos, icons, product screenshots, blog covers, CNAME
 scripts/            blog-covers.mjs, the cover art generator
 DESIGN.md           Design system notes: colors, typography, layout rules
@@ -41,11 +43,28 @@ DESIGN.md           Design system notes: colors, typography, layout rules
 
 ## Editing content
 
-Most copy lives in `src/lib/content/`, not in the page files.
+All text and data live in `src/content/` as JSON. Pages and components hold layout only, so you can change copy without touching code, and reuse a component by giving it different JSON.
 
-- **Services, industries, products:** edit the matching file in `src/lib/content/`. Dynamic `[slug]` routes pick up new entries automatically, and so does the sitemap.
-- **Blog posts:** add an entry to `src/lib/content/blog.ts`. Each post needs a cover at `public/blog/covers/<slug>.svg` and `.png`. Add a cover function for the slug in `scripts/blog-covers.mjs`, then run the script.
-- **Company details** (email, address, domain): `src/lib/site.ts`.
+| File | What it holds |
+| --- | --- |
+| `site.json` | Company details, contact info, SEO title and keywords, schema.org facts, sitemap routes |
+| `ui.json` | Text used by shared components: header and footer links, CTA defaults, post cards, product labels, contact form |
+| `pages/<page>.json` | One file per page: its metadata, headings, and copy (`home`, `about`, `services`, `service-detail`, `industries`, `industry-detail`, `products`, `product-detail`, `product-privacy`, `blog`, `blog-post`, `contact`, `privacy`, `terms`) |
+| `products.json` | Every product: copy, features, platforms, store links, privacy policy URL, and its card on the about page |
+| `services.json`, `industries.json` | Service and industry pages. Dynamic `[slug]` routes and the sitemap pick up new entries automatically |
+| `blog.json` | Blog posts as typed blocks. Each post needs a cover at `public/blog/covers/<slug>.svg` and `.png`: add a cover function for the slug in `scripts/blog-covers.mjs`, then run the script |
+| `privacy-policies.json` | Privacy policies hosted here for products without their own site, served at `/products/<slug>/privacy` |
+
+Conventions used across the JSON:
+
+- **Headings** are `{ "text": "Core", "accent": "disciplines" }`. The accent renders in italic brand color. Optional `"after"` adds text after the accent, and `"break": true` puts the accent on its own line.
+- **Links** are `{ "label": "...", "href": "..." }`. Add `"external": true` for other sites (opens a new tab) or `"plain": true` for files such as the RSS feed and `mailto:` links.
+- **Text with inline links** is an array that mixes strings and link objects: `["Read the ", { "label": "terms", "href": "/terms" }, "."]`.
+- **Placeholders** like `{name}` or `{email}` are filled in by the page. Legal pages can use `{legalName}`, `{siteUrl}`, `{email}`, `{locality}`, `{region}`, and `{country}` from `site.json`.
+
+Adding a product is one entry in `products.json`: its page, home and about cards, footer link, sitemap entry, and structured data all follow. If it has no website of its own, add its policy to `privacy-policies.json` and set `"privacy": "/products/<slug>/privacy"`.
+
+Some prose names or counts the products, so it does not update itself. When a product launches or changes status, search `src/content` for an existing product name (for example `grep -rn Alavi src/content`) and update every sentence that lists them, such as the home and services FAQs, the about intro, the products page intro and meta description, and the site description and keywords in `site.json`.
 
 Style rule for site copy: no em dashes.
 

@@ -5,11 +5,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { Breadcrumbs, CtaCard, SectionHeading } from "@/components/PageBits";
-import { PhoneShot, PlatformList, ProductMark, ProductVisual } from "@/components/ProductBits";
+import { Breadcrumbs, CtaCard, SectionHeading, trail } from "@/components/PageBits";
+import { ContentLink } from "@/components/Text";
+import { fill } from "@/lib/content/text";
+import ui from "@/content/ui.json";
+import copy from "@/content/pages/product-detail.json";
+import productsPage from "@/content/pages/products.json";
+import { PhoneShot, PlatformList, PrivacyLink, ProductMark, ProductVisual } from "@/components/ProductBits";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, softwareApplicationSchema } from "@/lib/structured-data";
-import { PRODUCTS, getProduct, productHost } from "@/lib/content/products";
+import { PRODUCTS, getProduct, productHost, productLink } from "@/lib/content/products";
 
 export const dynamicParams = false;
 
@@ -23,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  const soon = p.status === "coming-soon" ? " (coming soon)" : "";
-  return pageMetadata({ title: `${p.name}: ${p.category}${soon}`, description: p.description, path: `/products/${p.slug}` });
+  const soon = p.status === "coming-soon" ? copy.comingSoonSuffix : "";
+  return pageMetadata({ title: fill(copy.metaTitle, { name: p.name, category: p.category, soon }), description: p.description, path: `/products/${p.slug}` });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -32,13 +37,10 @@ export default async function ProductPage({ params }: Props) {
   const p = getProduct(slug);
   if (!p) notFound();
 
-  const crumbs = [
-    { name: "Home", path: "/" },
-    { name: "Products", path: "/products" },
-    { name: p.name, path: `/products/${p.slug}` },
-  ];
+  const crumbs = trail({ name: productsPage.meta.title, path: productsPage.meta.path }, { name: p.name, path: `/products/${p.slug}` });
   const others = PRODUCTS.filter((o) => o.slug !== p.slug);
   const host = productHost(p);
+  const link = productLink(p);
 
   return (
     <main style={{ paddingBottom: "100px" }}>
@@ -56,12 +58,12 @@ export default async function ProductPage({ params }: Props) {
               <p key={para.slice(0, 24)} className="body-md mb-4 product-hero-copy">{para}</p>
             ))}
             <div className="flex gap-4 flex-wrap mt-8 product-actions">
-              {p.url ? (
-                <a href={p.url} target="_blank" rel="noopener" className="btn-primary label-md" style={{ textDecoration: "none" }}>Visit {host} ↗</a>
+              {link ? (
+                <a href={link.href} target="_blank" rel="noopener" className="btn-primary label-md" style={{ textDecoration: "none" }}>{link.label} ↗</a>
               ) : (
-                <Link href="/contact" className="btn-primary label-md" style={{ textDecoration: "none" }}>Ask about early access</Link>
+                <ContentLink link={ui.product.earlyAccess} className="btn-primary label-md" style={{ textDecoration: "none" }} />
               )}
-              <Link href="/products" className="btn-secondary label-md" style={{ textDecoration: "none" }}>All products</Link>
+              <ContentLink link={copy.allProducts} className="btn-secondary label-md" style={{ textDecoration: "none" }} />
             </div>
           </div>
           <ProductVisual product={p} priority />
@@ -69,7 +71,7 @@ export default async function ProductPage({ params }: Props) {
 
         <ScrollReveal>
           <div className="py-20">
-            <SectionHeading accent="it does">What</SectionHeading>
+            <SectionHeading title={copy.featuresTitle} />
             <div className="work-grid">
               {p.features.map((f) => (
                 <div key={f.title} className="kinetic-card-low hoverable" style={{ padding: "1.75rem" }}>
@@ -85,18 +87,21 @@ export default async function ProductPage({ params }: Props) {
         <ScrollReveal>
           <div className="product-split pb-20">
             <div className="kinetic-card-low">
-              <h2 className="label-sm text-primary mb-4">Who it is for</h2>
+              <h2 className="label-sm text-primary mb-4">{copy.audienceTitle}</h2>
               <ul className="service-deliverables">
                 {p.audience.map((a) => <li key={a}>{a}</li>)}
               </ul>
             </div>
             <div className="kinetic-card-low">
-              <h2 className="label-sm text-primary mb-4">Availability</h2>
+              <h2 className="label-sm text-primary mb-4">{copy.availabilityTitle}</h2>
               <PlatformList product={p} />
               <p className="body-md" style={{ marginTop: "1.25rem", fontSize: "0.9375rem" }}>{p.pricing}</p>
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noopener" className="tech-link label-sm" style={{ display: "inline-block", marginTop: "0.75rem" }}>Current plans on {host} ↗</a>
-              )}
+              <p className="label-sm" style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
+                {p.url && (
+                  <a href={p.url} target="_blank" rel="noopener" className="tech-link">{fill(copy.plansOn, { host: host ?? "" })}</a>
+                )}
+                <PrivacyLink product={p} />
+              </p>
             </div>
           </div>
         </ScrollReveal>
@@ -118,7 +123,7 @@ export default async function ProductPage({ params }: Props) {
 
         <ScrollReveal>
           <div className="kinetic-card tech-accent">
-            <h2 className="label-md text-primary card-heading-lg mb-8" style={{ fontSize: "2rem" }}>How we built it</h2>
+            <h2 className="label-md text-primary card-heading-lg mb-8" style={{ fontSize: "2rem" }}>{copy.engineeringTitle}</h2>
             <div className="card-grid-3">
               {p.engineering.map((e) => (
                 <div key={e.title}>
@@ -127,24 +132,24 @@ export default async function ProductPage({ params }: Props) {
                 </div>
               ))}
             </div>
-            <p className="label-sm text-primary" style={{ marginTop: "2.5rem", marginBottom: "1rem" }}>Built with</p>
+            <p className="label-sm text-primary" style={{ marginTop: "2.5rem", marginBottom: "1rem" }}>{copy.stackTitle}</p>
             <ul className="chip-list">
               {p.stack.map((t) => <li key={t} className="label-sm ghost-border">{t}</li>)}
             </ul>
-            <Link href="/services/product-engineering" className="tech-link label-md" style={{ display: "inline-block", marginTop: "2rem" }}>We build products like this for clients →</Link>
+            <ContentLink link={copy.clientLink} className="tech-link label-md" style={{ display: "inline-block", marginTop: "2rem" }} />
           </div>
         </ScrollReveal>
 
         {others.length > 0 && (
           <ScrollReveal>
             <div style={{ marginTop: "var(--spacing-20)" }}>
-              <h2 className="label-sm text-primary mb-4">Also from Nika Red</h2>
+              <h2 className="label-sm text-primary mb-4">{copy.othersTitle}</h2>
               <div className="card-grid-2">
                 {others.map((o) => (
                   <Link key={o.slug} href={`/products/${o.slug}`} className="kinetic-card-low hoverable link-card">
                     <ProductMark product={o} size={48} />
                     <p className="body-md" style={{ marginTop: "1rem" }}>{o.summary}</p>
-                    <span className="tech-link label-md">About {o.name} →</span>
+                    <span className="tech-link label-md">{fill(ui.product.aboutLink, { name: o.name })}</span>
                   </Link>
                 ))}
               </div>
@@ -152,7 +157,7 @@ export default async function ProductPage({ params }: Props) {
           </ScrollReveal>
         )}
 
-        <CtaCard title="Building something" accent="similar" body="We take products from idea to launch, and we have done it for ourselves. Tell us what you have in mind." label="Talk to us" />
+        <CtaCard cta={copy.cta} />
       </section>
 
       <Footer />

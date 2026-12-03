@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { CtaCard, FaqList, PageHero, SectionHeading } from "@/components/PageBits";
+import { CtaCard, FaqList, PageHero, SectionHeading, trail } from "@/components/PageBits";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -12,44 +12,12 @@ import {
   professionalServiceSchema,
 } from "@/lib/structured-data";
 import { SERVICES } from "@/lib/content/services";
+import { fill } from "@/lib/content/text";
+import copy from "@/content/pages/services.json";
 
-export const metadata = pageMetadata({
-  title: "Services",
-  description:
-    "Industrial software, edge AI, XR and spatial computing, and product engineering. Four disciplines from one Chennai studio, from factory floor integration to app launch.",
-  path: "/services",
-  keywords: ["industrial software development", "edge AI services", "industrial XR", "SCADA integration", "digital twin development", "mobile app development"],
-});
+export const metadata = pageMetadata(copy.meta);
 
-const FAQS = [
-  {
-    question: "Do you integrate with legacy SCADA systems?",
-    answer:
-      "Yes. Much of our industrial software work is legacy modernization: reading data from older SCADA, PLC, and historian systems and connecting it to modern applications, without disrupting production.",
-  },
-  {
-    question: "How is edge AI different from cloud AI?",
-    answer:
-      "Edge AI runs on hardware next to the machine, such as an industrial PC or smart camera. Decisions arrive in milliseconds, keep working when the network drops, and production data stays on site.",
-  },
-  {
-    question: "Which XR devices do you build for?",
-    answer:
-      "Meta Quest, Apple Vision Pro, mobile AR on iOS and Android, and existing Microsoft HoloLens 2 fleets. For many field tasks a rugged tablet is the most practical choice.",
-  },
-  {
-    question: "Do you build apps outside industry?",
-    answer:
-      "Yes. Our Product Engineering team builds mobile apps and SaaS platforms, including our own products Valam and Viduthi.",
-  },
-];
-
-const STEPS = [
-  { n: "01", label: "Discovery", body: "We learn the environment, the people, and the constraints: existing systems, hardware, connectivity, and what success looks like." },
-  { n: "02", label: "Architecture", body: "We design for real conditions, such as sensor drift, network gaps, device limits, and privacy rules, before writing production code." },
-  { n: "03", label: "Build", body: "Short iterations with working software at every step, tested where it will actually run." },
-  { n: "04", label: "Handover", body: "You receive the code, infrastructure, and documentation, and keep full control. No lock-in." },
-];
+const crumbs = trail({ name: copy.meta.title, path: copy.meta.path });
 
 export default function Services() {
   return (
@@ -58,26 +26,14 @@ export default function Services() {
         data={[
           professionalServiceSchema(),
           itemListSchema(SERVICES.map((s) => ({ name: s.name, path: `/services/${s.slug}` }))),
-          faqSchema(FAQS),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
-          ]),
+          faqSchema(copy.faqs),
+          breadcrumbSchema(crumbs),
         ]}
       />
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero
-          eyebrow="What we build"
-          title="Four disciplines,"
-          accent="one team"
-          crumbs={[
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
-          ]}
-          intro="We build software for the physical world and the people who work in it: integration for factory floors, AI that runs at the edge, spatial tools for complex equipment, and the apps and platforms that bring it all to users. One team covers the whole stack, so nothing gets lost between vendors."
-        />
+        <PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} intro={copy.hero.intro} crumbs={crumbs} />
 
         <div className="flex-col gap-12">
           {SERVICES.map((s, i) => (
@@ -93,10 +49,10 @@ export default function Services() {
                   </h2>
                   <p className="body-md mb-4" style={{ fontSize: "1.0625rem" }}>{s.description}</p>
                   <p className="audience-note" style={{ marginTop: 0, marginBottom: "2rem" }}>{s.audience}</p>
-                  <Link href={`/services/${s.slug}`} className="btn-secondary label-md" style={{ textDecoration: "none" }}>Explore {s.shortName}</Link>
+                  <Link href={`/services/${s.slug}`} className="btn-secondary label-md" style={{ textDecoration: "none" }}>{fill(copy.explore, { name: s.shortName })}</Link>
                 </div>
                 <div className="kinetic-card-low service-row-side">
-                  <p className="label-sm mb-4">What we deliver</p>
+                  <p className="label-sm mb-4">{copy.deliverablesLabel}</p>
                   <ul className="service-deliverables">
                     {s.deliverables.map((d) => <li key={d.title}>{d.title}</li>)}
                   </ul>
@@ -108,12 +64,12 @@ export default function Services() {
 
         <ScrollReveal>
           <div className="py-20">
-            <SectionHeading accent="work">How we</SectionHeading>
+            <SectionHeading title={copy.steps.title} />
             <div className="work-grid">
-              {STEPS.map((step) => (
-                <div key={step.n} className="kinetic-card-low hoverable" style={{ padding: "2rem" }}>
-                  <p className="label-sm mb-4">{step.n}</p>
-                  <h3 className="card-title">{step.label}</h3>
+              {copy.steps.items.map((step, i) => (
+                <div key={step.title} className="kinetic-card-low hoverable" style={{ padding: "2rem" }}>
+                  <p className="label-sm mb-4">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="card-title">{step.title}</h3>
                   <p className="body-md" style={{ fontSize: "0.9375rem" }}>{step.body}</p>
                 </div>
               ))}
@@ -123,8 +79,8 @@ export default function Services() {
 
         <ScrollReveal>
           <div className="pb-20">
-            <SectionHeading accent="questions">Frequently asked</SectionHeading>
-            <FaqList faqs={FAQS} />
+            <SectionHeading title={copy.faqTitle} />
+            <FaqList faqs={copy.faqs} />
           </div>
         </ScrollReveal>
 

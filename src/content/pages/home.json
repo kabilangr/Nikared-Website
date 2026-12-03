@@ -1,0 +1,107 @@
+{
+  "faqs": [
+    {
+      "question": "What does Nika Red build?",
+      "answer": "Nika Red is a Chennai engineering studio with four disciplines: industrial software and integration, edge AI and machine learning, XR and spatial computing, and product engineering for mobile apps and SaaS. We also build and run our own products: Valam, Maligai, Viduthi, and Alavi."
+    },
+    {
+      "question": "Where is Nika Red located and who do you work with?",
+      "answer": "We are based in Chennai, India, and work with manufacturers, logistics operators, and energy and infrastructure companies worldwide. Engagements typically start with a discovery call to understand your operational environment and integration constraints."
+    },
+    {
+      "question": "Do you build on-premise and edge solutions, not just cloud?",
+      "answer": "Yes. We design for cloud, on-premise, and edge deployment. Much of our AI work runs on-device so that quality control and predictive maintenance keep working even when connectivity is unreliable, and your operational data stays under your control."
+    },
+    {
+      "question": "What products has Nika Red built?",
+      "answer": "Valam is a private personal finance app with an AI coach that runs on the phone. Maligai is its companion grocery list and budget app, with price comparison across shops and delivery apps. Viduthi is a platform for finding verified hostels and PGs in India, with management software and Android apps for residents and owners. Alavi is a data usage meter and firewall for Android. All four are on Google Play, and all are designed, built, and operated by Nika Red. A fifth, Puttagam, an app lock and encrypted vault for Android, is coming soon."
+    },
+    {
+      "question": "How quickly will you respond to a project inquiry?",
+      "answer": "A Nika Red engineer typically responds to new project inquiries within 24 to 48 hours. Reach us at contact@nikared.com or through the contact form."
+    }
+  ],
+  "hero": {
+    "chip": "Based in Chennai, building worldwide",
+    "title": { "text": "Industrial Intelligence,", "accent": "Forged in Code", "break": true },
+    "intro": "Nika Red is a Chennai engineering studio. We connect factory floors to the business, put AI on the machines that need it, and give technicians spatial tools for complex equipment. We also design, ship, and run our own products.",
+    "primary": { "label": "Start a project", "href": "/contact" },
+    "secondary": { "label": "Explore services", "href": "/services" },
+    "logoAlt": "Nika Red Engineering Studio Logo"
+  },
+  "products": {
+    "title": { "text": "Proof of work: products we", "accent": "build and run" },
+    "all": { "label": "All products →", "href": "/products" }
+  },
+  "disciplines": {
+    "title": { "text": "Core", "accent": "disciplines" },
+    "items": [
+      {
+        "number": "01",
+        "icon": "terminal",
+        "title": "Connected operations",
+        "body": "MES, ERP, and SCADA integration that gets live machine data to the people planning the work, added alongside the systems you already run without stopping production.",
+        "link": { "label": "Industrial software engineering →", "href": "/services/industrial-software" },
+        "tags": ["System architecture", "Legacy modernization"]
+      },
+      {
+        "number": "02",
+        "icon": "psychology",
+        "title": "Edge intelligence",
+        "body": "Vision inspection at line speed and anomaly detection that flags degrading equipment before it stops the line, running on hardware next to the machine.",
+        "link": { "label": "Edge AI and machine learning →", "href": "/services/edge-ai" }
+      },
+      {
+        "icon": "view_in_ar",
+        "title": "Augmented workforce",
+        "body": "AR work instructions, digital twins, and VR training that help technicians learn and service complex equipment safely.",
+        "link": { "label": "XR and spatial computing →", "href": "/services/xr-spatial-computing" }
+      },
+      {
+        "icon": "rocket_launch",
+        "title": "Product engineering",
+        "body": "Mobile apps and SaaS platforms from idea to launch, built by the team that ships and runs Valam, Maligai, Viduthi, and Alavi.",
+        "link": { "label": "Product engineering →", "href": "/services/product-engineering" }
+      }
+    ]
+  },
+  "industries": {
+    "title": { "text": "Industries we", "accent": "serve" },
+    "items": [
+      { "icon": "factory", "href": "/industries/manufacturing", "title": "Manufacturing", "body": "Custom industrial software and edge AI for quality control, predictive maintenance, and real-time SCADA integration on the factory floor." },
+      { "icon": "local_shipping", "href": "/industries/logistics", "title": "Logistics & Supply Chain", "body": "Equipment-to-WMS integration, vision at the dock, and warehouse digital twins for distribution and supply chain operations." },
+      { "icon": "bolt", "href": "/industries/energy-infrastructure", "title": "Energy & Infrastructure", "body": "Remote monitoring that survives weak links, anomaly detection on telemetry, and digital twins for distributed critical assets." }
+    ],
+    "all": { "label": "All industries →", "href": "/industries" }
+  },
+  "overview": {
+    "eyebrow": "WHO WE ARE",
+    "title": { "text": "A software studio for the", "accent": "physical world" },
+    "paragraphs": [
+      "Nika Red is a Chennai-based engineering studio building the software that heavy industry runs on. We partner with manufacturers, logistics operators, and energy and infrastructure companies to design custom industrial software, deploy edge AI where the cloud can't reach, and bring spatial computing to the factory floor. We apply the same discipline to our own products, Valam, Maligai, Viduthi, and Alavi, which we design, ship, and operate ourselves.",
+      "Unlike generalist agencies, every system we ship is built for the constraints of real hardware: PLCs and sensors, intermittent connectivity, and environments where a few milliseconds of latency decides whether a line keeps moving. From legacy SCADA modernization to on-device computer vision for quality control, we engineer software with the same precision as the machines it runs alongside."
+    ],
+    "points": [
+      { "icon": "precision_manufacturing", "title": "Built for uptime", "body": "Store-and-forward at the edge, read-only rollouts beside live systems, and a rollback plan for every change, so a dropped network costs latency, not data." },
+      { "icon": "hub", "title": "Edge-first AI", "body": "On-device inference for predictive maintenance and quality control, with no cloud dependency and full data control." },
+      { "icon": "handshake", "title": "No lock-in", "body": "You keep full operational control after launch. We build systems your team can own and run." }
+    ]
+  },
+  "blog": {
+    "title": { "text": "From the", "accent": "blog" },
+    "all": { "label": "All articles →", "href": "/blog" },
+    "count": 3
+  },
+  "faqTitle": { "text": "Common", "accent": "questions" },
+  "contact": {
+    "title": { "text": "Let's", "accent": "talk" },
+    "body": "Tell us what you're building. A Nika Red engineer will get back to you.",
+    "locationLabel": "Location",
+    "emailLabel": "Email",
+    "meta": [
+      { "label": "Response time", "value": "{responseTime}" },
+      { "label": "Timezone", "value": "{timezone}" },
+      { "label": "Preferred channel", "value": "Email" }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "About",
+    "description": "Nika Red is a Chennai engineering studio building industrial software, edge AI, XR, and mobile products, and the team that ships and runs its own apps: Valam, Maligai, Viduthi, and Alavi.",
+    "path": "/about"
+  },
+  "hero": {
+    "eyebrow": "Chennai, India",
+    "title": { "text": "An engineering studio", "accent": "built for the physical world", "break": true },
+    "intro": "Nika Red designs and builds software that has to work outside the office: on production lines, at remote sites, and on the phones people carry every day. We do it for manufacturers, logistics operators, infrastructure owners, and equipment makers, and we do it for ourselves, with four products we ship and run from Chennai, all live on Google Play, and a fifth on the way.",
+    "image": { "src": "/chennai_node_1775043257682.png", "alt": "Abstract network map centred on Chennai" }
+  },
+  "mission": {
+    "eyebrow": "Our mission",
+    "title": { "text": "Make the software around machines, money, and people", "accent": "as dependable", "after": " as the things it runs." },
+    "body": "A crashed dashboard in an office is an annoyance. A missed defect, a lost sensor reading, or a rent payment recorded twice is a real cost to a real person. We build for the second kind of environment, where software is judged by whether it keeps working on an ordinary shift, not by how it looks in a demo."
+  },
+  "capabilities": {
+    "engineering": {
+      "title": "Engineering-led",
+      "icon": "neurology",
+      "body": "Engineers lead every engagement, from the first conversation to handover. Technology choices are made on evidence: we prototype on your data and your hardware before committing, and we adopt new tools such as on-device language models or spatial computing only when they hold up in real use.",
+      "facts": [
+        { "label": "Founded", "value": "{foundingDate}" },
+        { "label": "Base", "value": "Chennai, IN" },
+        { "label": "Company", "value": "{companyName}" }
+      ]
+    },
+    "hardware": {
+      "title": "Built for hardware",
+      "icon": "developer_board",
+      "body": "We design around the real physical layer: PLCs, sensors, gateways, cameras, and phones. Every system is tested where it will actually run, with network drops, sensor drift, and device limits treated as normal conditions, not edge cases.",
+      "footer": "Factory floors · Field sites · Phones in people's pockets"
+    },
+    "disciplines": {
+      "count": "4",
+      "label": "Core disciplines",
+      "links": [
+        { "label": "Industrial software", "href": "/services/industrial-software" },
+        { "label": "Edge AI", "href": "/services/edge-ai" },
+        { "label": "XR and spatial", "href": "/services/xr-spatial-computing" },
+        { "label": "Product engineering", "href": "/services/product-engineering" }
+      ],
+      "separator": " · ",
+      "body": "The disciplines feed each other. The skills that fit a vision model onto an edge computer are the same ones that put a language model on a phone in Valam. Running Viduthi day to day shows us what billing, payments, and support really demand, and that shapes every platform we build for clients.",
+      "icon": "grid_view"
+    }
+  },
+  "products": {
+    "eyebrow": "WHAT WE RUN OURSELVES",
+    "title": { "text": "We ship", "accent": "and operate", "after": " our own products" },
+    "intro": "Building products we have to support ourselves keeps us honest about what works. Every lesson about app stores, payments, privacy law, and support queues comes back into client work.",
+    "postLink": "Engineering notes →"
+  },
+  "principles": {
+    "eyebrow": "HOW WE THINK",
+    "title": { "text": "Principles that", "accent": "hold up", "after": " in production" },
+    "items": [
+      { "icon": "memory", "title": "Local first", "body": "Run where the work happens: on the machine, at the site, or on the phone. Operations keep going when the network drops, and sensitive data does not have to leave." },
+      { "icon": "engineering", "title": "Hardware-aware", "body": "Software is designed around the real physical layer, from PLCs and sensors to low-end phones, with drift, outages, and device limits treated as normal conditions." },
+      { "icon": "lock_open", "title": "No lock-in", "body": "Code, infrastructure, and documentation live in your accounts. Your own team, or anyone you choose, can run and extend what we build." },
+      { "icon": "verified", "title": "Privacy by design", "body": "We collect only what a system needs, keep personal data on site or on the device where possible, and design for India's DPDP Act from the start." }
+    ]
+  },
+  "steps": {
+    "eyebrow": "WORKING TOGETHER",
+    "title": { "text": "How an engagement", "accent": "works" },
+    "items": [
+      { "title": "Understand", "body": "We start on the floor or with your users: walking the line, reading the old system, or testing the current app. The output is a short written plan with the problem, the measure of success, and the risks." },
+      { "title": "Prove", "body": "We build the smallest version that answers the question on real data and real hardware, usually read-only and alongside what you already run. You see working software within weeks, not a slide deck." },
+      { "title": "Harden and roll out", "body": "Security, monitoring, updates, and edge cases come next, followed by a staged rollout with a tested way back at every step." },
+      { "title": "Hand over", "body": "You receive the code, infrastructure, and documentation, and your team is trained to run it. We stay on for support if you want us to." }
+    ]
+  },
+  "audience": {
+    "heading": "Who we work with",
+    "items": [
+      [{ "label": "Manufacturing", "href": "/industries/manufacturing" }, ": inline inspection, condition monitoring, and PLC to MES integration"],
+      [{ "label": "Logistics and supply chain", "href": "/industries/logistics" }, ": equipment to WMS integration, vision at the dock, and floor apps"],
+      [{ "label": "Energy and infrastructure", "href": "/industries/energy-infrastructure" }, ": remote monitoring, alarm reduction, and crew training"],
+      [{ "label": "Heavy machinery and OEMs", "href": "/industries/heavy-machinery" }, ": connected fleets, on-machine diagnostics, and service tools"],
+      [{ "label": "Founders and product teams", "href": "/services/product-engineering" }, ": mobile apps, SaaS platforms, and on-device AI"]
+    ],
+    "title": { "text": "Based in Chennai,", "accent": "building worldwide" },
+    "paragraphs": [
+      "Chennai is one of India's largest centres for automotive, electronics, and heavy engineering, and home to a deep pool of software talent. Working from here puts us close to the kind of operations we build for, and we work with clients across India and abroad.",
+      "Whether you are modernizing a decades-old SCADA system, putting a vision model on a production line, or launching an app that has to handle real money and real personal data, the first step is the same: a conversation with an engineer about what you run and what is getting in the way."
+    ],
+    "link": { "label": "Start a conversation →", "href": "/contact" }
+  },
+  "cta": {
+    "title": { "text": "Have a problem worth", "accent": "solving", "after": "?" },
+    "body": "Tell us about the operation or product, and we will tell you honestly whether we are the right team for it.",
+    "label": "Talk to an engineer"
+  }
+}

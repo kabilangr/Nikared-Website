@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "Industries",
+    "description": "Nika Red builds industrial software, edge AI, XR, and field apps for manufacturing, logistics and supply chain, energy and infrastructure, and heavy machinery OEMs.",
+    "path": "/industries"
+  },
+  "hero": {
+    "eyebrow": "Who we work with",
+    "title": { "text": "Industries we", "accent": "serve" },
+    "intro": "Our work is shaped by the constraints of physical operations: machines that cannot stop, sites with weak connectivity, data locked inside equipment, and people who need tools they can trust on a busy shift. These are the sectors where those constraints matter most, and where software that respects them pays for itself."
+  },
+  "explore": "Explore {name} →",
+  "useCaseCount": 3,
+  "rules": {
+    "title": { "text": "The same rules,", "accent": "every sector" },
+    "items": [
+      { "icon": "visibility", "title": "Read before we write", "body": "We connect read-only to existing machines and systems first. Production carries on unchanged while we learn how the operation really behaves." },
+      { "icon": "monitoring", "title": "Baseline before we build", "body": "We agree the numbers that matter, such as downtime, accuracy, or time to repair, and record them before anything changes, so results are measured rather than claimed." },
+      { "icon": "key", "title": "Yours when we leave", "body": "Code, infrastructure, and documentation live in your accounts. Your team or another partner can run and extend everything we build." }
+    ]
+  },
+  "cta": {
+    "title": { "text": "Don't see your", "accent": "industry", "after": "?" },
+    "body": "If your operation depends on machines, sensors, or people working in complex physical spaces, the same approach applies. Tell us what you run and what is getting in the way.",
+    "label": "Tell us about it"
+  }
+}

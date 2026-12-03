@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Services",
+    "description": "Industrial software, edge AI, XR and spatial computing, and product engineering. Four disciplines from one Chennai studio, from factory floor integration to app launch.",
+    "path": "/services",
+    "keywords": ["industrial software development", "edge AI services", "industrial XR", "SCADA integration", "digital twin development", "mobile app development"]
+  },
+  "hero": {
+    "eyebrow": "What we build",
+    "title": { "text": "Four disciplines,", "accent": "one team" },
+    "intro": "We build software for the physical world and the people who work in it: integration for factory floors, AI that runs at the edge, spatial tools for complex equipment, and the apps and platforms that bring it all to users. One team covers the whole stack, so nothing gets lost between vendors."
+  },
+  "explore": "Explore {name}",
+  "deliverablesLabel": "What we deliver",
+  "steps": {
+    "title": { "text": "How we", "accent": "work" },
+    "items": [
+      { "title": "Discovery", "body": "We learn the environment, the people, and the constraints: existing systems, hardware, connectivity, and what success looks like." },
+      { "title": "Architecture", "body": "We design for real conditions, such as sensor drift, network gaps, device limits, and privacy rules, before writing production code." },
+      { "title": "Build", "body": "Short iterations with working software at every step, tested where it will actually run." },
+      { "title": "Handover", "body": "You receive the code, infrastructure, and documentation, and keep full control. No lock-in." }
+    ]
+  },
+  "faqTitle": { "text": "Frequently asked", "accent": "questions" },
+  "faqs": [
+    {
+      "question": "Do you integrate with legacy SCADA systems?",
+      "answer": "Yes. Much of our industrial software work is legacy modernization: reading data from older SCADA, PLC, and historian systems and connecting it to modern applications, without disrupting production."
+    },
+    {
+      "question": "How is edge AI different from cloud AI?",
+      "answer": "Edge AI runs on hardware next to the machine, such as an industrial PC or smart camera. Decisions arrive in milliseconds, keep working when the network drops, and production data stays on site."
+    },
+    {
+      "question": "Which XR devices do you build for?",
+      "answer": "Meta Quest, Apple Vision Pro, mobile AR on iOS and Android, and existing Microsoft HoloLens 2 fleets. For many field tasks a rugged tablet is the most practical choice."
+    },
+    {
+      "question": "Do you build apps outside industry?",
+      "answer": "Yes. Our Product Engineering team builds mobile apps and SaaS platforms, including our own products Valam, Maligai, Viduthi, and Alavi."
+    }
+  ]
+}

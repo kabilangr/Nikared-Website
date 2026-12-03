@@ -1,0 +1,764 @@
+[
+  {
+    "slug": "valam",
+    "name": "Valam",
+    "nativeName": "வளம்",
+    "meaning": "Tamil for prosperity",
+    "status": "live",
+    "url": "https://valam.io/",
+    "category": "Personal finance app",
+    "tagline": "Private by design. Your money, understood.",
+    "description": "Valam is a private personal finance app with an on-device AI money coach. Track spending, cards, loans, EMIs, and goals while your data stays on your phone.",
+    "summary": "A personal finance app that keeps your financial life in an encrypted vault on your phone, with an AI coach named Mathi that runs on the device.",
+    "intro": [
+      "Most money apps work by uploading your transactions to their servers. Valam takes the opposite approach. Accounts, spending, cards, loans, and goals live in an encrypted vault on your phone, and the intelligence that categorizes transactions and answers questions runs on the device as well.",
+      "It is built for how Indian households actually manage money: rupees, EMIs, credit card statement cycles, UPI, chit funds, and money lent to friends and family. Mathi, the built-in coach, can answer questions, log expenses, set reminders, and help plan a debt payoff, without your data leaving the phone. Valam works alongside Maligai, our grocery budget app, with one account and one Plus subscription for both."
+    ],
+    "audience": [
+      "People starting their first salary and building habits",
+      "Households managing shared bills, EMIs, and savings goals",
+      "Freelancers and anyone with irregular income",
+      "Anyone working to pay off credit cards or loans"
+    ],
+    "features": [
+      {
+        "icon": "account_balance_wallet",
+        "title": "Accounts and spending",
+        "body": "Every account in one place, with categories that learn from your corrections and duplicate detection before anything is saved."
+      },
+      {
+        "icon": "credit_card",
+        "title": "Credit cards",
+        "body": "Limits, statement dates, interest, and due-date reminders so nothing slips past a billing cycle."
+      },
+      {
+        "icon": "trending_down",
+        "title": "Loans and EMIs",
+        "body": "Payoff plans using the avalanche or snowball method, with a clear view of what each loan really costs."
+      },
+      {
+        "icon": "psychology",
+        "title": "Mathi, the AI coach",
+        "body": "Ask, log, remind, and plan in plain language. Mathi runs on the device and works with your own data."
+      },
+      {
+        "icon": "savings",
+        "title": "Goals and wealth",
+        "body": "Savings goals, net worth with history, investments, and chit funds tracked together."
+      },
+      {
+        "icon": "group",
+        "title": "Friends and family",
+        "body": "Track IOUs and money you hold for others. Valam Plus adds group splits and trips with friends, and the Family plan shares Plus and a family budget with up to five more people."
+      },
+      {
+        "icon": "notifications_active",
+        "title": "One calendar, smart alerts",
+        "body": "Bills, EMIs, and statement dates on one calendar, with detectors that flag unusual activity."
+      },
+      {
+        "icon": "upload_file",
+        "title": "Easy import",
+        "body": "Bring in bank statements as CSV, OFX, or QFX files, with presets for major Indian banks, or attach a PDF or photo of a statement and ask Mathi about your spending habits."
+      }
+    ],
+    "engineering": [
+      {
+        "title": "A hardware-protected vault",
+        "body": "A random 256-bit master key is sealed by the iPhone Secure Enclave or Android Keystore and released only after Face ID, fingerprint, or the phone PIN. The database, attachments, and chat history are encrypted, and keys are wiped whenever the app locks."
+      },
+      {
+        "title": "A language model on the phone",
+        "body": "Mathi runs a compact, fine-tuned language model on the device. A topic guard keeps it to money, and every number it says is checked against the finance engine before it is shown."
+      },
+      {
+        "title": "No backend by default",
+        "body": "No account, no analytics, and no server holding your data. Network access is limited to model downloads and opt-in Plus features, and the build fails if any other code tries to connect."
+      },
+      {
+        "title": "A tested finance engine",
+        "body": "Loans, cards, goals, forecasting, and 31 problem detectors run in a pure Dart engine, covered by more than 2,600 automated tests, including prompt-injection attacks against the coach."
+      },
+      {
+        "title": "Encrypted backups",
+        "body": "Backups are sealed with a key derived from your password using Argon2id, so a backup file is useless without it. Plus users can sync encrypted copies through their own cloud storage."
+      },
+      {
+        "title": "Native where it matters",
+        "body": "One Flutter codebase for Android and iPhone, with Kotlin and Swift for hardware key storage, biometrics, and home screen widgets."
+      }
+    ],
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Swift",
+      "Encrypted SQLite",
+      "libsodium",
+      "On-device LLM (LiteRT)",
+      "Riverpod",
+      "Firebase (Plus only)"
+    ],
+    "platforms": [
+      {
+        "label": "Android (Google Play)",
+        "status": "Live",
+        "href": "https://play.google.com/store/apps/details?id=app.valam.finance"
+      },
+      {
+        "label": "iPhone (App Store)",
+        "status": "Coming soon"
+      }
+    ],
+    "pricing": "Free to start with no sign-up. Valam Plus adds unlimited Mathi conversations, encrypted sync, and shared groups, and also unlocks Plus in Maligai. A Family plan covers up to six people.",
+    "privacy": "https://valam.io/privacy-policy/",
+    "logo": "/products/valam-logo.png",
+    "logoAlt": "Valam app icon",
+    "hero": {
+      "src": "/products/valam-home.jpg",
+      "alt": "Valam home screen showing net worth, assets, and liabilities",
+      "width": 414,
+      "height": 900,
+      "kind": "phone"
+    },
+    "gallery": [
+      {
+        "src": "/products/valam-plan.jpg",
+        "alt": "Valam plan screen",
+        "width": 414,
+        "height": 900
+      },
+      {
+        "src": "/products/valam-loans.jpg",
+        "alt": "Valam loans and EMI screen",
+        "width": 414,
+        "height": 900
+      }
+    ],
+    "accent": "#22c55e",
+    "schema": {
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Android",
+      "offers": {
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    "studio": {
+      "kind": "Personal finance app",
+      "body": "A private money app with an AI coach, Mathi, that runs a fine-tuned language model on the phone. There is no account and no backend holding user data by default.",
+      "facts": [
+        "256-bit vault key sealed by the Secure Enclave or Android Keystore",
+        "Every number the coach says is checked against a tested finance engine",
+        "More than 2,600 automated tests, including prompt-injection attacks"
+      ],
+      "post": "/blog/on-device-llm-in-a-private-finance-app"
+    }
+  },
+  {
+    "slug": "maligai",
+    "name": "Maligai",
+    "nativeName": "மளிகை",
+    "meaning": "Tamil for groceries",
+    "status": "live",
+    "category": "Grocery budget app",
+    "tagline": "Groceries on budget: the list, the shop, and the month.",
+    "description": "Maligai is a grocery list and monthly grocery budget app in English and Tamil. Compare prices across shops and apps with fees included. Encrypted on your phone.",
+    "summary": "A grocery list and budget app, companion to Valam, that compares prices across shops and delivery apps with fees included and keeps everything encrypted on your phone.",
+    "intro": [
+      "Groceries are the one budget line almost every Indian household spends on every week, and the one that drifts most quietly. Maligai keeps it in view: a list you can type the way you talk, a checklist for the shop, and a monthly grocery budget split into envelopes for vegetables, dairy, rice and staples, snacks, and household items.",
+      "It compares unit prices across local shops and delivery apps with delivery, handling, and small-cart fees counted, learns how often you buy each item, and tells you what is running out this week. Mathi, the coach from Valam, answers questions about the budget and the list in English, Tamil, or Tanglish. Maligai is free with no account, and signing in with a Valam account syncs it with Valam."
+    ],
+    "audience": [
+      "Households that want a monthly grocery budget they can actually keep",
+      "Anyone splitting the weekly shop between a local kirana and delivery apps",
+      "Families who share one list and want it ticked off on every phone",
+      "Valam users who want groceries tracked in the same place as the rest of their money"
+    ],
+    "features": [
+      {
+        "icon": "checklist",
+        "title": "Lists in your words",
+        "body": "Type \"2kg thakkali\", \"milk 6 x 500ml\", or the same in Tamil script. Weekly, monthly, and festival lists are grouped by category with an estimated total before you leave home."
+      },
+      {
+        "icon": "shopping_cart",
+        "title": "In-shop checklist",
+        "body": "Big tick boxes, the price you actually paid, and a warning before the trip takes you over budget."
+      },
+      {
+        "icon": "account_balance_wallet",
+        "title": "Monthly envelopes",
+        "body": "Split the month's grocery budget into envelopes and see today's safe-to-spend, a seven-day strip, and which envelope is running ahead."
+      },
+      {
+        "icon": "price_check",
+        "title": "Prices with fees included",
+        "body": "Unit prices per shop and app, the cheapest single store for the whole list, and the best two-store split once delivery and small-cart fees are counted."
+      },
+      {
+        "icon": "event_repeat",
+        "title": "Knows what is running out",
+        "body": "Maligai learns how often you buy each item and lists what is due this week, with alerts when a price drops to your target."
+      },
+      {
+        "icon": "psychology",
+        "title": "Mathi, your grocery coach",
+        "body": "Ask what is left in the budget, what is running out, or where the list is cheapest, by typing or speaking. Mathi proposes changes and you confirm each one."
+      },
+      {
+        "icon": "family_restroom",
+        "title": "Family lists",
+        "body": "With Valam's Family plan, share lists that tick off on everyone's phone and see the family's grocery envelopes for the month."
+      },
+      {
+        "icon": "hourglass_top",
+        "title": "Wishlist with a cooling-off timer",
+        "body": "Wait before you buy and see how much waiting has saved. It is the same wishlist you see in Valam."
+      }
+    ],
+    "engineering": [
+      {
+        "title": "Encrypted on the phone",
+        "body": "Everything lives in one encrypted SQLite database whose key is wrapped by the Secure Enclave on iPhone or the Android Keystore. The app refuses to open a database without encryption rather than write plain data."
+      },
+      {
+        "title": "One account and one sync with Valam",
+        "body": "Maligai reuses Valam's vault and sync engine unchanged. A synced copy is sealed with your recovery key before it leaves the phone, in your own iCloud or Google Drive or on Valam's server, and nobody else can read it."
+      },
+      {
+        "title": "A parser that speaks Tamil and English",
+        "body": "A pure Dart engine handles units, a bilingual catalogue, and a quick-add parser for phrases like \"ரெண்டு கிலோ தக்காளி\", along with prices, fees, forecasts, and budgets."
+      },
+      {
+        "title": "Numbers you can trust",
+        "body": "Mathi answers from your own data, and every number is checked against it with Valam's number checker before it is shown. Any answer that fails the check falls back to rules that cannot invent figures."
+      },
+      {
+        "title": "Family data sealed end to end",
+        "body": "Family lists and shared grocery totals are encrypted for the family's members only. Totals are shared one per category, never items or shops."
+      },
+      {
+        "title": "Tested across both apps",
+        "body": "More than 150 automated tests cover the engine, Mathi, and the app, plus a compatibility suite that runs Maligai against Valam's real sync engine."
+      }
+    ],
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Encrypted SQLite",
+      "libsodium",
+      "Secure Enclave and Android Keystore",
+      "Riverpod",
+      "Firebase Auth",
+      "RevenueCat",
+      "On-device speech recognition"
+    ],
+    "platforms": [
+      {
+        "label": "Android 11 and later (Google Play)",
+        "status": "Live",
+        "href": "https://play.google.com/store/apps/details?id=app.valam.maligai"
+      },
+      {
+        "label": "iPhone (App Store)",
+        "status": "Coming soon"
+      }
+    ],
+    "pricing": "Free with no account, no ads, and no tracking. Valam Plus adds sync with Valam and family lists, and one subscription covers both apps.",
+    "privacy": "https://valam.io/privacy-policy/",
+    "logo": "/products/maligai-icon.png",
+    "logoAlt": "Maligai app icon",
+    "hero": {
+      "src": "/products/maligai-home.jpg",
+      "alt": "Maligai home screen showing grocery budget left for the month, safe to spend today, and items due this week",
+      "width": 414,
+      "height": 736,
+      "kind": "phone"
+    },
+    "gallery": [
+      {
+        "src": "/products/maligai-list.jpg",
+        "alt": "Maligai grocery list grouped by category with an estimated total",
+        "width": 414,
+        "height": 736
+      },
+      {
+        "src": "/products/maligai-prices.jpg",
+        "alt": "Maligai price comparison across shops and delivery apps",
+        "width": 414,
+        "height": 736
+      }
+    ],
+    "accent": "#f5a524",
+    "schema": {
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Android",
+      "offers": {
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    "studio": {
+      "kind": "Grocery budget app",
+      "body": "A grocery list and monthly budget app in English and Tamil, companion to Valam. It compares prices across shops and delivery apps with fees counted, and syncs with Valam on one account.",
+      "facts": [
+        "Encrypted on the phone with a key held by its secure hardware",
+        "Reuses Valam's vault and sync engine, sealed with the user's recovery key",
+        "Mathi answers in English, Tamil, or Tanglish, and every number is checked"
+      ]
+    }
+  },
+  {
+    "slug": "viduthi",
+    "name": "Viduthi",
+    "nativeName": "விடுதி",
+    "meaning": "Tamil for hostel",
+    "status": "live",
+    "url": "https://viduthi.in/",
+    "category": "Hostel and PG platform",
+    "tagline": "Find a hostel you can trust. Run it without the paperwork.",
+    "description": "Viduthi lists verified hostels and PGs with live free beds and prices, and gives owners software for bed boards, resident KYC, rent collection, and electricity split.",
+    "summary": "A two-sided platform: verified hostel and PG listings with live free beds for residents, and the management software owners use to run them.",
+    "intro": [
+      "Finding a hostel or PG in India usually means phone calls, outdated listings, and surprises about deposits. Running one usually means paper registers, rent reminders over the phone, and arguments about the electricity bill. Viduthi addresses both sides.",
+      "Residents search verified hostels by city, budget, sharing, and facilities, see free beds live, and know the rent and deposit upfront. Owners get a live bed board, resident KYC, invoices and payment links, a fair electricity split, and privacy tools built for India's DPDP Act. Viduthi charges hostels, not residents.",
+      "Both sides now have Android apps on Google Play. Residents use Viduthi to find a hostel, join one with its invite code, finish KYC, and pay rent. Owners and staff use Viduthi Owner to review KYC, register walk-ins, record cash and UPI at the desk, and check the daily cash report from their phone."
+    ],
+    "audience": [
+      "Students and working professionals looking for a hostel or PG",
+      "Hostel and PG owners who want to stop running the desk on paper",
+      "Co-living operators managing several properties"
+    ],
+    "features": [
+      {
+        "icon": "verified",
+        "title": "Verified listings",
+        "body": "Owners apply with their hostel documents and every hostel is approved by the Viduthi team before it is listed, with rent and deposit shown upfront."
+      },
+      {
+        "icon": "bed",
+        "title": "Free beds, live",
+        "body": "Availability comes straight from the owner's bed board, so what residents see is what is actually free."
+      },
+      {
+        "icon": "dashboard",
+        "title": "Live bed board",
+        "body": "Owners see every room and bed at a glance and register walk-ins in minutes."
+      },
+      {
+        "icon": "badge",
+        "title": "KYC that holds up",
+        "body": "Phone-verified sign-in and resident ID collection, with a clear record for every stay."
+      },
+      {
+        "icon": "payments",
+        "title": "Rent without chasing",
+        "body": "Invoices, payment links by SMS, receipts, and a daily cash report. Residents pay by UPI, card, or net banking."
+      },
+      {
+        "icon": "electric_bolt",
+        "title": "Fair electricity split",
+        "body": "Shared electricity costs divided by the days each resident actually stayed."
+      },
+      {
+        "icon": "shield_lock",
+        "title": "Privacy built in",
+        "body": "Consent, data requests, and breach notices designed for the Digital Personal Data Protection Act, 2023."
+      },
+      {
+        "icon": "receipt_long",
+        "title": "Records that move with you",
+        "body": "Residents keep their receipts and deposit history when they move to another hostel."
+      }
+    ],
+    "engineering": [
+      {
+        "title": "One source of truth",
+        "body": "The public listing, the resident app, and the owner desk all read from the same bed board, so availability never drifts."
+      },
+      {
+        "title": "Isolated data for every hostel",
+        "body": "Owners apply with their hostel's documents and the Viduthi team approves each one. Every approved hostel then runs on its own isolated data."
+      },
+      {
+        "title": "Payments that reconcile",
+        "body": "Razorpay payment links with webhook handling and idempotent recording, alongside cash and UPI at the desk, all landing in one daily cash report."
+      },
+      {
+        "title": "A billing engine you can trust",
+        "body": "Proration, partial months, and electricity split by days stayed, tested down to rounding, row locks, and concurrent payments."
+      },
+      {
+        "title": "Privacy by design",
+        "body": "Phone-verified resident KYC, documents in private storage behind short-lived links, per-hostel retention and purge, and crash and usage reports only after a resident opts in."
+      },
+      {
+        "title": "Serverless on AWS",
+        "body": "A TypeScript API on AWS Lambda with Aurora Serverless PostgreSQL, so costs follow usage while the platform grows city by city."
+      }
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "AWS Lambda",
+      "Aurora Serverless",
+      "Amazon S3",
+      "Firebase Phone Auth",
+      "Razorpay",
+      "Flutter"
+    ],
+    "platforms": [
+      {
+        "label": "Search on viduthi.in",
+        "status": "Live",
+        "href": "https://viduthi.in/"
+      },
+      {
+        "label": "Owner software (web)",
+        "status": "Live",
+        "href": "https://app.viduthi.in/"
+      },
+      {
+        "label": "Viduthi resident app (Google Play)",
+        "status": "Live",
+        "href": "https://play.google.com/store/apps/details?id=in.viduthi.app"
+      },
+      {
+        "label": "Viduthi Owner app (Google Play)",
+        "status": "Live",
+        "href": "https://play.google.com/store/apps/details?id=in.viduthi.app.owner"
+      },
+      {
+        "label": "Resident and owner apps for iPhone",
+        "status": "Coming soon"
+      }
+    ],
+    "pricing": "Free for residents. Owner plans are billed monthly by bed count, with the first 14 days free.",
+    "privacy": "https://app.viduthi.in/privacy",
+    "logo": "/products/viduthi-icon.svg",
+    "logoAlt": "Viduthi app icon",
+    "hero": {
+      "src": "/products/viduthi-hero.svg",
+      "alt": "Illustration of residents outside a verified hostel",
+      "width": 800,
+      "height": 600,
+      "kind": "illustration"
+    },
+    "gallery": [
+      {
+        "src": "/products/viduthi-owner.svg",
+        "alt": "Illustration of a hostel owner using the Viduthi bed board",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "accent": "#e8601c",
+    "schema": {
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android",
+      "offers": {
+        "lowPrice": "499",
+        "priceCurrency": "INR"
+      }
+    },
+    "studio": {
+      "kind": "Hostel and PG platform",
+      "body": "Verified hostel listings for residents and management software for owners: a live bed board, resident KYC, invoices, and rent collection.",
+      "facts": [
+        "Public listings, Android apps, and the owner desk share one bed board",
+        "Razorpay payments recorded idempotently, with cash and UPI in the same daily report",
+        "Consent and data requests designed for India's DPDP Act, 2023"
+      ],
+      "post": "/blog/payments-that-reconcile"
+    }
+  },
+  {
+    "slug": "alavi",
+    "name": "Alavi",
+    "nativeName": "அளவி",
+    "meaning": "Tamil for meter, the instrument that measures",
+    "status": "live",
+    "category": "Data usage meter and firewall",
+    "tagline": "Measure your data. Block the apps that waste it.",
+    "description": "Alavi shows how much mobile data and Wi-Fi every Android app uses, per SIM and per day, and blocks the ones that waste it. Free, and nothing leaves your phone.",
+    "summary": "An Android app that shows where your mobile data and Wi-Fi go, app by app and SIM by SIM, with an on-device firewall to cut off the apps that waste it.",
+    "intro": [
+      "Data plans in India are counted in gigabytes per day, and most people find out an app has been eating theirs only when the pack runs out. Alavi shows exactly where mobile data and Wi-Fi go, for every app including background and system apps, and on dual-SIM phones it splits usage by SIM card.",
+      "When you find an app that wastes data, you can block it on mobile data, Wi-Fi, or one SIM, cut it off after a daily limit, schedule it off at night, or let it connect only while it is open. Alavi does not even request Android's internet permission, so nothing it measures can leave the phone. It is free on Google Play."
+    ],
+    "audience": [
+      "Anyone on a daily or monthly data pack who keeps running out early",
+      "Dual-SIM users who want to know which SIM is carrying the load",
+      "Parents and students who want social apps off at night",
+      "People who run a hotspot or metered Wi-Fi and need to keep usage in check"
+    ],
+    "features": [
+      {
+        "icon": "data_usage",
+        "title": "Usage for every app",
+        "body": "Mobile data and Wi-Fi for each app, including background and system apps, for today, yesterday, the last 7 days, this month, or your billing cycle."
+      },
+      {
+        "icon": "sim_card",
+        "title": "Per-SIM numbers",
+        "body": "Usage split by SIM card on dual-SIM phones, with a daily chart for the current cycle and history to compare against earlier ones."
+      },
+      {
+        "icon": "speed",
+        "title": "Stay within your plan",
+        "body": "Set a daily or monthly plan for each SIM, see how much is left per day, and get warnings at 50, 80, and 100 percent."
+      },
+      {
+        "icon": "block",
+        "title": "Block any app",
+        "body": "Cut an app off on mobile data, Wi-Fi, or both, or only on one SIM. Blocked apps fail at once instead of hanging on a timeout."
+      },
+      {
+        "icon": "hourglass_bottom",
+        "title": "Limits and schedules",
+        "body": "Block an app automatically after it uses a set amount per day or per cycle, or at set times, such as social apps at night."
+      },
+      {
+        "icon": "visibility_off",
+        "title": "Background only",
+        "body": "Let an app use data while it is on screen and block it the moment you leave, so it cannot sync in the background."
+      },
+      {
+        "icon": "notification_important",
+        "title": "Spike alerts",
+        "body": "Get told when an app suddenly uses far more data than it usually does, before it drains the rest of your pack."
+      },
+      {
+        "icon": "widgets",
+        "title": "Tile and widget",
+        "body": "A Quick Settings tile to switch blocking on and off, and a home screen widget with today's usage against your plan."
+      }
+    ],
+    "engineering": [
+      {
+        "title": "No internet permission",
+        "body": "Alavi does not request Android's internet permission, so it cannot send anything off the phone. There is no account, no analytics, no crash reporting, and no server. Android backup is turned off, so usage history is not copied to the cloud either."
+      },
+      {
+        "title": "A firewall that never leaves the phone",
+        "body": "Blocking uses Android's VPN service to build a local firewall. Only the apps you block are routed into it. Every other app bypasses it entirely, and no traffic is read, logged, or forwarded anywhere."
+      },
+      {
+        "title": "Fail fast, not slow",
+        "body": "Silently dropping packets makes a blocked app wait 30 seconds or more on cached content. Alavi answers blocked TCP connections with a reset and UDP with an ICMP unreachable reply, so the app shows no connection immediately."
+      },
+      {
+        "title": "Honest per-SIM estimates",
+        "body": "Android 10 and later do not report which SIM carried each byte. Alavi rebuilds a timeline of which SIM held mobile data and splits usage from it, and labels the result as an estimate in the app."
+      },
+      {
+        "title": "Tested where it matters",
+        "body": "Packet replies, firewall policy, rule editing, billing-cycle math, and SIM attribution are plain Kotlin, covered by more than 110 unit tests that run on the JVM."
+      },
+      {
+        "title": "Fully native Android",
+        "body": "Kotlin and Jetpack Compose with Material 3, Room for history, WorkManager for background checks, and Hilt for dependency injection. Usage history is kept for about two years so cycles can be compared."
+      }
+    ],
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "Android VpnService",
+      "NetworkStatsManager",
+      "Room",
+      "WorkManager",
+      "DataStore",
+      "Hilt",
+      "Coroutines"
+    ],
+    "platforms": [
+      {
+        "label": "Android 8.0 and later (Google Play)",
+        "status": "Live",
+        "href": "https://play.google.com/store/apps/details?id=com.nikared.alavi"
+      }
+    ],
+    "pricing": "Free, with no account, no ads, no in-app purchases, and no tracking.",
+    "privacy": "/products/alavi/privacy",
+    "logo": "/products/alavi-icon.png",
+    "logoAlt": "Alavi app icon",
+    "hero": {
+      "src": "/products/alavi-home.jpg",
+      "alt": "Alavi home screen showing mobile data, Wi-Fi, a data plan for the current cycle, and the firewall switched on",
+      "width": 414,
+      "height": 736,
+      "kind": "phone"
+    },
+    "gallery": [
+      {
+        "src": "/products/alavi-plan.jpg",
+        "alt": "Alavi plan card and mobile data used per SIM, marked as estimated",
+        "width": 414,
+        "height": 736
+      },
+      {
+        "src": "/products/alavi-block.jpg",
+        "alt": "Alavi app detail screen with switches to block mobile data, block Wi-Fi, or block only in the background",
+        "width": 414,
+        "height": 736
+      }
+    ],
+    "accent": "#3d5fa8",
+    "schema": {
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android",
+      "offers": {
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    "studio": {
+      "kind": "Data meter and firewall",
+      "body": "An Android app that shows how much mobile data and Wi-Fi each app uses, per SIM and per day, and blocks the apps that waste it with a firewall that never leaves the phone.",
+      "facts": [
+        "No internet permission, so nothing it measures can leave the phone",
+        "Only blocked apps are routed through the local VPN; every other app bypasses it",
+        "Blocked connections are refused at once instead of left to time out"
+      ]
+    }
+  },
+  {
+    "slug": "puttagam",
+    "name": "Puttagam",
+    "nativeName": "பூட்டகம்",
+    "meaning": "From the Tamil words for lock and inner place",
+    "status": "coming-soon",
+    "category": "App lock and encrypted vault",
+    "tagline": "Lock your apps. Hide your files. Stay private.",
+    "description": "Puttagam locks the Android apps you choose behind a PIN or fingerprint and keeps photos and files in an encrypted vault. No account, no internet. Coming soon.",
+    "summary": "An Android app lock and encrypted file vault with a decoy PIN, intruder photos, and a calculator disguise, built so that nothing ever leaves the phone.",
+    "intro": [
+      "Phones get handed to friends, children, and colleagues, and most of what is private on them sits one tap away. Puttagam puts a PIN or fingerprint in front of the apps you choose, such as chat, gallery, banking, or settings, and keeps photos, videos, and documents in a vault that is encrypted on the phone, file names included.",
+      "It is built for real pressure as well as curious hands. A decoy PIN opens a believable, empty vault, intruder photos record who tried a wrong PIN, and a calculator disguise hides the app itself. Puttagam has no account, no ads, and no internet access. It is coming soon to Google Play."
+    ],
+    "audience": [
+      "Anyone who shares a phone with family or hands it to others",
+      "People who keep private photos, IDs, or documents on their phone",
+      "Parents who want to keep children out of payment or social apps",
+      "Anyone who wants more privacy than the phone's own lock screen gives"
+    ],
+    "features": [
+      {
+        "icon": "lock",
+        "title": "Lock any app",
+        "body": "Choose the apps to protect. When someone opens one, Puttagam asks for your PIN or fingerprint first, and relocks every time, after the screen turns off, or after a delay."
+      },
+      {
+        "icon": "folder_special",
+        "title": "Encrypted vault",
+        "body": "Import photos, videos, and files into folders encrypted with AES-256, file names included, and give any folder its own extra PIN."
+      },
+      {
+        "icon": "theater_comedy",
+        "title": "Decoy PIN",
+        "body": "A second PIN opens a separate, empty vault, so your real files stay hidden if someone forces you to unlock."
+      },
+      {
+        "icon": "photo_camera_front",
+        "title": "Intruder photos",
+        "body": "Optionally take a silent front-camera photo after repeated wrong PINs. Photos are encrypted and only you can see them."
+      },
+      {
+        "icon": "calculate",
+        "title": "Calculator disguise",
+        "body": "Turn the icon and name into a working calculator. Type your PIN and press equals to get in."
+      },
+      {
+        "icon": "schedule",
+        "title": "Schedules and profiles",
+        "body": "Lock apps only at set times, such as at night or on weekdays, and switch between saved profiles like Work, Home, and Night."
+      },
+      {
+        "icon": "dialpad",
+        "title": "Hard to shoulder-surf",
+        "body": "A shuffled keypad, wrong-PIN delays that grow with each attempt, and screenshots blocked inside the app by default."
+      },
+      {
+        "icon": "key",
+        "title": "Recovery key",
+        "body": "Reset a forgotten PIN with the recovery key shown once at setup. Without the PIN or the key, nobody can open the vault, including us."
+      }
+    ],
+    "engineering": [
+      {
+        "title": "A native lock screen",
+        "body": "A Kotlin foreground service notices when a locked app opens and shows a native lock screen over it, with boot restart and one shared wrong-attempt counter across every app."
+      },
+      {
+        "title": "A layered key hierarchy",
+        "body": "The vault key is wrapped by a key derived from your PIN and, separately, by the recovery key. Biometric unlock releases a key held in the Android Keystore after the system fingerprint prompt."
+      },
+      {
+        "title": "Streaming encryption",
+        "body": "Files are encrypted in chunks with AES-256-GCM, so large videos import without loading into memory. Tampered or truncated files are rejected rather than opened."
+      },
+      {
+        "title": "A decoy that cannot leak",
+        "body": "In a decoy session every setting change stays in memory and every native call that would touch the real setup is skipped. The real PIN, recovery key, and biometric key cannot be reached."
+      },
+      {
+        "title": "No internet, no backup",
+        "body": "There is no account, server, or analytics, and the app opts out of Android cloud backup, so neither the vault nor the settings are copied off the phone."
+      },
+      {
+        "title": "Tested on the cryptography",
+        "body": "Unit tests cover tampering, truncation, wrong keys and PINs, recovery, vault round trips, the lock schedule, and the decoy session's isolation."
+      }
+    ],
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Android Keystore",
+      "AES-256-GCM",
+      "Foreground service",
+      "Camera2",
+      "Device admin"
+    ],
+    "platforms": [
+      {
+        "label": "Android (Google Play)",
+        "status": "Coming soon"
+      }
+    ],
+    "pricing": "No account, no ads, and no internet access. Pricing will be confirmed at launch.",
+    "privacy": "/products/puttagam/privacy",
+    "logo": "/products/puttagam-icon.png",
+    "logoAlt": "Puttagam app icon",
+    "hero": {
+      "src": "/products/puttagam-feature.jpg",
+      "alt": "Puttagam padlock logo with the line Lock apps. Hide files. Stay private.",
+      "width": 1024,
+      "height": 500,
+      "kind": "illustration"
+    },
+    "gallery": [],
+    "accent": "#1f6feb",
+    "schema": {
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Android"
+    },
+    "studio": {
+      "kind": "App lock and vault, coming soon",
+      "body": "An Android app lock and encrypted file vault, with a decoy PIN, intruder photos, and a calculator disguise. It has no account and no internet access.",
+      "facts": [
+        "A native lock screen over locked apps, run by a Kotlin foreground service",
+        "Files encrypted in chunks with AES-256-GCM, file names included",
+        "A decoy session that cannot reach the real PIN, recovery key, or vault"
+      ]
+    }
+  }
+]

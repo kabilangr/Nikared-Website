@@ -1,12 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ScrollReveal from "./ScrollReveal";
+import { RichText, TitleText } from "./Text";
 import { formatDate, postCover, type Post } from "@/lib/content/blog";
+import { fill, type CtaCopy, type Faq, type Rich, type Title } from "@/lib/content/text";
+import ui from "@/content/ui.json";
+
+export type Crumb = { name: string; path: string };
 
 /** Visible breadcrumb trail. Pair with breadcrumbSchema() for JSON-LD. */
-export function Breadcrumbs({ crumbs }: { crumbs: { name: string; path: string }[] }) {
+export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="breadcrumbs label-sm">
+    <nav aria-label={ui.breadcrumbs.ariaLabel} className="breadcrumbs label-sm">
       <ol>
         {crumbs.map((c, i) => (
           <li key={c.path}>
@@ -22,67 +27,69 @@ export function Breadcrumbs({ crumbs }: { crumbs: { name: string; path: string }
   );
 }
 
+/** Builds a breadcrumb trail that starts at Home. */
+export function trail(...rest: Crumb[]): Crumb[] {
+  return [{ name: ui.breadcrumbs.home, path: "/" }, ...rest];
+}
+
+/** Small accent line and label above a page title. */
+export function Eyebrow({ children, className = "mb-8" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`flex gap-4 items-center ${className}`}>
+      <div className="line-accent"></div>
+      <div className="label-sm text-primary">{children}</div>
+    </div>
+  );
+}
+
 export function PageHero({
   eyebrow,
   title,
-  accent,
   intro,
   crumbs,
   children,
 }: {
   eyebrow: string;
-  title: ReactNode;
-  accent?: ReactNode;
-  intro?: ReactNode;
-  crumbs?: { name: string; path: string }[];
+  title: Title;
+  intro?: Rich;
+  crumbs?: Crumb[];
   children?: ReactNode;
 }) {
   return (
     <ScrollReveal>
       <div className="mb-12">
         {crumbs && <Breadcrumbs crumbs={crumbs} />}
-        <div className="flex gap-4 mb-8 items-center">
-          <div className="line-accent"></div>
-          <div className="label-sm text-primary">{eyebrow}</div>
-        </div>
+        <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="display-lg mb-8 page-title">
-          {title} {accent && <span className="text-primary italic">{accent}</span>}
+          <TitleText title={title} />
         </h1>
-        {intro && <p className="body-md lead-text">{intro}</p>}
+        {intro && <p className="body-md lead-text"><RichText value={intro} /></p>}
         {children}
       </div>
     </ScrollReveal>
   );
 }
 
-export function CtaCard({
-  title = "Ready to",
-  accent = "get started",
-  body = "Describe your operational environment and we'll identify where Nika Red can deliver the most impact.",
-  label = "Start a project",
-}: {
-  title?: string;
-  accent?: string;
-  body?: string;
-  label?: string;
-}) {
+/** Closing call to action. Any field left out falls back to the site default in ui.json. */
+export function CtaCard({ cta }: { cta?: Partial<CtaCopy> }) {
+  const c = { ...ui.cta, ...cta };
   return (
     <ScrollReveal>
       <div className="kinetic-card tech-accent hoverable cta-card" style={{ textAlign: "center", padding: "var(--spacing-20)", marginTop: "var(--spacing-20)" }}>
         <h2 className="display-lg mb-8 section-heading-lg" style={{ fontSize: "2.75rem" }}>
-          {title} <span className="text-primary italic">{accent}</span>?
+          <TitleText title={c.title} />
         </h2>
-        <p className="body-md mb-12" style={{ maxWidth: "520px", margin: "0 auto var(--spacing-12)" }}>{body}</p>
-        <Link href="/contact" className="btn-primary label-md" style={{ textDecoration: "none" }}>{label}</Link>
+        <p className="body-md mb-12" style={{ maxWidth: "520px", margin: "0 auto var(--spacing-12)" }}>{c.body}</p>
+        <Link href={c.href ?? ui.cta.href} className="btn-primary label-md" style={{ textDecoration: "none" }}>{c.label}</Link>
       </div>
     </ScrollReveal>
   );
 }
 
-export function SectionHeading({ children, accent }: { children: ReactNode; accent?: ReactNode }) {
+export function SectionHeading({ title }: { title: Title }) {
   return (
     <h2 className="display-lg mb-12 section-heading-lg" style={{ fontSize: "2.75rem" }}>
-      {children} {accent && <span className="text-primary italic">{accent}</span>}
+      <TitleText title={title} />
     </h2>
   );
 }
@@ -100,12 +107,12 @@ export function PostCard({ post }: { post: Post }) {
         <Link href={`/blog/${post.slug}`} className="stretched-link">{post.title}</Link>
       </h3>
       <p className="body-md">{post.description}</p>
-      <span className="tech-link label-md post-card-more">Read article · {post.readingMinutes} min</span>
+      <span className="tech-link label-md post-card-more">{fill(ui.post.readMore, { minutes: post.readingMinutes })}</span>
     </article>
   );
 }
 
-export function FaqList({ faqs }: { faqs: { question: string; answer: string }[] }) {
+export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <div className="flex-col gap-4">
       {faqs.map((faq) => (
@@ -115,5 +122,39 @@ export function FaqList({ faqs }: { faqs: { question: string; answer: string }[]
         </div>
       ))}
     </div>
+  );
+}
+
+/** Icon, title, and body card used in grids across the site. */
+export function InfoCard({ card, low = true, hoverable = true, padding = "2rem", iconSize = "2.5rem", bodySize = "0.9375rem", headingStyle }: {
+  card: { title: string; body: string; icon?: string };
+  low?: boolean;
+  hoverable?: boolean;
+  padding?: string;
+  iconSize?: string;
+  bodySize?: string;
+  headingStyle?: "card" | "label";
+}) {
+  return (
+    <div className={`${low ? "kinetic-card-low" : "kinetic-card"}${hoverable ? " hoverable" : ""}`} style={{ padding }}>
+      {card.icon && <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: iconSize }}>{card.icon}</span>}
+      {headingStyle === "label" ? (
+        <h3 className="label-md mb-4" style={{ fontSize: "1.25rem", color: "var(--text-strong)", textTransform: "none" }}>{card.title}</h3>
+      ) : (
+        <h3 className="card-title">{card.title}</h3>
+      )}
+      <p className="body-md" style={{ fontSize: bodySize }}>{card.body}</p>
+    </div>
+  );
+}
+
+/** Body of a legal page: a "Legal" eyebrow, the title, and the last-updated date. */
+export function LegalHeader({ title, updated }: { title: Title; updated: string }) {
+  return (
+    <>
+      <Eyebrow>{ui.legalLabel}</Eyebrow>
+      <h1 className="display-lg mb-4"><TitleText title={title} /></h1>
+      <p className="label-sm mb-12" style={{ color: "var(--on-surface-variant)" }}>{fill(ui.lastUpdated, { date: updated })}</p>
+    </>
   );
 }

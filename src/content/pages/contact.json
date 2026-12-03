@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Contact",
+    "description": "Start a project with Nika Red. Tell us about your industrial software, edge AI, or XR challenge, and a Chennai-based engineer will respond within 24 to 48 hours.",
+    "path": "/contact"
+  },
+  "eyebrow": "Get in touch",
+  "title": { "text": "Let's", "accent": "talk" },
+  "body": "Tell us what you're building and a Nika Red engineer will respond within 24 to 48 hours.",
+  "locationLabel": "Location",
+  "emailLabel": "Email",
+  "timezoneLabel": "Timezone",
+  "details": [
+    { "label": "Response time", "value": "{responseTime}" },
+    { "label": "Disciplines", "value": "Software · AI · XR · Apps" },
+    { "label": "Deployment model", "value": "Cloud · On-prem · Edge" }
+  ]
+}

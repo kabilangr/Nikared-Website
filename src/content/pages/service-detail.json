@@ -1,0 +1,19 @@
+{
+  "eyebrow": "{number} · {name}",
+  "primary": { "label": "Discuss your project", "href": "/contact" },
+  "secondary": { "label": "All services", "href": "/services" },
+  "problemsTitle": { "text": "Problems", "accent": "we solve" },
+  "deliverablesTitle": "What we deliver",
+  "approachTitle": { "text": "Our", "accent": "approach" },
+  "stackTitle": "Technologies we work with",
+  "industriesTitle": { "text": "Industries", "accent": "we serve" },
+  "industryLink": "Learn more →",
+  "faqTitle": { "text": "Frequently asked", "accent": "questions" },
+  "postsTitle": { "text": "Further", "accent": "reading" },
+  "postsCount": 3,
+  "othersTitle": "Other disciplines",
+  "cta": {
+    "title": { "text": "Ready to discuss", "accent": "your project", "after": "?" },
+    "body": "Tell us about the problem and the environment. We will tell you how {service} could help and what a first phase would look like."
+  }
+}

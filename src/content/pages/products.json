@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Products",
+    "description": "Products by Nika Red: Valam for private finance, Maligai for grocery budgets, Viduthi for hostels, Alavi for mobile data, and Puttagam, an app lock coming soon.",
+    "path": "/products",
+    "keywords": ["Valam", "Maligai", "Viduthi", "Alavi", "grocery budget app", "personal finance app India", "hostel management software", "PG management software", "data usage app Android", "Android firewall app", "Puttagam", "app lock Android"]
+  },
+  "hero": {
+    "eyebrow": "Built and run by Nika Red",
+    "title": { "text": "Our", "accent": "products" },
+    "intro": "Alongside client work, we build and operate products of our own. They keep us honest about what it takes to ship: app store reviews, payments that reconcile, privacy rules, and real users with real problems. Each is named in Tamil and built first for India. Valam, Maligai, Viduthi, and Alavi are live on Google Play, and Puttagam is on its way."
+  },
+  "clients": {
+    "label": "What our products mean for clients",
+    "body": [
+      "The privacy architecture behind Valam and Maligai, the payment, KYC, and real-time availability work behind Viduthi, the low-level Android networking behind Alavi, and the encryption behind Puttagam are the same skills we bring to client projects. ",
+      { "label": "See Product Engineering", "href": "/services/product-engineering" },
+      "."
+    ]
+  },
+  "cta": {
+    "title": { "text": "Have a product", "accent": "idea", "after": "?" },
+    "body": "Tell us what you want to build. We will help you find the smallest version worth launching and build it with you.",
+    "label": "Talk to us"
+  }
+}

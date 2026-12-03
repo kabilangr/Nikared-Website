@@ -1,0 +1,91 @@
+{
+  "header": {
+    "brand": "Nika Red",
+    "logoAlt": "Nika Red",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "links": [
+      { "label": "Services", "href": "/services" },
+      { "label": "Products", "href": "/products" },
+      { "label": "Industries", "href": "/industries" },
+      { "label": "Blog", "href": "/blog" },
+      { "label": "About", "href": "/about" },
+      { "label": "Contact", "href": "/contact" }
+    ]
+  },
+  "themeToggle": { "label": "Switch to {mode} mode", "light": "light", "dark": "dark" },
+  "footer": {
+    "ariaLabel": "Footer",
+    "services": { "heading": "Services", "all": { "label": "All services", "href": "/services" } },
+    "products": { "heading": "Products", "all": { "label": "All products", "href": "/products" } },
+    "industries": { "heading": "Industries" },
+    "company": {
+      "heading": "Company",
+      "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Blog", "href": "/blog" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    },
+    "legal": {
+      "heading": "Legal",
+      "links": [
+        { "label": "Privacy", "href": "/privacy" },
+        { "label": "Terms", "href": "/terms" },
+        { "label": "RSS feed", "href": "/blog/feed.xml", "plain": true }
+      ]
+    },
+    "copyright": "© 2026 Nika Red Private Limited. Industrial software, edge AI, XR, and products, engineered in Chennai."
+  },
+  "breadcrumbs": { "ariaLabel": "Breadcrumb", "home": "Home" },
+  "legalLabel": "Legal",
+  "lastUpdated": "Last updated: {date}",
+  "cta": {
+    "title": { "text": "Ready to", "accent": "get started", "after": "?" },
+    "body": "Describe your operational environment and we'll identify where Nika Red can deliver the most impact.",
+    "label": "Start a project",
+    "href": "/contact"
+  },
+  "post": {
+    "readMore": "Read article · {minutes} min",
+    "readTime": "{minutes} min read",
+    "latest": "Latest",
+    "tagsLabel": "Tags"
+  },
+  "product": {
+    "comingSoon": "Coming soon",
+    "about": "About {name}",
+    "aboutLink": "About {name} →",
+    "visit": "Visit {host}",
+    "googlePlay": "Get it on Google Play",
+    "open": "Open {name}",
+    "earlyAccess": { "label": "Ask about early access", "href": "/contact" },
+    "privacyPolicy": "{name} privacy policy"
+  },
+  "contactForm": {
+    "subjects": [
+      { "value": "", "label": "Choose one" },
+      { "value": "enterprise", "label": "Industrial software and integration" },
+      { "value": "ai", "label": "Edge AI and machine learning" },
+      { "value": "xr", "label": "XR, AR, or digital twins" },
+      { "value": "product", "label": "A mobile app or SaaS product" },
+      { "value": "other", "label": "Something else" }
+    ],
+    "fields": {
+      "name": { "label": "Name *", "placeholder": "Your name" },
+      "email": { "label": "Email *", "placeholder": "you@company.com" },
+      "subject": { "label": "What are you looking to build? *" },
+      "message": { "label": "Message *", "placeholder": "A few lines about what you're building" }
+    },
+    "sending": "Sending...",
+    "send": "Send message",
+    "retry": "Try again",
+    "sent": "Message sent. We'll be in touch within 24 to 48 hours.",
+    "failed": "Couldn't send that. {error}",
+    "unknownError": "Unknown error",
+    "mailFallback": "Opening your email app with your message. If nothing opens, write to {email}.",
+    "mailSubject": "Project inquiry: {topic}",
+    "defaultTopic": "Project inquiry",
+    "mailBody": "{message}\n\nName: {name}\nEmail: {email}"
+  }
+}

@@ -3,12 +3,7 @@ import { SITE, absUrl, routePath } from "./site";
 
 /** Default social image. Next replaces (not merges) nested openGraph objects,
  *  so every page must carry its own images or it ships without og:image. */
-export const OG_IMAGE = {
-  url: "/logo.png",
-  width: 1776,
-  height: 1049,
-  alt: "Nika Red: Industrial Software, Edge AI, and XR Engineering Studio",
-};
+export const OG_IMAGE = SITE.ogImageMeta;
 
 /**
  * Builds per-page Metadata with a self-referencing canonical URL and page-level

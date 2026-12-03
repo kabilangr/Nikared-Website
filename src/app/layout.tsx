@@ -20,42 +20,17 @@ const fraunces = Fraunces({
   axes: ["opsz", "SOFT"],
 });
 
-const OG_IMAGE = {
-  url: "/logo.png",
-  width: 1776,
-  height: 1049,
-  alt: "Nika Red: Industrial Software, Edge AI, and XR Engineering Studio",
-};
+const OG_IMAGE = SITE.ogImageMeta;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nika Red | Industrial Software, Edge AI, and XR Engineering Studio",
-    template: "%s | Nika Red",
+    default: SITE.defaultTitle,
+    template: SITE.titleTemplate,
   },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: [
-    "industrial software studio",
-    "edge AI engineering",
-    "XR development for manufacturing",
-    "SCADA integration",
-    "legacy system modernization",
-    "digital twin development",
-    "predictive maintenance algorithms",
-    "industrial automation software",
-    "computer vision quality control",
-    "spatial computing",
-    "MES ERP integration",
-    "product engineering",
-    "mobile app development",
-    "SaaS development",
-    "Valam",
-    "Viduthi",
-    "Alavi",
-    "Chennai",
-    "India",
-  ],
+  keywords: SITE.keywords,
   authors: [{ name: SITE.legalName, url: SITE_URL }],
   creator: SITE.legalName,
   publisher: SITE.legalName,
@@ -86,13 +61,13 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_US",
     url: `${SITE_URL}/`,
-    title: "Nika Red | Industrial Software, Edge AI, and XR Engineering Studio",
+    title: SITE.defaultTitle,
     description: SITE.description,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nika Red | Industrial Software, Edge AI, and XR Engineering Studio",
+    title: SITE.defaultTitle,
     description: SITE.description,
     images: [OG_IMAGE.url],
   },
@@ -100,8 +75,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#131417" },
+    { media: "(prefers-color-scheme: light)", color: SITE.themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: SITE.themeColors.dark },
   ],
 };
 

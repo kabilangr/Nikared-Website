@@ -4,30 +4,27 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { CtaCard, PageHero, PostCard } from "@/components/PageBits";
+import { CtaCard, PageHero, PostCard, trail } from "@/components/PageBits";
+import { ContentLink } from "@/components/Text";
+import { SITE } from "@/lib/site";
+import { fill } from "@/lib/content/text";
+import ui from "@/content/ui.json";
+import copy from "@/content/pages/blog.json";
 import { pageMetadata } from "@/lib/metadata";
 import { blogSchema, breadcrumbSchema } from "@/lib/structured-data";
 import { formatDate, getAllPosts, postCover } from "@/lib/content/blog";
 
-const base = pageMetadata({
-  title: "Engineering Blog",
-  description:
-    "Practical articles on SCADA modernization, edge AI, predictive maintenance, digital twins, AR, on-device AI, and payments from the engineers at Nika Red.",
-  path: "/blog",
-});
+const base = pageMetadata(copy.meta);
 
 export const metadata: Metadata = {
   ...base,
   alternates: {
     canonical: "/blog/",
-    types: { "application/rss+xml": [{ url: "/blog/feed.xml", title: "Nika Red Engineering Blog" }] },
+    types: { "application/rss+xml": [{ url: copy.feed.href, title: SITE.blog.name }] },
   },
 };
 
-const crumbs = [
-  { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
-];
+const crumbs = trail({ name: copy.crumb, path: copy.meta.path });
 
 export default function Blog() {
   const posts = getAllPosts();
@@ -39,15 +36,9 @@ export default function Blog() {
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero
-          eyebrow="Field notes"
-          title="Engineering"
-          accent="blog"
-          crumbs={crumbs}
-          intro="What we have learned building software for factories, warehouses, and infrastructure, and from shipping our own apps. Practical guidance on industrial integration, edge AI, spatial computing, and product engineering, written by the people who do the work."
-        >
+        <PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} intro={copy.hero.intro} crumbs={crumbs}>
           <p className="label-sm mt-8">
-            <a href="/blog/feed.xml" className="tech-link">Subscribe via RSS</a>
+            <ContentLink link={{ ...copy.feed, plain: true }} />
           </p>
         </PageHero>
 
@@ -57,7 +48,7 @@ export default function Blog() {
               <img className="post-featured-cover" src={postCover(featured.slug).svg} alt={featured.coverAlt} width={1200} height={630} />
               <div className="post-featured-body">
               <div className="post-meta label-sm">
-                <span>Latest</span>
+                <span>{ui.post.latest}</span>
                 <span aria-hidden>·</span>
                 <span>{featured.category}</span>
                 <span aria-hidden>·</span>
@@ -67,7 +58,7 @@ export default function Blog() {
                 <Link href={`/blog/${featured.slug}`} className="stretched-link">{featured.title}</Link>
               </h2>
               <p className="body-md mb-8" style={{ fontSize: "1.0625rem" }}>{featured.description}</p>
-              <span className="tech-link label-md">Read article · {featured.readingMinutes} min</span>
+              <span className="tech-link label-md">{fill(ui.post.readMore, { minutes: featured.readingMinutes })}</span>
               </div>
             </article>
           </ScrollReveal>
@@ -81,7 +72,7 @@ export default function Blog() {
           ))}
         </div>
 
-        <CtaCard title="Facing one of these" accent="problems" body="If an article describes something you are dealing with, we are happy to talk it through. No sales pitch, just an engineering conversation." label="Talk to an engineer" />
+        <CtaCard cta={copy.cta} />
       </section>
 
       <Footer />

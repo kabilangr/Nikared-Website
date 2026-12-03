@@ -1,0 +1,92 @@
+{
+  "name": "Nika Red",
+  "legalName": "NIKA RED PRIVATE LIMITED",
+  "companyName": "Nika Red Private Limited",
+  "url": "https://nikared.com",
+  "logoPath": "/logo.png",
+  "email": "contact@nikared.com",
+  "supportEmail": "support@nikared.com",
+  "foundingDate": "2023",
+  "locality": "Chennai",
+  "region": "Tamil Nadu",
+  "country": "India",
+  "countryCode": "IN",
+  "tagline": "Industrial Software, Edge AI, and XR Engineering Studio",
+  "slogan": "Industrial Intelligence, Forged in Code",
+  "description": "Nika Red is a Chennai engineering studio building industrial software, edge AI, and XR for manufacturing and infrastructure, and the maker of Valam, Maligai, Viduthi, and Alavi.",
+  "defaultTitle": "Nika Red | Industrial Software, Edge AI, and XR Engineering Studio",
+  "titleTemplate": "%s | Nika Red",
+  "ogImage": {
+    "url": "/logo.png",
+    "width": 1776,
+    "height": 1049,
+    "alt": "Nika Red: Industrial Software, Edge AI, and XR Engineering Studio"
+  },
+  "keywords": [
+    "industrial software studio",
+    "edge AI engineering",
+    "XR development for manufacturing",
+    "SCADA integration",
+    "legacy system modernization",
+    "digital twin development",
+    "predictive maintenance algorithms",
+    "industrial automation software",
+    "computer vision quality control",
+    "spatial computing",
+    "MES ERP integration",
+    "product engineering",
+    "mobile app development",
+    "SaaS development",
+    "Valam",
+    "Maligai",
+    "Viduthi",
+    "Alavi",
+    "Puttagam",
+    "Chennai",
+    "India"
+  ],
+  "knowsAbout": [
+    "Industrial software engineering",
+    "Edge AI and on-device machine learning",
+    "Computer vision for quality control",
+    "Predictive maintenance",
+    "SCADA and PLC integration",
+    "Digital twins",
+    "Spatial computing and extended reality (XR)",
+    "Legacy system modernization",
+    "Mobile app and SaaS product engineering"
+  ],
+  "areaServed": "Worldwide",
+  "languages": ["English"],
+  "professionalService": {
+    "description": "Industrial software, edge AI, XR and spatial computing, and product engineering for manufacturing, logistics, energy, infrastructure, and consumer products.",
+    "serviceTypes": ["Industrial software development", "Edge AI engineering", "XR and spatial computing", "Product engineering"],
+    "catalogName": "Core disciplines"
+  },
+  "blog": {
+    "name": "Nika Red Engineering Blog",
+    "description": "Practical articles on industrial software, edge AI, and XR from the engineers at Nika Red."
+  },
+  "contact": {
+    "locationLines": ["Chennai", "India"],
+    "timezone": "IST (UTC+5:30)",
+    "responseTime": "24 to 48 hours"
+  },
+  "manifest": {
+    "backgroundColor": "#131417",
+    "themeColor": "#131417",
+    "categories": ["business", "technology", "productivity"]
+  },
+  "themeColors": { "light": "#ffffff", "dark": "#131417" },
+  "routes": [
+    { "path": "/", "name": "Home", "changeFrequency": "monthly", "priority": 1.0 },
+    { "path": "/services", "name": "Services", "changeFrequency": "monthly", "priority": 0.9 },
+    { "path": "/products", "name": "Products", "changeFrequency": "monthly", "priority": 0.85 },
+    { "path": "/industries", "name": "Industries", "changeFrequency": "monthly", "priority": 0.8 },
+    { "path": "/blog", "name": "Blog", "changeFrequency": "weekly", "priority": 0.8 },
+    { "path": "/about", "name": "About", "changeFrequency": "monthly", "priority": 0.7 },
+    { "path": "/contact", "name": "Contact", "changeFrequency": "monthly", "priority": 0.8 },
+    { "path": "/privacy", "name": "Privacy Policy", "changeFrequency": "yearly", "priority": 0.3 },
+    { "path": "/terms", "name": "Terms of Service", "changeFrequency": "yearly", "priority": 0.3 }
+  ]
+}
