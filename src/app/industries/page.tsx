@@ -38,7 +38,7 @@ export default function Industries() {
                 <ul className="service-deliverables mb-8">
                   {ind.useCases.slice(0, copy.useCaseCount).map((u) => <li key={u.title}>{u.title}</li>)}
                 </ul>
-                <span className="tech-link label-md">{fill(copy.explore, { name: ind.name.toLowerCase() })}</span>
+                <span className="tech-link label-md">{fill(copy.explore, { name: ind.inSentence })}</span>
               </Link>
             </ScrollReveal>
           ))}

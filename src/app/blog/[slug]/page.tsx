@@ -106,7 +106,7 @@ export default async function PostPage({ params }: Props) {
             <aside className="prose-callout prose-service">
               <p className="label-sm text-primary">{copy.helpLabel}</p>
               <p>
-                <RichText value={fillRich(copy.help, { service: service.name.toLowerCase(), slug: service.slug })} />
+                <RichText value={fillRich(copy.help, { service: service.inSentence, slug: service.slug })} />
               </p>
             </aside>
           )}

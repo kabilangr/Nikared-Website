@@ -80,7 +80,7 @@ export default function About() {
       {/* Capability Cards */}
       <ScrollReveal>
         <section className="container py-20">
-          <div className="grid-asymmetric-left" style={{ gap: "1.5rem" }}>
+          <div className="grid-asymmetric-left" style={{ gap: "1.5rem", alignItems: "stretch" }}>
 
             <div className="kinetic-card hoverable capability-card" style={{ minHeight: "400px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>

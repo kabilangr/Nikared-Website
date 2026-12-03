@@ -16,6 +16,8 @@ export type Service = {
   name: string;
   /** Short name used in nav, cards, and breadcrumbs. */
   shortName: string;
+  /** The name as it reads mid-sentence, e.g. "edge AI and machine learning". */
+  inSentence: string;
   /** Meta description (aim for 140 to 160 characters). */
   description: string;
   headline: string;

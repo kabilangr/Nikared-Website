@@ -63,7 +63,7 @@ export default async function IndustryPage({ params }: Props) {
 
         <ScrollReveal>
           <div className="kinetic-card tech-accent">
-            <h2 className="label-md text-primary card-heading-lg mb-8" style={{ fontSize: "2rem" }}>{fill(copy.useCasesTitle, { name: ind.name.toLowerCase() })}</h2>
+            <h2 className="label-md text-primary card-heading-lg mb-8" style={{ fontSize: "2rem" }}>{fill(copy.useCasesTitle, { name: ind.inSentence })}</h2>
             <div className="card-grid-2">
               {ind.useCases.map((u) => {
                 const svc = getService(u.service);
@@ -151,7 +151,7 @@ export default async function IndustryPage({ params }: Props) {
           </ScrollReveal>
         )}
 
-        <CtaCard cta={{ title: { ...copy.cta.title, accent: fill(copy.cta.title.accent, { name: ind.name.toLowerCase() }) }, body: copy.cta.body }} />
+        <CtaCard cta={{ title: { ...copy.cta.title, accent: fill(copy.cta.title.accent, { name: ind.inSentence }) }, body: copy.cta.body }} />
       </section>
 
       <Footer />

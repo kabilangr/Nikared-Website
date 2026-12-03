@@ -43,7 +43,7 @@ export default function Home() {
               <TitleText title={hero.title} />
             </h1>
             <p className="body-md mb-8 body-lg-text" style={{ fontSize: "1.25rem", maxWidth: "80%" }}>{hero.intro}</p>
-            <div className="flex gap-4">
+            <div className="flex gap-4 hero-actions">
               <ContentLink link={hero.primary} className="btn-primary label-md" style={{ textDecoration: "none" }} />
               <ContentLink link={hero.secondary} className="btn-secondary label-md" style={{ textDecoration: "none" }} />
             </div>
@@ -102,7 +102,7 @@ export default function Home() {
                   <p className="body-md mb-8" style={{ maxWidth: "90%" }}>{ops.body}</p>
                   <ContentLink link={ops.link} className="tech-link label-md" style={{ textDecoration: "none" }} />
                 </div>
-                <div className="flex-col gap-4 align-right" style={{ textAlign: "right" }}>
+                <div className="flex-col gap-4 align-right align-end-desktop" style={{ textAlign: "right" }}>
                   {ops.tags?.map((t) => (
                     <span key={t} className="label-sm ghost-border" style={{ padding: "0.5rem 1rem" }}>{t}</span>
                   ))}
@@ -112,7 +112,7 @@ export default function Home() {
 
               <div className="kinetic-card-low hoverable grid-asymmetric-right" style={{ position: "relative", zIndex: 10 }}>
                 <div className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", zIndex: 5, position: "relative" }}>{edge.number}</div>
-                <div style={{ textAlign: "right", position: "relative", zIndex: 10 }}>
+                <div className="align-end-desktop" style={{ textAlign: "right", position: "relative", zIndex: 10 }}>
                   <div className="flex justify-between items-start mb-8" style={{ flexDirection: "row-reverse" }}>
                     <span className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{edge.icon}</span>
                   </div>

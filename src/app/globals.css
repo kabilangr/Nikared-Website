@@ -323,19 +323,20 @@ header {
     border-bottom: 1px solid var(--ghost-border);
 }
 
-nav {
+/* Header menu only: the footer and breadcrumbs are also <nav> elements. */
+header nav {
     display: flex;
     gap: var(--spacing-12);
     align-items: center;
 }
 
-nav a {
+header nav a {
     color: var(--text-strong);
     text-decoration: none;
     transition: color 0.2s;
 }
 
-nav a:hover {
+header nav a:hover {
     color: var(--secondary);
 }
 
@@ -528,6 +529,15 @@ input::placeholder, textarea::placeholder {
     border-bottom: 1px solid var(--primary);
 }
 
+/* Bigger touch target on phones without moving anything: an invisible hit area. */
+@media (pointer: coarse) {
+    .tech-link { position: relative; }
+    .tech-link::after { content: ""; position: absolute; inset: -0.5rem -0.25rem; }
+}
+
+/* A heading beside a link in a header row: margins would push it off the row's centre line. */
+.justify-between > .section-heading-lg { margin-top: 0; margin-bottom: 0; }
+
 /* Images: neutral duotone */
 .img-monochrome {
     filter: grayscale(100%) contrast(1.08);
@@ -612,10 +622,11 @@ input::placeholder, textarea::placeholder {
     margin-top: 1.5rem;
 }
 
+/* Block items with a positioned bullet, so links inside an item flow as text
+   instead of becoming separate flex columns. */
 .service-deliverables li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
+    position: relative;
+    padding-left: calc(6px + 0.75rem);
     color: var(--on-surface-variant);
     font-family: var(--font-inter), sans-serif;
     font-size: 0.9375rem;
@@ -623,13 +634,13 @@ input::placeholder, textarea::placeholder {
 
 .service-deliverables li::before {
     content: '';
-    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: var(--primary);
-    flex-shrink: 0;
-    margin-top: 0.55rem;
 }
 
 /* Divider line accent */
@@ -660,7 +671,8 @@ input::placeholder, textarea::placeholder {
 /* ---- Tablet (≤ 1024px) ---- */
 @media (max-width: 1024px) {
     .container {
-        padding: 0 2rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
 
     .display-lg {
@@ -702,6 +714,11 @@ input::placeholder, textarea::placeholder {
         padding-top: 3rem;
         padding-bottom: 3rem;
     }
+
+    /* Right-aligned desktop layouts read left-aligned once stacked. */
+    .align-end-desktop { text-align: left !important; }
+    .align-end-desktop > .flex { flex-direction: row !important; }
+    .align-end-desktop p { margin-left: 0 !important; }
 
     .hero-image-right {
         display: none !important;
@@ -852,7 +869,8 @@ input::placeholder, textarea::placeholder {
 /* ---- Small mobile (≤ 560px) ---- */
 @media (max-width: 560px) {
     .container {
-        padding: 0 1.25rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 
     .display-lg {
@@ -971,7 +989,8 @@ input::placeholder, textarea::placeholder {
 /* ---- Tiny (≤ 400px) ---- */
 @media (max-width: 400px) {
     .container {
-        padding: 0 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
     .display-lg {
@@ -1193,6 +1212,9 @@ input::placeholder, textarea::placeholder {
 .prose ol { padding-left: 1.5rem; }
 .prose li + li { margin-top: 0.5rem; }
 .prose li::marker { color: var(--primary); }
+/* Tag chips sit inside .prose; undo the list spacing meant for article lists. */
+.prose .chip-list { padding-left: 0; }
+.prose .chip-list li + li { margin-top: 0; }
 .prose blockquote {
     border-left: 3px solid var(--primary);
     padding-left: 1.25rem;

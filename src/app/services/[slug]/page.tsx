@@ -205,7 +205,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </ScrollReveal>
 
-        <CtaCard cta={{ title: copy.cta.title, body: fill(copy.cta.body, { service: s.name.toLowerCase() }) }} />
+        <CtaCard cta={{ title: copy.cta.title, body: fill(copy.cta.body, { service: s.inSentence }) }} />
       </section>
 
       <Footer />
