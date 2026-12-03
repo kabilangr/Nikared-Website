@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const cover = postCover(p.slug);
   return pageMetadata({
-    title: p.title,
+    title: p.metaTitle ?? p.title,
     description: p.description,
     path: `/blog/${p.slug}`,
     keywords: p.tags,

@@ -5,6 +5,7 @@
  */
 
 import servicesData from "@/content/services.json";
+import type { LinkItem, Title } from "./text";
 
 export type Faq = { question: string; answer: string };
 
@@ -27,6 +28,20 @@ export type Service = {
   stack: string[];
   faqs: Faq[];
   keywords: string[];
+  /** Optional research projects shown on the service page. */
+  research?: {
+    title: Title;
+    intro: string;
+    items: {
+      name: string;
+      kicker: string;
+      logo: string;
+      logoAlt: string;
+      body: string;
+      facts: { value: string; label: string }[];
+      links: LinkItem[];
+    }[];
+  };
 };
 
 export const SERVICES = servicesData as Service[];

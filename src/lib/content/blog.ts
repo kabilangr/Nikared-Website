@@ -18,6 +18,8 @@ export type Block =
 export type Post = {
   slug: string;
   title: string;
+  /** Shorter title for search results when the headline runs past ~49 characters. */
+  metaTitle?: string;
   description: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;

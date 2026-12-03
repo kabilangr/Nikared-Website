@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Page not found",
+    "description": "This page does not exist on nikared.com. It may have moved, or the link may have a typo."
+  },
+  "eyebrow": "404",
+  "title": { "text": "This page", "accent": "doesn't exist" },
+  "intro": "It may have moved, or the link may have a typo. These are good places to pick up from:",
+  "links": [
+    { "label": "Home →", "href": "/" },
+    { "label": "Products →", "href": "/products" },
+    { "label": "Services →", "href": "/services" },
+    { "label": "Contact →", "href": "/contact" }
+  ]
+}

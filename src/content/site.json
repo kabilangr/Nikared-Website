@@ -13,8 +13,8 @@
   "countryCode": "IN",
   "tagline": "Industrial Software, Edge AI, and XR Engineering Studio",
   "slogan": "Industrial Intelligence, Forged in Code",
-  "description": "Nika Red is a Chennai engineering studio building industrial software, edge AI, and XR for manufacturing and infrastructure, and the maker of Valam, Maligai, Viduthi, and Alavi.",
-  "defaultTitle": "Nika Red | Industrial Software, Edge AI, and XR Engineering Studio",
+  "description": "Nika Red is a Chennai engineering studio building industrial software, edge AI, and XR for industry, and the maker of Valam, Maligai, Viduthi, and Alavi.",
+  "defaultTitle": "Nika Red | Industrial Software, Edge AI, and XR Studio",
   "titleTemplate": "%s | Nika Red",
   "ogImage": {
     "url": "/logo.png",

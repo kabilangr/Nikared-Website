@@ -5,7 +5,7 @@
     "icon": "terminal",
     "name": "Industrial Software Engineering",
     "shortName": "Engineering Foundry",
-    "description": "Custom MES, ERP, and SCADA integration software from Nika Red. We connect PLCs, sensors, and edge gateways to modern enterprise systems without stopping production.",
+    "description": "Custom MES, ERP, and SCADA integration from Nika Red. We connect PLCs, sensors, and edge gateways to enterprise systems without stopping production.",
     "headline": "Industrial software built to",
     "headlineAccent": "outlast the roadmap",
     "intro": "Most plants run on a patchwork: a SCADA system installed fifteen years ago, a handful of PLC brands, spreadsheets that bridge production and planning, and an ERP that only sees what someone types into it. The Engineering Foundry builds the software layer that ties this together. We design custom MES, ERP, and SCADA integrations that understand the physical layer and connect it to the enterprise, so decisions are made on live data instead of yesterday's reports.",
@@ -191,7 +191,43 @@
       "predictive maintenance",
       "on-device machine learning",
       "industrial AI"
-    ]
+    ],
+    "research": {
+      "title": {
+        "text": "AI",
+        "accent": "research"
+      },
+      "intro": "We test ideas about on-device AI in our own research before they reach client systems.",
+      "items": [
+        {
+          "name": "Ari",
+          "kicker": "Voice assistant OS for the Raspberry Pi 5",
+          "logo": "/research/ari-mark.svg",
+          "logoAlt": "Ari logo",
+          "body": "A voice assistant that runs on a Raspberry Pi 5 and keeps what it hears on the device, using a small language model we trained for it. It is where we test ideas about on-device AI before they reach client systems.",
+          "facts": [
+            {
+              "value": "On device",
+              "label": "speech and language model"
+            },
+            {
+              "value": "No account",
+              "label": "setup from a phone"
+            },
+            {
+              "value": "Research",
+              "label": "not a product"
+            }
+          ],
+          "links": [
+            {
+              "label": "Read about Ari →",
+              "href": "/blog/ari-voice-assistant-os-for-raspberry-pi"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "xr-spatial-computing",

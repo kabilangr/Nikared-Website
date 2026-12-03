@@ -21,6 +21,7 @@ npm run dev      # http://localhost:3000
 | `npm run build` | Build the static export into `out/`                |
 | `npm run lint`  | Run ESLint                                         |
 | `node scripts/blog-covers.mjs` | Regenerate blog cover art (SVG and PNG) |
+| `node scripts/og-cards.mjs` | Regenerate product share cards in `public/og/products/` from `products.json` |
 
 ## Project layout
 
@@ -37,7 +38,7 @@ src/
     structured-data.ts  JSON-LD schema builders
     content/        Types and helpers for the JSON: lookups, product links, fill() templates
 public/             Static assets: logos, icons, product screenshots, blog covers, CNAME
-scripts/            blog-covers.mjs, the cover art generator
+scripts/            blog-covers.mjs and og-cards.mjs, the image generators
 DESIGN.md           Design system notes: colors, typography, layout rules
 ```
 
@@ -51,8 +52,8 @@ All text and data live in `src/content/` as JSON. Pages and components hold layo
 | `ui.json` | Text used by shared components: header and footer links, CTA defaults, post cards, product labels, contact form |
 | `pages/<page>.json` | One file per page: its metadata, headings, and copy (`home`, `about`, `services`, `service-detail`, `industries`, `industry-detail`, `products`, `product-detail`, `product-privacy`, `blog`, `blog-post`, `contact`, `privacy`, `terms`) |
 | `products.json` | Every product: copy, features, platforms, store links, privacy policy URL, and its card on the about page |
-| `services.json`, `industries.json` | Service and industry pages. Dynamic `[slug]` routes and the sitemap pick up new entries automatically |
-| `blog.json` | Blog posts as typed blocks. Each post needs a cover at `public/blog/covers/<slug>.svg` and `.png`: add a cover function for the slug in `scripts/blog-covers.mjs`, then run the script |
+| `services.json`, `industries.json` | Service and industry pages. Dynamic `[slug]` routes and the sitemap pick up new entries automatically. A service's optional `research` block lists research projects on its page (Ari is on Edge AI) |
+| `blog.json` | Blog posts as typed blocks. Each post needs a cover at `public/blog/covers/<slug>.svg` and `.png`: add a cover function for the slug in `scripts/blog-covers.mjs`, then run the script. Add `metaTitle` when the headline is longer than about 49 characters, so search results don't cut it off |
 | `privacy-policies.json` | Privacy policies hosted here for products without their own site, served at `/products/<slug>/privacy` |
 
 Conventions used across the JSON:
@@ -62,7 +63,7 @@ Conventions used across the JSON:
 - **Text with inline links** is an array that mixes strings and link objects: `["Read the ", { "label": "terms", "href": "/terms" }, "."]`.
 - **Placeholders** like `{name}` or `{email}` are filled in by the page. Legal pages can use `{legalName}`, `{siteUrl}`, `{email}`, `{locality}`, `{region}`, and `{country}` from `site.json`.
 
-Adding a product is one entry in `products.json`: its page, home and about cards, footer link, sitemap entry, and structured data all follow. If it has no website of its own, add its policy to `privacy-policies.json` and set `"privacy": "/products/<slug>/privacy"`.
+Adding a product is one entry in `products.json`: its page, home and about cards, footer link, sitemap entry, and structured data all follow. If it has no website of its own, add its policy to `privacy-policies.json` and set `"privacy": "/products/<slug>/privacy"`. Then run `node scripts/og-cards.mjs` to make its share card.
 
 Some prose names or counts the products, so it does not update itself. When a product launches or changes status, search `src/content` for an existing product name (for example `grep -rn Alavi src/content`) and update every sentence that lists them, such as the home and services FAQs, the about intro, the products page intro and meta description, and the site description and keywords in `site.json`.
 

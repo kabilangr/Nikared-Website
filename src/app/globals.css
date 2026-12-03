@@ -1208,6 +1208,18 @@ input::placeholder, textarea::placeholder {
 }
 .prose-callout p + p { margin-top: 0.5rem; }
 .prose-callout p:last-child { color: var(--text-strong); }
+/* Research projects on service pages. */
+.research-card { display: flex; flex-direction: column; gap: 1.5rem; }
+.research-head { display: flex; align-items: center; gap: 1.25rem; }
+.research-logo { border-radius: 22%; flex-shrink: 0; }
+.research-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; }
+.research-facts dt { order: 2; }
+.research-facts div { display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid var(--ghost-border); padding-top: 1rem; }
+.research-facts dd { margin: 0; }
+.research-fact-value { font-family: var(--font-display), serif; font-size: 2rem; line-height: 1.1; color: var(--text-strong); order: 1; }
+.research-links { flex-wrap: wrap; }
+@media (max-width: 700px) { .research-facts { grid-template-columns: 1fr; } }
+
 .prose-service { border-left-color: var(--primary); margin-top: 3rem; }
 .prose-service .tech-link { text-decoration: underline; text-underline-offset: 3px; }
 

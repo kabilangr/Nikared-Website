@@ -1,6 +1,7 @@
 [
   {
     "slug": "edge-ai-vs-cloud-ai-for-quality-control",
+    "metaTitle": "Edge AI vs Cloud AI for Quality Control",
     "title": "Edge AI vs Cloud AI for Manufacturing Quality Control",
     "description": "When should a visual inspection model run on the line and when in the cloud? A practical comparison of latency, bandwidth, cost, data control, and maintenance.",
     "date": "2026-11-24",
@@ -126,6 +127,7 @@
   },
   {
     "slug": "modernizing-legacy-scada-without-downtime",
+    "metaTitle": "Modernizing Legacy SCADA Without Downtime",
     "title": "How to Modernize a Legacy SCADA System Without Stopping Production",
     "description": "A step-by-step approach to modernizing aging SCADA and HMI systems: inventory, read-only mirroring, the strangler pattern, security, and safe cutover.",
     "date": "2026-11-24",
@@ -252,8 +254,9 @@
   },
   {
     "slug": "predictive-maintenance-where-to-start",
+    "metaTitle": "Predictive Maintenance with Little Data",
     "title": "Predictive Maintenance: Where to Start When You Have Little Data",
-    "description": "A practical guide to starting predictive maintenance: choosing the right assets, sensors, and baselines, and why anomaly detection comes before failure prediction.",
+    "description": "How to start predictive maintenance: choosing the right assets, sensors, and baselines, and why anomaly detection comes before failure prediction.",
     "date": "2026-11-24",
     "category": "Edge AI",
     "service": "edge-ai",
@@ -500,8 +503,9 @@
   },
   {
     "slug": "quantizing-models-for-industrial-edge-hardware",
+    "metaTitle": "Quantizing Models for Industrial Edge Hardware",
     "title": "Quantizing Neural Networks for Industrial Edge Hardware",
-    "description": "How to shrink vision and sensor models for Jetson, Intel, and ARM edge devices with INT8 quantization, pruning, and compilation, without losing accuracy where it matters.",
+    "description": "Shrink vision and sensor models for Jetson, Intel, and ARM edge hardware with INT8 quantization, pruning, and compilation, keeping the accuracy you need.",
     "date": "2026-11-24",
     "category": "Edge AI",
     "service": "edge-ai",
@@ -616,6 +620,7 @@
   },
   {
     "slug": "ar-work-instructions-for-maintenance",
+    "metaTitle": "AR Work Instructions for Maintenance Teams",
     "title": "Designing AR Work Instructions for Maintenance Teams",
     "description": "How to make AR work instructions useful on the shop floor: picking the procedure, device, and anchoring, and designing for gloves, noise, and time pressure.",
     "date": "2026-11-24",
@@ -737,8 +742,9 @@
   },
   {
     "slug": "on-device-llm-in-a-private-finance-app",
+    "metaTitle": "On-Device AI: Lessons from Building Valam",
     "title": "Putting a Language Model on the Phone: Lessons from Building Valam",
-    "description": "What it takes to ship an AI assistant that runs entirely on the phone: a narrow job, no arithmetic in the model, prompt-injection tests, and privacy the build enforces.",
+    "description": "Shipping an AI assistant that runs entirely on the phone: a narrow job, no arithmetic in the model, prompt-injection tests, and privacy the build enforces.",
     "date": "2026-11-24",
     "category": "Product Engineering",
     "service": "product-engineering",
@@ -843,8 +849,9 @@
   },
   {
     "slug": "payments-that-reconcile",
+    "metaTitle": "Payments That Reconcile: Webhooks and Cash",
     "title": "Payments That Reconcile: Webhooks, Idempotency, and Cash at the Desk",
-    "description": "Lessons from building rent collection for Viduthi: record online payments exactly once, handle concurrent payments safely, and make the daily cash report balance.",
+    "description": "Building rent collection for Viduthi: record online payments exactly once, handle concurrent payments safely, and make the daily cash report balance.",
     "date": "2026-11-24",
     "category": "Product Engineering",
     "service": "product-engineering",
@@ -950,6 +957,70 @@
           "Send desk payments through the same code path as online ones.",
           "Build reports from the payment records so they reconcile by construction."
         ]
+      }
+    ]
+  },
+  {
+    "slug": "ari-voice-assistant-os-for-raspberry-pi",
+    "title": "Ari: Our Research into a Private Voice Assistant",
+    "description": "Ari is our research into a voice assistant that runs on a Raspberry Pi 5 and keeps what you say on the device. Why we are building it and where it stands.",
+    "date": "2026-12-03",
+    "category": "Edge AI",
+    "service": "edge-ai",
+    "tags": [
+      "edge AI",
+      "on-device AI",
+      "Raspberry Pi",
+      "voice assistant",
+      "research"
+    ],
+    "coverAlt": "A small computer board hearing a voice, with a padlock beside it showing that what is said stays on the device.",
+    "body": [
+      {
+        "type": "p",
+        "text": "Ari is a research project at Nika Red: a voice assistant that runs on a Raspberry Pi 5. Like a smart speaker, it answers questions, plays music, sets timers, and runs small routines. Unlike most smart speakers, it is built to do that work on the device itself, so what you say does not have to leave your home."
+      },
+      {
+        "type": "p",
+        "text": "It is where we try out ideas about on-device AI before they reach the systems we build for clients."
+      },
+      {
+        "type": "h2",
+        "text": "Why build a voice assistant at all"
+      },
+      {
+        "type": "p",
+        "text": "Voice assistants are a demanding test for edge AI. They must react within a second or two, run around the clock on modest hardware, and keep working when the internet does not. They also hear more of a household than almost any other device, which makes privacy a design requirement rather than a feature."
+      },
+      {
+        "type": "p",
+        "text": "Those are the same constraints our industrial clients face. A quality check on a production line cannot wait for a slow network, and a plant's operational data often should not leave the site. Working through them on a device anyone can hold makes the lessons easier to test and to share."
+      },
+      {
+        "type": "h2",
+        "text": "What Ari does"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Listens for a wake word and answers by voice, with the language model running on the board.",
+          "Uses a larger cloud model only for harder questions, and only when the owner allows it.",
+          "Runs everyday apps such as music, weather, calendar, and notes on its own screen.",
+          "Lets owners create small routines by asking for them, kept safely apart from the rest of the system.",
+          "Sets up from a phone app without an account or a cloud service."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Where it stands"
+      },
+      {
+        "type": "p",
+        "text": "The software and the companion app are written and tested in simulation, and we have trained a small language model of our own for the assistant. The next stage is running it on the hardware and measuring how it behaves in daily use. We will share results as the research progresses."
+      },
+      {
+        "type": "p",
+        "text": "Ari is not a product, and it is not for sale. It is how we keep our edge AI work honest: build it, run it, and learn where small models and small devices are enough."
       }
     ]
   }

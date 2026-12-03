@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
 import { CtaCard, FaqList, PageHero, PostCard, SectionHeading, trail } from "@/components/PageBits";
-import { ContentLink } from "@/components/Text";
+import { ContentLink, TitleText } from "@/components/Text";
 import { fill } from "@/lib/content/text";
 import copy from "@/content/pages/service-detail.json";
 import servicesPage from "@/content/pages/services.json";
@@ -103,6 +103,41 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
         </ScrollReveal>
+
+        {/* Research */}
+        {s.research && (
+          <ScrollReveal>
+            <div className="pb-20">
+              <SectionHeading title={s.research.title} />
+              <p className="body-md lead-text mb-12">{s.research.intro}</p>
+              {s.research.items.map((r) => (
+                <article key={r.name} className="kinetic-card tech-accent research-card">
+                  <div className="research-head">
+                    <img src={r.logo} alt={r.logoAlt} width={72} height={72} className="research-logo" />
+                    <div>
+                      <h3 className="card-title" style={{ marginBottom: "0.25rem" }}>{r.name}</h3>
+                      <p className="label-sm text-primary">{r.kicker}</p>
+                    </div>
+                  </div>
+                  <p className="body-md">{r.body}</p>
+                  <dl className="research-facts">
+                    {r.facts.map((f) => (
+                      <div key={f.label}>
+                        <dt className="label-sm">{f.label}</dt>
+                        <dd className="research-fact-value">{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="flex gap-8 research-links">
+                    {r.links.map((l) => (
+                      <ContentLink key={l.href} link={l} className="tech-link label-md" />
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </ScrollReveal>
+        )}
 
         {/* Stack */}
         <ScrollReveal>

@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  const soon = p.status === "coming-soon" ? copy.comingSoonSuffix : "";
-  return pageMetadata({ title: fill(copy.metaTitle, { name: p.name, category: p.category, soon }), description: p.description, path: `/products/${p.slug}` });
+  const image = { ...copy.ogImage, url: fill(copy.ogImage.url, p), alt: fill(copy.ogImage.alt, p) };
+  return pageMetadata({ title: fill(copy.metaTitle, p), description: p.description, path: `/products/${p.slug}`, image });
 }
 
 export default async function ProductPage({ params }: Props) {

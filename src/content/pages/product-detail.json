@@ -1,6 +1,6 @@
 {
-  "comingSoonSuffix": " (coming soon)",
-  "metaTitle": "{name}: {category}{soon}",
+  "metaTitle": "{name}: {category}",
+  "ogImage": { "url": "/og/products/{slug}.png", "width": 1200, "height": 630, "alt": "{name}: {tagline}" },
   "allProducts": { "label": "All products", "href": "/products" },
   "featuresTitle": { "text": "What", "accent": "it does" },
   "audienceTitle": "Who it is for",

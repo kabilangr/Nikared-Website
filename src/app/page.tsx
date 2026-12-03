@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import NeuralCanvas from "@/components/NeuralCanvas";
 import UplinkForm from "@/components/UplinkForm";
@@ -15,6 +16,9 @@ import { SITE } from "@/lib/site";
 import { fill } from "@/lib/content/text";
 import ui from "@/content/ui.json";
 import copy from "@/content/pages/home.json";
+
+/** Title, description and social tags come from the layout; only the canonical is page-specific. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const H2_LG = { fontSize: "2.75rem" } as const;
 const CARD_H3 = { fontSize: "2rem" } as const;

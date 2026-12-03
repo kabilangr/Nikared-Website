@@ -371,6 +371,26 @@ ${text(778, 485, "BALANCED", { size: 14, fill: C.red, weight: 700 })}
   );
 };
 
+covers["ari-voice-assistant-os-for-raspberry-pi"] = () => {
+  // A small board that hears a voice and keeps it on the device. Deliberately no internals.
+  const holes = [
+    [416, 196],
+    [656, 196],
+    [416, 436],
+    [656, 436],
+  ];
+  return frame(
+    { label: "EDGE AI RESEARCH", glowR: [540, 320], glowB: [1000, 200] },
+    `<rect x="380" y="160" width="312" height="312" rx="22" stroke="${C.strong}" stroke-width="2.5" fill="${C.panel}" fill-opacity="0.7"/>
+${holes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" stroke="${C.line}" stroke-width="2.5"/>`).join("")}
+${chip(498, 268, 76, C.red)}
+<path d="M300 316v0M278 292v48M256 272v88M234 296v40M212 308v16" stroke="${C.red}" stroke-width="4"/>
+${lock(880, 330, 96, C.strong)}
+<path d="M692 316H800" stroke="${C.line}" stroke-width="2" stroke-dasharray="4 7"/>
+${text(880, 440, "STAYS ON THE DEVICE", { size: 13, anchor: "middle" })}`,
+  );
+};
+
 const outDir = path.join(process.cwd(), "public", "blog", "covers");
 await mkdir(outDir, { recursive: true });
 for (const [slug, make] of Object.entries(covers)) {

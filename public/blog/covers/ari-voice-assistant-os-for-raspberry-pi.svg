@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.07"/></pattern>
+  <radialGradient id="gr"><stop offset="0" stop-color="#ff4433" stop-opacity="0.28"/><stop offset="1" stop-color="#ff4433" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gb"><stop offset="0" stop-color="#4c8dff" stop-opacity="0.22"/><stop offset="1" stop-color="#4c8dff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="#131417"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="540" cy="320" r="420" fill="url(#gr)"/>
+<circle cx="1000" cy="200" r="420" fill="url(#gb)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="380" y="160" width="312" height="312" rx="22" stroke="#f5f6f7" stroke-width="2.5" fill="#1b1c20" fill-opacity="0.7"/>
+<circle cx="416" cy="196" r="9" stroke="#3a3c42" stroke-width="2.5"/><circle cx="656" cy="196" r="9" stroke="#3a3c42" stroke-width="2.5"/><circle cx="416" cy="436" r="9" stroke="#3a3c42" stroke-width="2.5"/><circle cx="656" cy="436" r="9" stroke="#3a3c42" stroke-width="2.5"/>
+<rect x="498" y="268" width="76" height="76" rx="6" stroke="#ff4433" stroke-width="2.5"/>
+<rect x="520.8" y="290.8" width="30.400000000000002" height="30.400000000000002" rx="3" fill="#ff4433" fill-opacity="0.25" stroke="#ff4433" stroke-width="1.5"/>
+<path d="M517 258V268M517 344V354M488 287H498M574 287H584M536 258V268M536 344V354M488 306H498M574 306H584M555 258V268M555 344V354M488 325H498M574 325H584" stroke="#ff4433" stroke-width="2"/>
+<path d="M300 316v0M278 292v48M256 272v88M234 296v40M212 308v16" stroke="#ff4433" stroke-width="4"/>
+<rect x="832" y="320.4" width="96" height="76.80000000000001" rx="11.52" stroke="#f5f6f7" stroke-width="2.5" fill="#f5f6f7" fill-opacity="0.12"/>
+<path d="M851.2 320.4V296.4A28.799999999999997 28.799999999999997 0 0 1 908.8 296.4V320.4" stroke="#f5f6f7" stroke-width="2.5"/>
+<circle cx="880" cy="354" r="7.68" fill="#f5f6f7"/>
+<path d="M692 316H800" stroke="#3a3c42" stroke-width="2" stroke-dasharray="4 7"/>
+<text x="880" y="440" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="500" letter-spacing="2" fill="#a4a9b1" text-anchor="middle">STAYS ON THE DEVICE</text>
+</g>
+<rect x="60" y="58" width="36" height="3" rx="1.5" fill="#ff4433"/>
+<text x="110" y="65" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" letter-spacing="3" fill="#ff4433" text-anchor="start">EDGE AI RESEARCH</text>
+<text x="1140" y="590" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="500" letter-spacing="3" fill="#6b7078" text-anchor="end">NIKARED.COM</text>
+</svg>

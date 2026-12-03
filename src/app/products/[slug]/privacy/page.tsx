@@ -14,6 +14,7 @@ import { PRIVACY_POLICIES, getPolicy } from "@/lib/content/privacy";
 import { fill, fillRich } from "@/lib/content/text";
 import copy from "@/content/pages/product-privacy.json";
 import productsPage from "@/content/pages/products.json";
+import detail from "@/content/pages/product-detail.json";
 
 export const dynamicParams = false;
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: fill(copy.metaTitle, { name: product.name }),
     description: fill(copy.metaDescription, { name: product.name }),
     path: `/products/${slug}/privacy`,
+    image: { ...detail.ogImage, url: fill(detail.ogImage.url, product), alt: fill(detail.ogImage.alt, product) },
   });
 }
 
