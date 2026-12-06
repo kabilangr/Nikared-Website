@@ -63,7 +63,7 @@ export default function Home() {
               justifyContent: "center",
             }}
           >
-            <img src="/logo.svg" alt={hero.logoAlt} className="mark-signature" style={{ width: "85%", height: "auto" }} />
+            <img src="/logo.svg" alt={hero.logoAlt} width={852} height={503} className="mark-signature" style={{ width: "85%", height: "auto" }} />
           </div>
         </section>
 

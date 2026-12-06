@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Engineering Blog",
+    "seoTitle": "Engineering Blog: Industrial Software and Edge AI",
     "description": "Practical articles on SCADA modernization, edge AI, predictive maintenance, digital twins, AR, on-device AI, and payments from the engineers at Nika Red.",
     "path": "/blog"
   },

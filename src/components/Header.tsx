@@ -17,7 +17,7 @@ export default function Header() {
     <>
       <header className="glass-panel">
         <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <img src="/logo.svg" alt={ui.header.logoAlt} style={{ height: "30px", width: "auto" }} />
+          <img src="/logo.svg" alt={ui.header.logoAlt} width={852} height={503} style={{ height: "30px", width: "auto" }} />
           <span className="label-md" style={{ fontSize: "1rem", color: "var(--text-strong)" }}>{ui.header.brand}</span>
         </Link>
 

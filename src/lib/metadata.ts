@@ -11,7 +11,8 @@ export const OG_IMAGE = SITE.ogImageMeta;
  * so pass the bare page title (e.g. "Services").
  */
 export function pageMetadata({
-  title,
+  title: shortTitle,
+  seoTitle,
   description,
   path,
   keywords,
@@ -19,6 +20,8 @@ export function pageMetadata({
   image,
 }: {
   title: string;
+  /** Longer, keyword-bearing title for <title> and social tags; `title` stays the breadcrumb name. */
+  seoTitle?: string;
   description: string;
   path: string;
   keywords?: string[];
@@ -28,6 +31,7 @@ export function pageMetadata({
 }): Metadata {
   const url = absUrl(path);
   const ogImage = image ?? OG_IMAGE;
+  const title = seoTitle ?? shortTitle;
   const fullTitle = `${title} | ${SITE.name}`;
 
   return {
