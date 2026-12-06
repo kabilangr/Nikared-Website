@@ -14,7 +14,7 @@
   },
   "cta": {
     "title": { "text": "Facing one of these", "accent": "problems", "after": "?" },
-    "body": "If an article describes something you are dealing with, we are happy to talk it through. No sales pitch, just an engineering conversation.",
+    "body": "If an article describes something you are dealing with, we are happy to talk it through with an engineer.",
     "label": "Talk to an engineer"
   }
 }

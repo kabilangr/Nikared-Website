@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import JsonLd from "@/components/JsonLd";
-import { Breadcrumbs, CtaCard, SectionHeading, trail } from "@/components/PageBits";
+import { Breadcrumbs, CtaCard, PostCard, SectionHeading, trail } from "@/components/PageBits";
 import { ContentLink } from "@/components/Text";
 import { fill } from "@/lib/content/text";
 import ui from "@/content/ui.json";
@@ -15,6 +15,7 @@ import { PhoneShot, PlatformList, PrivacyLink, ProductMark, ProductVisual } from
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, softwareApplicationSchema } from "@/lib/structured-data";
 import { PRODUCTS, getProduct, productHost, productLink } from "@/lib/content/products";
+import { getPost } from "@/lib/content/blog";
 
 export const dynamicParams = false;
 
@@ -39,6 +40,7 @@ export default async function ProductPage({ params }: Props) {
 
   const crumbs = trail({ name: productsPage.meta.title, path: productsPage.meta.path }, { name: p.name, path: `/products/${p.slug}` });
   const others = PRODUCTS.filter((o) => o.slug !== p.slug);
+  const posts = (p.posts ?? []).map(getPost).filter((post) => post !== undefined);
   const host = productHost(p);
   const link = productLink(p);
 
@@ -52,7 +54,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="product-hero">
           <div>
-            <ProductMark product={p} size={64} />
+            <ProductMark product={p} size={64} priority />
             <h1 className="display-lg mb-8 page-title product-hero-title">{p.tagline}</h1>
             {p.intro.map((para) => (
               <p key={para.slice(0, 24)} className="body-md mb-4 product-hero-copy">{para}</p>
@@ -75,7 +77,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="work-grid">
               {p.features.map((f) => (
                 <div key={f.title} className="kinetic-card-low hoverable" style={{ padding: "1.75rem" }}>
-                  <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{f.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{f.icon}</span>
                   <h3 className="card-title">{f.title}</h3>
                   <p className="body-md" style={{ fontSize: "0.9375rem" }}>{f.body}</p>
                 </div>
@@ -139,6 +141,17 @@ export default async function ProductPage({ params }: Props) {
             <ContentLink link={copy.clientLink} className="tech-link label-md" style={{ display: "inline-block", marginTop: "2rem" }} />
           </div>
         </ScrollReveal>
+
+        {posts.length > 0 && (
+          <ScrollReveal>
+            <div style={{ marginTop: "var(--spacing-20)" }}>
+              <SectionHeading title={copy.postsTitle} />
+              <div className="card-grid-3">
+                {posts.map((post) => <PostCard key={post.slug} post={post} />)}
+              </div>
+            </div>
+          </ScrollReveal>
+        )}
 
         {others.length > 0 && (
           <ScrollReveal>

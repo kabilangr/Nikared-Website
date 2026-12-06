@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       aria-label={fill(ui.themeToggle.label, { mode: theme === "light" ? ui.themeToggle.dark : ui.themeToggle.light })}
       suppressHydrationWarning
     >
-      <span className="material-symbols-outlined" style={{ fontSize: "1.25rem" }} suppressHydrationWarning>
+      <span aria-hidden="true" className="material-symbols-outlined" style={{ fontSize: "1.25rem" }} suppressHydrationWarning>
         {theme === "light" ? "dark_mode" : "light_mode"}
       </span>
     </button>

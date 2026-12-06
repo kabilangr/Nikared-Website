@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ind = getIndustry(slug);
   if (!ind) return {};
-  return pageMetadata({ title: fill(copy.metaTitle, { name: ind.name }), description: ind.description, path: `/industries/${ind.slug}` });
+  return pageMetadata({ title: ind.name, seoTitle: ind.seoTitle, description: ind.description, path: `/industries/${ind.slug}` });
 }
 
 export default async function IndustryPage({ params }: Props) {
@@ -45,7 +45,7 @@ export default async function IndustryPage({ params }: Props) {
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero eyebrow={ind.name} title={{ text: ind.headline, accent: ind.headlineAccent }} intro={ind.intro} crumbs={crumbs} />
+        <PageHero eyebrow={ind.name} eyebrowInTitle title={{ text: ind.headline, accent: ind.headlineAccent }} intro={ind.intro} crumbs={crumbs} />
 
         <ScrollReveal>
           <div className="py-20" style={{ paddingTop: 0 }}>
@@ -124,7 +124,7 @@ export default async function IndustryPage({ params }: Props) {
             <div className="card-grid-2">
               {services.map((s) => (
                 <Link key={s.slug} href={`/services/${s.slug}`} className="kinetic-card-low hoverable link-card">
-                  <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{s.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{s.icon}</span>
                   <h3 className="card-title">{s.name}</h3>
                   <p className="body-md">{s.description}</p>
                 </Link>

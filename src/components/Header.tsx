@@ -55,7 +55,7 @@ export default function Header() {
             onClick={() => setMenuOpen(true)}
             aria-label={ui.header.openMenu}
           >
-            <span className="material-symbols-outlined" style={{ fontSize: "1.75rem" }}>menu</span>
+            <span aria-hidden="true" className="material-symbols-outlined" style={{ fontSize: "1.75rem" }}>menu</span>
           </button>
         </div>
       </header>
@@ -69,7 +69,7 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
               aria-label={ui.header.closeMenu}
             >
-              <span className="material-symbols-outlined" style={{ fontSize: "1.75rem" }}>close</span>
+              <span aria-hidden="true" className="material-symbols-outlined" style={{ fontSize: "1.75rem" }}>close</span>
             </button>
           </div>
 

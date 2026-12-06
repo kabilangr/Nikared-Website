@@ -41,7 +41,7 @@ export default function Services() {
               <article className={`${i % 2 === 0 ? "kinetic-card tech-accent" : "kinetic-card-low"} hoverable service-row`}>
                 <div className="service-row-main">
                   <div className="flex items-center gap-4 mb-8">
-                    <span className="material-symbols-outlined text-primary service-icon" style={{ fontSize: "3rem" }}>{s.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary service-icon" style={{ fontSize: "3rem" }}>{s.icon}</span>
                     <span className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", lineHeight: 1 }}>{s.number}</span>
                   </div>
                   <h2 className="label-md text-primary mb-4 card-heading-lg" style={{ fontSize: "2rem" }}>

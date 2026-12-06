@@ -13,6 +13,8 @@ export type Industry = {
   slug: string;
   icon: string;
   name: string;
+  /** Keyword-bearing <title> (about 50 characters before " | Nika Red"). */
+  seoTitle: string;
   /** The name as it reads mid-sentence, e.g. "heavy machinery and OEMs". */
   inSentence: string;
   description: string;

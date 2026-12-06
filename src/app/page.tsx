@@ -38,8 +38,9 @@ export default function Home() {
         {/* Hero Section */}
         <section className="container py-20 relative hero-section" style={{ minHeight: "85vh", display: "flex", alignItems: "center" }}>
           <div className="hero-text" style={{ zIndex: 10, maxWidth: "60%" }}>
-            <div className="status-chip label-md">{hero.chip}</div>
+            {/* The chip sits inside the H1 so the heading names what we do, not only the slogan. */}
             <h1 className="display-lg mb-8 hero-display" style={{ fontSize: "4rem" }}>
+              <span className="status-chip label-md title-chip">{hero.chip}</span>
               <TitleText title={hero.title} />
             </h1>
             <p className="body-md mb-8 body-lg-text" style={{ fontSize: "1.25rem", maxWidth: "80%" }}>{hero.intro}</p>
@@ -96,7 +97,7 @@ export default function Home() {
               <div className="kinetic-card tech-accent electric-glow hoverable grid-asymmetric-left">
                 <div>
                   <div className="flex justify-between items-start mb-8">
-                    <span className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{ops.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{ops.icon}</span>
                   </div>
                   <h3 className="label-md text-primary mb-4 card-heading-lg" style={CARD_H3}>{ops.title}</h3>
                   <p className="body-md mb-8" style={{ maxWidth: "90%" }}>{ops.body}</p>
@@ -114,7 +115,7 @@ export default function Home() {
                 <div className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", zIndex: 5, position: "relative" }}>{edge.number}</div>
                 <div className="align-end-desktop" style={{ textAlign: "right", position: "relative", zIndex: 10 }}>
                   <div className="flex justify-between items-start mb-8" style={{ flexDirection: "row-reverse" }}>
-                    <span className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{edge.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{edge.icon}</span>
                   </div>
                   <h3 className="label-md text-primary mb-4 card-heading-lg" style={CARD_H3}>{edge.title}</h3>
                   <p className="body-md mb-8" style={{ maxWidth: "90%", marginLeft: "auto", color: "var(--text-strong)", fontWeight: 500 }}>{edge.body}</p>
@@ -124,14 +125,14 @@ export default function Home() {
 
               <div className="flex gap-12 service-flex-row" style={{ alignItems: "stretch", position: "relative", zIndex: 10 }}>
                 <div className="kinetic-card tech-accent hoverable flex-col" style={{ flex: 1, position: "relative", zIndex: 10 }}>
-                  <span className="material-symbols-outlined text-primary" style={{ fontSize: "3rem", marginBottom: "2rem" }}>{xr.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem", marginBottom: "2rem" }}>{xr.icon}</span>
                   <h3 className="label-md text-primary mb-4 card-heading-lg" style={CARD_H3}>{xr.title}</h3>
                   <p className="body-md" style={{ color: "var(--text-strong)", fontWeight: 500 }}>{xr.body}</p>
                   <ContentLink link={xr.link} className="tech-link label-md" style={{ textDecoration: "none", marginTop: "1.5rem" }} />
                 </div>
                 <div className="kinetic-card-low hoverable flex-col" style={{ flex: 1.5, position: "relative", overflow: "hidden" }}>
                   <div style={{ zIndex: 10, position: "relative" }}>
-                    <span className="material-symbols-outlined text-primary" style={{ fontSize: "3rem", marginBottom: "2rem", display: "block" }}>{product.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem", marginBottom: "2rem", display: "block" }}>{product.icon}</span>
                     <h3 className="label-md text-primary mb-4 card-heading-lg" style={CARD_H3}>{product.title}</h3>
                     <p className="body-md" style={{ color: "var(--text-strong)", fontWeight: 500 }}>{product.body}</p>
                     <ContentLink link={product.link} className="tech-link label-md" style={{ textDecoration: "none", marginTop: "1.5rem", display: "inline-block" }} />
@@ -161,7 +162,7 @@ export default function Home() {
             <div className="work-grid industries-grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
               {industries.items.map((industry) => (
                 <Link key={industry.title} href={industry.href} className="kinetic-card hoverable link-card" style={{ padding: "2rem" }}>
-                  <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.5rem" }}>{industry.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.5rem" }}>{industry.icon}</span>
                   <h3 className="label-md mb-4" style={{ fontSize: "1.25rem", color: "var(--text-strong)", textTransform: "none" }}>{industry.title}</h3>
                   <p className="body-md" style={{ fontSize: "0.9375rem" }}>{industry.body}</p>
                 </Link>
@@ -187,7 +188,7 @@ export default function Home() {
               <div className="flex-col gap-4">
                 {overview.points.map((pt) => (
                   <div key={pt.title} className="kinetic-card-low hoverable" style={{ padding: "1.75rem" }}>
-                    <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{pt.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{pt.icon}</span>
                     <h3 className="label-md mb-2" style={POINT_H3}>{pt.title}</h3>
                     <p className="body-md" style={{ fontSize: "0.9375rem" }}>{pt.body}</p>
                   </div>

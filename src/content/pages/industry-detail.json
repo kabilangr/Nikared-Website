@@ -1,5 +1,4 @@
 {
-  "metaTitle": "Software for {name}",
   "challengesTitle": { "text": "Common", "accent": "challenges" },
   "useCasesTitle": "What we build for {name}",
   "startEyebrow": "Where to start",
@@ -13,6 +12,6 @@
   "postsCount": 3,
   "cta": {
     "title": { "text": "Working in", "accent": "{name}", "after": "?" },
-    "body": "Tell us about your operation and the problem you want to solve. We will tell you honestly whether we are the right fit."
+    "body": "Tell us about your operation and the problem you want to solve. We will tell you whether we are the right fit."
   }
 }

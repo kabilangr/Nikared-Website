@@ -42,7 +42,7 @@
   "lastUpdated": "Last updated: {date}",
   "cta": {
     "title": { "text": "Ready to", "accent": "get started", "after": "?" },
-    "body": "Describe your operational environment and we'll identify where Nika Red can deliver the most impact.",
+    "body": "Describe your operational environment and we'll tell you where Nika Red can help most.",
     "label": "Start a project",
     "href": "/contact"
   },

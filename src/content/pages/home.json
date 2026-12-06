@@ -9,7 +9,7 @@
       "answer": "We are based in Chennai, India, and work with manufacturers, logistics operators, and energy and infrastructure companies worldwide. Engagements typically start with a discovery call to understand your operational environment and integration constraints."
     },
     {
-      "question": "Do you build on-premise and edge solutions, not just cloud?",
+      "question": "Do you build on-premise and edge solutions as well as cloud?",
       "answer": "Yes. We design for cloud, on-premise, and edge deployment. Much of our AI work runs on-device so that quality control and predictive maintenance keep working even when connectivity is unreliable, and your operational data stays under your control."
     },
     {
@@ -22,7 +22,7 @@
     }
   ],
   "hero": {
-    "chip": "Based in Chennai, building worldwide",
+    "chip": "Chennai studio for industrial software, edge AI, and XR",
     "title": { "text": "Industrial Intelligence,", "accent": "Forged in Code", "break": true },
     "intro": "Nika Red is a Chennai engineering studio. We connect factory floors to the business, put AI on the machines that need it, and give technicians spatial tools for complex equipment. We also design, ship, and run our own products.",
     "primary": { "label": "Start a project", "href": "/contact" },
@@ -79,7 +79,7 @@
     "title": { "text": "A software studio for the", "accent": "physical world" },
     "paragraphs": [
       "Nika Red is a Chennai-based engineering studio building the software that heavy industry runs on. We partner with manufacturers, logistics operators, and energy and infrastructure companies to design custom industrial software, deploy edge AI where the cloud can't reach, and bring spatial computing to the factory floor. We apply the same discipline to our own products, Valam, Maligai, Viduthi, and Alavi, which we design, ship, and operate ourselves.",
-      "Unlike generalist agencies, every system we ship is built for the constraints of real hardware: PLCs and sensors, intermittent connectivity, and environments where a few milliseconds of latency decides whether a line keeps moving. From legacy SCADA modernization to on-device computer vision for quality control, we engineer software with the same precision as the machines it runs alongside."
+      "Every system we ship is built for the constraints of real hardware: PLCs and sensors, intermittent connectivity, and environments where a few milliseconds of latency decides whether a line keeps moving. From legacy SCADA modernization to on-device computer vision for quality control, we engineer software with the same precision as the machines it runs alongside."
     ],
     "points": [
       { "icon": "precision_manufacturing", "title": "Built for uptime", "body": "Store-and-forward at the edge, read-only rollouts beside live systems, and a rollback plan for every change, so a dropped network costs latency, not data." },

@@ -9,6 +9,7 @@
   "engineeringTitle": "How we built it",
   "stackTitle": "Built with",
   "clientLink": { "label": "We build products like this for clients →", "href": "/services/product-engineering" },
+  "postsTitle": { "text": "From the", "accent": "engineering blog" },
   "othersTitle": "Also from Nika Red",
   "cta": {
     "title": { "text": "Building something", "accent": "similar", "after": "?" },

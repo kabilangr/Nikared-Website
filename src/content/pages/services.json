@@ -19,7 +19,7 @@
       { "title": "Discovery", "body": "We learn the environment, the people, and the constraints: existing systems, hardware, connectivity, and what success looks like." },
       { "title": "Architecture", "body": "We design for real conditions, such as sensor drift, network gaps, device limits, and privacy rules, before writing production code." },
       { "title": "Build", "body": "Short iterations with working software at every step, tested where it will actually run." },
-      { "title": "Handover", "body": "You receive the code, infrastructure, and documentation, and keep full control. No lock-in." }
+      { "title": "Handover", "body": "You receive the code, infrastructure, and documentation, and keep full control, with no lock-in." }
     ]
   },
   "faqTitle": { "text": "Frequently asked", "accent": "questions" },

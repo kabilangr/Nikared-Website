@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMetadata({ title: s.name, description: s.description, path: `/services/${s.slug}`, keywords: s.keywords });
+  return pageMetadata({ title: s.name, seoTitle: s.seoTitle, description: s.description, path: `/services/${s.slug}`, keywords: s.keywords });
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -47,7 +47,7 @@ export default async function ServicePage({ params }: Props) {
       <Header />
 
       <section className="container subpage-hero">
-        <PageHero eyebrow={fill(copy.eyebrow, { number: s.number, name: s.shortName })} title={{ text: s.headline, accent: s.headlineAccent }} intro={s.intro} crumbs={crumbs}>
+        <PageHero eyebrow={fill(copy.eyebrow, { name: s.name })} eyebrowPrefix={fill(copy.eyebrowPrefix, { number: s.number })} eyebrowInTitle title={{ text: s.headline, accent: s.headlineAccent }} intro={s.intro} crumbs={crumbs}>
           <p className="label-sm audience-note">{s.audience}</p>
           <div className="flex gap-4 mt-8 hero-actions">
             <ContentLink link={copy.primary} className="btn-primary label-md" style={{ textDecoration: "none" }} />
@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: Props) {
         <ScrollReveal>
           <div className="kinetic-card tech-accent">
             <div className="flex items-center gap-4 mb-8">
-              <span className="material-symbols-outlined text-primary" style={{ fontSize: "2.5rem" }}>{s.icon}</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "2.5rem" }}>{s.icon}</span>
               <h2 className="label-md text-primary card-heading-lg" style={{ fontSize: "2rem" }}>{copy.deliverablesTitle}</h2>
             </div>
             <div className="card-grid-2">
@@ -159,7 +159,7 @@ export default async function ServicePage({ params }: Props) {
               <div className="work-grid">
                 {industries.map((ind) => (
                   <Link key={ind.slug} href={`/industries/${ind.slug}`} className="kinetic-card-low hoverable link-card">
-                    <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{ind.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2rem" }}>{ind.icon}</span>
                     <h3 className="card-title">{ind.name}</h3>
                     <span className="tech-link label-md">{copy.industryLink}</span>
                   </Link>

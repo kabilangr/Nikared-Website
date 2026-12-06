@@ -32,7 +32,7 @@ export default function Industries() {
           {INDUSTRIES.map((ind, i) => (
             <ScrollReveal key={ind.slug} delay={i * 80}>
               <Link href={`/industries/${ind.slug}`} className="kinetic-card hoverable link-card industry-card">
-                <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.75rem" }}>{ind.icon}</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.75rem" }}>{ind.icon}</span>
                 <h2 className="card-title" style={{ fontSize: "1.75rem" }}>{ind.name}</h2>
                 <p className="body-md mb-8">{ind.description}</p>
                 <ul className="service-deliverables mb-8">
@@ -50,7 +50,7 @@ export default function Industries() {
             <div className="card-grid-3">
               {copy.rules.items.map((r) => (
                 <div key={r.title} className="kinetic-card-low" style={{ padding: "2rem" }}>
-                  <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.25rem" }}>{r.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.25rem" }}>{r.icon}</span>
                   <h3 className="card-title">{r.title}</h3>
                   <p className="body-md" style={{ fontSize: "0.9375rem" }}>{r.body}</p>
                 </div>

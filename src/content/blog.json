@@ -78,7 +78,7 @@
       },
       {
         "type": "p",
-        "text": "Edge inference does not mean the cloud has no role. The best architectures we see use each for what it does well:"
+        "text": "The best architectures we see still use the cloud for what it does well:"
       },
       {
         "type": "ul",
@@ -371,7 +371,7 @@
       },
       {
         "type": "p",
-        "text": "This is small enough to deliver quickly, cheap enough to justify, and it creates the foundation for more advanced models later."
+        "text": "This is small enough to deliver quickly and cheap enough to justify, and the alert records it builds up become the labelled history that more advanced models need later."
       }
     ]
   },
@@ -640,7 +640,7 @@
       },
       {
         "type": "p",
-        "text": "The difference is rarely the technology. It is how well the instructions fit the job, the environment, and the people doing it."
+        "text": "What separates the two is how well the instructions fit the job, the environment, and the people doing it."
       },
       {
         "type": "h2",
@@ -783,7 +783,7 @@
       },
       {
         "type": "p",
-        "text": "Language models are good at language and unreliable at numbers. In a finance app a wrong total is not a minor glitch; it ends the user's trust. In Valam every figure comes from a deterministic finance engine written in Dart: balances, loan payoff plans, card interest, forecasts, and 31 detectors that flag problems such as unusual spending. The model decides what to ask the engine and how to phrase the answer. It never calculates."
+        "text": "Language models are good at language and unreliable at numbers. In a finance app a wrong total ends the user's trust. In Valam every figure comes from a deterministic finance engine written in Dart: balances, loan payoff plans, card interest, forecasts, and 31 detectors that flag problems such as unusual spending. The model decides what to ask the engine and how to phrase the answer. It never calculates."
       },
       {
         "type": "callout",
@@ -800,7 +800,7 @@
       },
       {
         "type": "p",
-        "text": "Bank statements contain text the user never wrote: merchant names, transfer notes, and payment references. Any of it can end up in the model's context. For an assistant that reads statements, prompt injection is not a theoretical risk; it is a test category. Valam's test suite includes prompt-injection attacks against the coach, and the topic guard and the number check act as extra layers, so one cleverly worded transaction note cannot change what the assistant does."
+        "text": "Bank statements contain text the user never wrote: merchant names, transfer notes, and payment references. Any of it can end up in the model's context. For an assistant that reads statements, prompt injection is a real risk, so it gets its own test category. Valam's test suite includes prompt-injection attacks against the coach, and the topic guard and the number check act as extra layers, so one cleverly worded transaction note cannot change what the assistant does."
       },
       {
         "type": "h2",
@@ -1020,7 +1020,7 @@
       },
       {
         "type": "p",
-        "text": "Ari is not a product, and it is not for sale. It is how we keep our edge AI work honest: build it, run it, and learn where small models and small devices are enough."
+        "text": "Ari is not a product, and it is not for sale. It is how we test our edge AI work: build it, run it, and learn where small models and small devices are enough."
       }
     ]
   }

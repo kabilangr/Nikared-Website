@@ -1,6 +1,7 @@
 [
   {
     "slug": "valam",
+    "posts": ["on-device-llm-in-a-private-finance-app"],
     "name": "Valam",
     "nativeName": "வளம்",
     "meaning": "Tamil for prosperity",
@@ -166,7 +167,7 @@
     "description": "Maligai is a grocery list and monthly grocery budget app in English and Tamil. Compare prices across shops and apps with fees included. Encrypted on your phone.",
     "summary": "A grocery list and budget app, companion to Valam, that compares prices across shops and delivery apps with fees included and keeps everything encrypted on your phone.",
     "intro": [
-      "Groceries are the one budget line almost every Indian household spends on every week, and the one that drifts most quietly. Maligai keeps it in view: a list you can type the way you talk, a checklist for the shop, and a monthly grocery budget split into envelopes for vegetables, dairy, rice and staples, snacks, and household items.",
+      "Groceries are the one budget line almost every Indian household spends on every week, and the one that creeps up unnoticed. Maligai keeps it in view: a list you can type the way you talk, a checklist for the shop, and a monthly grocery budget split into envelopes for vegetables, dairy, rice and staples, snacks, and household items.",
       "It compares unit prices across local shops and delivery apps with delivery, handling, and small-cart fees counted, learns how often you buy each item, and tells you what is running out this week. Mathi, the coach from Valam, answers questions about the budget and the list in English, Tamil, or Tanglish. Maligai is free with no account, and signing in with a Valam account syncs it with Valam."
     ],
     "audience": [
@@ -311,6 +312,7 @@
   },
   {
     "slug": "viduthi",
+    "posts": ["payments-that-reconcile"],
     "name": "Viduthi",
     "nativeName": "விடுதி",
     "meaning": "Tamil for hostel",

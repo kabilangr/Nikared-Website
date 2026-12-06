@@ -32,6 +32,8 @@ export type Product = {
   engineering: { title: string; body: string }[];
   /** Technologies used to build the product. */
   stack: string[];
+  /** Blog post slugs about how the product was built, most relevant first. */
+  posts?: string[];
   platforms: { label: string; status: "Live" | "Coming soon"; href?: string }[];
   pricing: string;
   /**

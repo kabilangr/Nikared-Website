@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { initializeApp } from "firebase/app";
-import { getFirestore, collection, addDoc } from "firebase/firestore";
 import { fill } from "@/lib/content/text";
 import { SITE } from "@/lib/site";
 import ui from "@/content/ui.json";
@@ -16,14 +14,17 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:123456789:web:abcdef",
 };
 
-let db: ReturnType<typeof getFirestore> | null = null;
-try {
-  if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-  }
-} catch (e) {
-  console.error("Firebase Initialization Error.", e);
+const hasBackend = firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+/** Saves a message to Firestore. Firebase loads on first use, so it stays out of the page's initial JavaScript. */
+let saveContact: Promise<(data: Record<string, string>) => Promise<unknown>> | null = null;
+function loadSaveContact() {
+  saveContact ??= Promise.all([import("firebase/app"), import("firebase/firestore")]).then(([{ getApps, initializeApp }, fs]) => {
+    const db = fs.getFirestore(getApps()[0] ?? initializeApp(firebaseConfig));
+    return (data: Record<string, string>) => fs.addDoc(fs.collection(db, "contacts"), data);
+  });
+  saveContact.catch(() => { saveContact = null; });
+  return saveContact;
 }
 
 const T = ui.contactForm;
@@ -48,7 +49,7 @@ export default function UplinkForm() {
     setStatus(T.sending);
 
     try {
-      if (!db) {
+      if (!hasBackend) {
         // No form backend configured for this build: hand the message to the visitor's email app instead.
         const topic = SUBJECTS.find((s) => s.value === subject)?.label ?? T.defaultTopic;
         const body = fill(T.mailBody, { message, name, email });
@@ -58,7 +59,8 @@ export default function UplinkForm() {
         return;
       }
 
-      await addDoc(collection(db, "contacts"), {
+      const save = await loadSaveContact();
+      await save({
         name,
         email,
         subject,
@@ -88,7 +90,7 @@ export default function UplinkForm() {
   const buttonLabel = isSending ? T.sending : failed ? T.retry : T.send;
 
   return (
-    <form id="uplink-form" onSubmit={handleSubmit} className="flex-col gap-12 mt-12" style={{ maxWidth: "80%" }}>
+    <form id="uplink-form" onSubmit={handleSubmit} onFocus={() => { if (hasBackend) void loadSaveContact(); }} className="flex-col gap-12 mt-12" style={{ maxWidth: "80%" }}>
 
       <div>
         <label htmlFor="access-id" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>

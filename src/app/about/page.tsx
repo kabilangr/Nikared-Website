@@ -86,7 +86,7 @@ export default function About() {
               <div>
                 <div className="flex justify-between items-start mb-12">
                   <h3 className="display-lg section-heading-lg" style={{ fontSize: "2.75rem" }}>{engineering.title}</h3>
-                  <span className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{engineering.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{engineering.icon}</span>
                 </div>
                 <p className="body-md">{engineering.body}</p>
               </div>
@@ -104,7 +104,7 @@ export default function About() {
               <div>
                 <div className="flex justify-between items-start mb-12">
                   <h3 className="display-lg" style={{ fontSize: "2.25rem", color: "var(--surface)", textShadow: "none" }}>{hardware.title}</h3>
-                  <span className="material-symbols-outlined" style={{ fontSize: "3rem", color: "var(--surface)" }}>{hardware.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined" style={{ fontSize: "3rem", color: "var(--surface)" }}>{hardware.icon}</span>
                 </div>
                 <p className="body-md" style={{ color: "var(--surface)", fontWeight: 500 }}>{hardware.body}</p>
               </div>
@@ -130,7 +130,7 @@ export default function About() {
             </div>
             <div className="kinetic-card-low flex items-center justify-between hoverable">
               <p className="body-md" style={{ maxWidth: "60%" }}>{disciplines.body}</p>
-              <span className="material-symbols-outlined" style={{ fontSize: "4rem", color: "var(--ghost-icon)" }}>{disciplines.icon}</span>
+              <span aria-hidden="true" className="material-symbols-outlined" style={{ fontSize: "4rem", color: "var(--ghost-icon)" }}>{disciplines.icon}</span>
             </div>
           </div>
         </section>
@@ -171,7 +171,7 @@ export default function About() {
           <div className="work-grid">
             {principles.items.map((p) => (
               <div key={p.title} className="kinetic-card-low hoverable" style={{ padding: "2rem" }}>
-                <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.5rem" }}>{p.icon}</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: "2.5rem" }}>{p.icon}</span>
                 <h3 className="label-md mb-4" style={LABEL_H3}>{p.title}</h3>
                 <p className="body-md" style={{ fontSize: "0.9375rem" }}>{p.body}</p>
               </div>

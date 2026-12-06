@@ -44,23 +44,36 @@ export function Eyebrow({ children, className = "mb-8" }: { children: ReactNode;
 
 export function PageHero({
   eyebrow,
+  eyebrowPrefix,
+  eyebrowInTitle = false,
   title,
   intro,
   crumbs,
   children,
 }: {
   eyebrow: string;
+  /** Shown before the eyebrow through CSS, so it stays out of the indexed text (e.g. "01 · "). */
+  eyebrowPrefix?: string;
+  /** Render the eyebrow inside the H1, so the H1 carries the page's search phrase ahead of the headline. */
+  eyebrowInTitle?: boolean;
   title: Title;
   intro?: Rich;
   crumbs?: Crumb[];
   children?: ReactNode;
 }) {
+  const label = <span data-prefix={eyebrowPrefix}>{eyebrow}</span>;
   return (
     <ScrollReveal>
       <div className="mb-12">
         {crumbs && <Breadcrumbs crumbs={crumbs} />}
-        <Eyebrow>{eyebrow}</Eyebrow>
+        {!eyebrowInTitle && <Eyebrow>{label}</Eyebrow>}
         <h1 className="display-lg mb-8 page-title">
+          {eyebrowInTitle && (
+            <span className="flex gap-4 items-center mb-8 title-eyebrow">
+              <span className="line-accent" aria-hidden="true"></span>
+              <span className="label-sm text-primary">{label}</span>
+            </span>
+          )}
           <TitleText title={title} />
         </h1>
         {intro && <p className="body-md lead-text"><RichText value={intro} /></p>}
@@ -137,7 +150,7 @@ export function InfoCard({ card, low = true, hoverable = true, padding = "2rem",
 }) {
   return (
     <div className={`${low ? "kinetic-card-low" : "kinetic-card"}${hoverable ? " hoverable" : ""}`} style={{ padding }}>
-      {card.icon && <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: iconSize }}>{card.icon}</span>}
+      {card.icon && <span aria-hidden="true" className="material-symbols-outlined text-primary mb-4" style={{ fontSize: iconSize }}>{card.icon}</span>}
       {headingStyle === "label" ? (
         <h3 className="label-md mb-4" style={{ fontSize: "1.25rem", color: "var(--text-strong)", textTransform: "none" }}>{card.title}</h3>
       ) : (

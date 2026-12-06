@@ -420,6 +420,14 @@ header nav a:hover {
     margin-bottom: var(--spacing-10);
 }
 
+/* Chip rendered inside a heading: keep it on its own line with label metrics. */
+.title-chip {
+    display: flex;
+    width: fit-content;
+    line-height: normal;
+    font-style: normal;
+}
+
 .status-chip::before {
     content: '';
     width: 6px;
@@ -1023,6 +1031,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .page-title { max-width: 18ch; }
+[data-prefix]::before { content: attr(data-prefix); }
 
 .audience-note {
     margin-top: 1.5rem;

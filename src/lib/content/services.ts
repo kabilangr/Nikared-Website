@@ -14,6 +14,8 @@ export type Service = {
   number: string;
   icon: string;
   name: string;
+  /** Keyword-bearing <title> (about 50 characters before " | Nika Red"). */
+  seoTitle: string;
   /** Short name used in nav, cards, and breadcrumbs. */
   shortName: string;
   /** The name as it reads mid-sentence, e.g. "edge AI and machine learning". */

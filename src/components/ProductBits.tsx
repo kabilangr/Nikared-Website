@@ -37,11 +37,12 @@ export function ProductVisual({ product, priority = false }: { product: Product;
   );
 }
 
-export function ProductMark({ product, size = 56 }: { product: Product; size?: number }) {
+/** Logo, name, and category. Lazy by default; pass priority when it sits above the fold. */
+export function ProductMark({ product, size = 56, priority = false }: { product: Product; size?: number; priority?: boolean }) {
   return (
     <div className="product-mark">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={product.logo} alt={product.logoAlt} width={size} height={size} />
+      <img src={product.logo} alt={product.logoAlt} width={size} height={size} loading={priority ? "eager" : "lazy"} />
       <div>
         <p className="product-name">
           {product.name} <span className="product-native" lang="ta">{product.nativeName}</span>

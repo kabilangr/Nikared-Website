@@ -30,6 +30,7 @@ export function organizationSchema() {
     email: SITE.email,
     slogan: SITE.slogan,
     knowsAbout: SITE.knowsAbout,
+    sameAs: SITE.sameAs,
     address: {
       "@type": "PostalAddress",
       addressLocality: SITE.locality,
