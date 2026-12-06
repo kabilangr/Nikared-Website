@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE, SITE_URL } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { materialSymbolsHref } from "@/lib/icons";
+import { pageCard } from "@/lib/metadata";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
@@ -21,7 +22,7 @@ const fraunces = Fraunces({
   axes: ["opsz", "SOFT"],
 });
 
-const OG_IMAGE = SITE.ogImageMeta;
+const OG_IMAGE = pageCard("/", SITE.defaultTitle) ?? SITE.ogImageMeta;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
