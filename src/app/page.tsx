@@ -26,7 +26,7 @@ const POINT_H3 = { color: "var(--text-strong)", fontSize: "1.0625rem", textTrans
 
 export default function Home() {
   const { hero, products, disciplines, industries, overview, blog, contact } = copy;
-  const [ops, edge, xr, product] = disciplines.items;
+  const [ops, edge, xr, product, ...moreDisciplines] = disciplines.items;
 
   return (
     <>
@@ -150,6 +150,22 @@ export default function Home() {
                   />
                 </div>
               </div>
+
+              {moreDisciplines.length > 0 && (
+                <div className="work-grid industries-grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+                  {moreDisciplines.map((d) => (
+                    <div key={d.title} className="kinetic-card-low hoverable flex-col" style={{ padding: "2rem" }}>
+                      <div className="flex justify-between items-start mb-8">
+                        <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "2.5rem" }}>{d.icon}</span>
+                        <span className="label-md service-number" style={{ fontSize: "2.5rem", color: "var(--ghost-number)", lineHeight: 1 }}>{d.number}</span>
+                      </div>
+                      <h3 className="label-md text-primary mb-4" style={{ fontSize: "1.5rem" }}>{d.title}</h3>
+                      <p className="body-md" style={{ color: "var(--text-strong)", fontWeight: 500 }}>{d.body}</p>
+                      <ContentLink link={d.link} className="tech-link label-md" style={{ textDecoration: "none", marginTop: "1.5rem" }} />
+                    </div>
+                  ))}
+                </div>
+              )}
 
             </div>
           </section>

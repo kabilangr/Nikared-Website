@@ -432,5 +432,300 @@
       "on-device AI apps",
       "app development Chennai"
     ]
+  },
+  {
+    "slug": "digital-branding",
+    "number": "05",
+    "icon": "palette",
+    "name": "Digital Branding",
+    "seoTitle": "Digital Branding and Brand Identity Design",
+    "shortName": "Digital Branding",
+    "inSentence": "digital branding",
+    "description": "Brand identity, logos, and design systems from Nika Red, built for screens first: app icons, store listings, websites, and social, all from one source.",
+    "headline": "A brand that holds up",
+    "headlineAccent": "on every screen",
+    "intro": "Most people meet a brand on a screen long before anything else: a 48-pixel app icon in a store list, a link preview in a chat, a search result, a profile picture. We design identities for those places first. Every product we run, from Valam to Alavi, needed a name, a mark that reads at icon size, store screenshots, share cards, and a voice for its copy. We bring the same process to clients, and we deliver the brand as working assets and a design system that a team can actually use, not a PDF that sits in a folder.",
+    "audience": "For startups naming a new product, businesses whose brand has drifted across channels, and teams that need a design system their developers can build with.",
+    "problems": [
+      {
+        "title": "A logo that fails at small sizes",
+        "body": "The mark looks fine on a slide but turns into a smudge as an app icon, a favicon, or a profile picture, which is where most people actually see it."
+      },
+      {
+        "title": "Every channel looks different",
+        "body": "The website, the app, the social pages, and the sales deck were made at different times by different people, and nothing ties them together."
+      },
+      {
+        "title": "Brand guidelines nobody uses",
+        "body": "The guidelines describe colors and fonts but give developers and marketers nothing they can drop into a build, a template, or a post."
+      }
+    ],
+    "deliverables": [
+      {
+        "title": "Naming and positioning",
+        "body": "A clear statement of who the product is for and what it does, plus name options checked against app stores, domains, and trademarks in the markets you care about."
+      },
+      {
+        "title": "Logo and visual identity",
+        "body": "A mark, wordmark, color palette, and typography designed to work from a 16-pixel favicon to a billboard, in light and dark themes."
+      },
+      {
+        "title": "Design system and tokens",
+        "body": "Colors, type scales, spacing, and components delivered as design tokens and code that drop into Flutter, React, or your website, so the brand stays consistent in the product itself."
+      },
+      {
+        "title": "Launch assets",
+        "body": "App icons, store screenshots and feature graphics, social share cards, profile images, and templates for posts and presentations."
+      }
+    ],
+    "approach": [
+      {
+        "title": "Understand the audience",
+        "body": "We start with who buys, who uses, and who you compete with, and agree on the few words the brand must own."
+      },
+      {
+        "title": "Explore directions",
+        "body": "We present a small number of distinct directions, each shown in real context: an icon on a home screen, a store listing, a website header."
+      },
+      {
+        "title": "Refine and test",
+        "body": "The chosen direction is tested at small sizes, in both themes, and for color contrast, then refined until it holds up everywhere."
+      },
+      {
+        "title": "Deliver as a system",
+        "body": "You receive source files, exported assets, tokens, and a short guide written for the people who will use it day to day."
+      }
+    ],
+    "stack": [
+      "Figma",
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "SVG",
+      "Design tokens",
+      "Flutter themes",
+      "CSS custom properties",
+      "Google Play store assets",
+      "App Store assets",
+      "Open Graph cards"
+    ],
+    "faqs": [
+      {
+        "question": "Can you refresh an existing brand instead of starting over?",
+        "answer": "Yes. Many projects keep the name and the recognizable parts of a logo, then fix what does not work on screens, such as legibility at small sizes, dark mode, and consistency across channels."
+      },
+      {
+        "question": "Do you hand over source files?",
+        "answer": "Yes. You own everything we make: editable design files, exported assets in every size you need, and design tokens your developers can use directly."
+      },
+      {
+        "question": "Can branding be combined with a website or app build?",
+        "answer": "Yes, and it usually works better that way. The same team designs the identity and builds the product, so the brand is implemented as designed instead of being reinterpreted by a separate vendor."
+      }
+    ],
+    "keywords": [
+      "digital branding",
+      "brand identity design",
+      "logo design",
+      "design system",
+      "branding agency Chennai"
+    ]
+  },
+  {
+    "slug": "website-development",
+    "number": "06",
+    "icon": "web",
+    "name": "Website Design and Development",
+    "seoTitle": "Website Design and Development Services",
+    "shortName": "Websites",
+    "inSentence": "website design and development",
+    "description": "Fast, search-friendly websites from Nika Red: company sites, product pages, and blogs built with modern frameworks, with content your team can edit.",
+    "headline": "Websites that load fast and",
+    "headlineAccent": "get found",
+    "intro": "A website is often the first thing a buyer, a recruiter, or an investor checks, and increasingly it is what search engines and AI assistants read when someone asks about you. We design and build sites that load quickly on a mid-range phone, are easy for search engines and AI tools to understand, and can be updated without a developer. This site is an example of how we work: a statically generated Next.js site with structured data, per-page share cards, and all of its copy kept in content files separate from the layout.",
+    "audience": "For companies launching or replacing a website, product teams that need landing pages and documentation, and businesses whose current site is slow, hard to update, or invisible in search.",
+    "problems": [
+      {
+        "title": "Slow on real phones",
+        "body": "The site looks good on a desktop in the office but takes seconds to load on mobile data, and visitors leave before the first screen appears."
+      },
+      {
+        "title": "Invisible in search",
+        "body": "Pages lack clear titles, descriptions, and structured data, so search engines and AI assistants struggle to understand what the business does or where it operates."
+      },
+      {
+        "title": "Every change needs a developer",
+        "body": "Updating a price, a page, or a blog post means a ticket and a wait, so the site falls out of date and stops reflecting the business."
+      }
+    ],
+    "deliverables": [
+      {
+        "title": "Company and product websites",
+        "body": "Responsive sites designed around what visitors need to find, with clear paths to contact, sign up, or download."
+      },
+      {
+        "title": "Landing pages",
+        "body": "Focused pages for launches, campaigns, and app downloads, built to be duplicated and adapted quickly for new offers."
+      },
+      {
+        "title": "Content management and blogs",
+        "body": "A content setup your team can edit, whether a headless CMS or structured content files, with blog, case study, and page templates."
+      },
+      {
+        "title": "Technical SEO and performance",
+        "body": "Strong Core Web Vitals, sitemaps, schema.org structured data, accessible markup, and analytics that respect visitor privacy."
+      }
+    ],
+    "approach": [
+      {
+        "title": "Map the content",
+        "body": "We decide which pages the site needs, what each one must answer, and which search terms it should rank for, before designing layouts."
+      },
+      {
+        "title": "Design in the browser",
+        "body": "Designs move into working pages early, so speed, responsiveness, and accessibility are checked on real devices instead of in mockups."
+      },
+      {
+        "title": "Build and measure",
+        "body": "We build with modern frameworks, then audit performance, SEO, and accessibility before launch and fix what the audits find."
+      },
+      {
+        "title": "Launch and hand over",
+        "body": "We handle domains, hosting, redirects from the old site, and search console setup, then hand over the code and a guide to editing content."
+      }
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Astro",
+      "WordPress",
+      "Headless CMS",
+      "Tailwind CSS",
+      "Vercel",
+      "GitHub Pages",
+      "Cloudflare",
+      "Google Search Console",
+      "Schema.org JSON-LD",
+      "Lighthouse"
+    ],
+    "faqs": [
+      {
+        "question": "Can my team edit the site after launch?",
+        "answer": "Yes. We set up content editing that suits your team, from a headless CMS with a visual editor to structured content files for teams comfortable with Git, and we write a short guide for it."
+      },
+      {
+        "question": "Can you move our existing site without losing search rankings?",
+        "answer": "Yes. We map every old URL to its new page with permanent redirects, carry over titles and descriptions that already rank, and monitor search console after launch to catch problems early."
+      },
+      {
+        "question": "Do you build web apps as well as websites?",
+        "answer": "Yes. Websites are covered here; logged-in web applications such as dashboards and SaaS platforms are part of our Product Engineering service."
+      }
+    ],
+    "keywords": [
+      "website design",
+      "website development",
+      "Next.js development",
+      "technical SEO",
+      "web design company Chennai"
+    ]
+  },
+  {
+    "slug": "digital-marketing",
+    "number": "07",
+    "icon": "campaign",
+    "name": "Digital Marketing",
+    "seoTitle": "Digital Marketing, SEO, and App Store Optimization",
+    "shortName": "Digital Marketing",
+    "inSentence": "digital marketing",
+    "description": "SEO, app store optimization, paid ads, and content marketing from Nika Red, set up with clean tracking so you can see which channels bring customers.",
+    "headline": "Marketing you can",
+    "headlineAccent": "measure",
+    "intro": "Launching a product is the start of the work, not the end. Each of our own apps had to earn its downloads through store listings, search, content, and word of mouth, and we learned to judge every channel by what it actually brings in. We run digital marketing for clients the same way: tracking set up first, a small number of channels chosen for your audience, and regular reports that connect spend to sign-ups, leads, or installs rather than to impressions.",
+    "audience": "For businesses and app publishers that want more customers from search, app stores, and social, and want to know which efforts are working.",
+    "problems": [
+      {
+        "title": "Spend without answers",
+        "body": "Money goes into ads and agencies every month, but nobody can say which campaign brought in which customer, so budgets are set by habit."
+      },
+      {
+        "title": "A good product nobody finds",
+        "body": "The app or site works well, but it does not show up for the searches its customers make, in Google or in the app stores."
+      },
+      {
+        "title": "Content without a plan",
+        "body": "Posts go out when someone has time, on whichever platform is in fashion, with no link to what customers ask or what the business sells."
+      }
+    ],
+    "deliverables": [
+      {
+        "title": "Search engine optimization",
+        "body": "Technical audits, keyword research, page optimization, and content that answers what your customers search for, including visibility in AI answers."
+      },
+      {
+        "title": "App store optimization",
+        "body": "Titles, descriptions, keywords, screenshots, and listing experiments for Google Play and the App Store, informed by our own app listings."
+      },
+      {
+        "title": "Paid advertising",
+        "body": "Google Ads, Meta, and LinkedIn campaigns with clear budgets, conversion tracking, and regular pruning of what does not perform."
+      },
+      {
+        "title": "Content, social, and analytics",
+        "body": "A content calendar, social posts, and email built around customer questions, with privacy-respecting analytics and dashboards that report outcomes."
+      }
+    ],
+    "approach": [
+      {
+        "title": "Set up tracking first",
+        "body": "We make sure sign-ups, leads, purchases, and installs are recorded correctly before spending on any channel."
+      },
+      {
+        "title": "Pick the right channels",
+        "body": "We choose two or three channels where your customers already look, instead of spreading a small budget everywhere."
+      },
+      {
+        "title": "Run short experiments",
+        "body": "Campaigns, listings, and pages are tested in small rounds, and the results decide what gets more budget."
+      },
+      {
+        "title": "Report in plain terms",
+        "body": "Monthly reports show cost per customer and what changed, with the next set of experiments agreed together."
+      }
+    ],
+    "stack": [
+      "Google Search Console",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Google Ads",
+      "Meta Ads",
+      "LinkedIn Ads",
+      "Google Play Console",
+      "App Store Connect",
+      "Firebase Analytics",
+      "Looker Studio",
+      "Schema.org JSON-LD"
+    ],
+    "faqs": [
+      {
+        "question": "Which channels should we start with?",
+        "answer": "It depends on how your customers look for you. Apps usually start with store optimization, business services with search and LinkedIn, and consumer products with search and social. We recommend two or three channels after a short review rather than all of them at once."
+      },
+      {
+        "question": "How soon will we see results?",
+        "answer": "Paid campaigns produce data within days, though they need a few weeks of tuning. SEO and app store optimization build more slowly, typically over a few months, and keep working after the spend stops."
+      },
+      {
+        "question": "Do we own the ad accounts and data?",
+        "answer": "Yes. Ad accounts, analytics properties, and search console are set up in your name, and we work in them with access you can revoke at any time."
+      }
+    ],
+    "keywords": [
+      "digital marketing",
+      "SEO services",
+      "app store optimization",
+      "Google Ads management",
+      "digital marketing agency Chennai"
+    ]
   }
 ]

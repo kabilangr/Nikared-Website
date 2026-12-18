@@ -69,6 +69,8 @@
       { "value": "ai", "label": "Edge AI and machine learning" },
       { "value": "xr", "label": "XR, AR, or digital twins" },
       { "value": "product", "label": "A mobile app or SaaS product" },
+      { "value": "branding", "label": "Branding or a website" },
+      { "value": "marketing", "label": "Digital marketing" },
       { "value": "other", "label": "Something else" }
     ],
     "fields": {

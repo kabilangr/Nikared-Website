@@ -2,14 +2,14 @@
   "meta": {
     "title": "Services",
     "seoTitle": "Industrial Software, Edge AI, and XR Services",
-    "description": "Industrial software, edge AI, XR and spatial computing, and product engineering: four disciplines from one Chennai studio, factory floor to app launch.",
+    "description": "Industrial software, edge AI, XR, product engineering, branding, websites, and digital marketing from one Chennai studio, factory floor to app launch.",
     "path": "/services",
-    "keywords": ["industrial software development", "edge AI services", "industrial XR", "SCADA integration", "digital twin development", "mobile app development"]
+    "keywords": ["industrial software development", "edge AI services", "industrial XR", "SCADA integration", "digital twin development", "mobile app development", "digital branding", "website development", "digital marketing"]
   },
   "hero": {
     "eyebrow": "What we build",
-    "title": { "text": "Four disciplines,", "accent": "one team" },
-    "intro": "We build software for the physical world and the people who work in it: integration for factory floors, AI that runs at the edge, spatial tools for complex equipment, and the apps and platforms that bring it all to users. One team covers the whole stack, so nothing gets lost between vendors."
+    "title": { "text": "Seven disciplines,", "accent": "one team" },
+    "intro": "We build software for the physical world and the people who work in it: integration for factory floors, AI that runs at the edge, spatial tools for complex equipment, the apps and platforms that bring it all to users, and the brand, website, and marketing that help those users find it. One team covers the whole stack, so nothing gets lost between vendors."
   },
   "explore": "Explore {name}",
   "deliverablesLabel": "What we deliver",
@@ -39,6 +39,10 @@
     {
       "question": "Do you build apps outside industry?",
       "answer": "Yes. Our Product Engineering team builds mobile apps and SaaS platforms, including our own products Valam, Maligai, Viduthi, and Alavi."
+    },
+    {
+      "question": "Do you offer branding, websites, and marketing?",
+      "answer": "Yes. We design brand identities, build fast and search-friendly websites, and run SEO, app store optimization, and paid campaigns. These grew out of launching our own apps, and they work best alongside a product we build with you, though each can be taken on its own."
     }
   ]
 }

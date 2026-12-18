@@ -34,13 +34,16 @@
       "footer": "Factory floors · Field sites · Phones in people's pockets"
     },
     "disciplines": {
-      "count": "4",
+      "count": "7",
       "label": "Core disciplines",
       "links": [
         { "label": "Industrial software", "href": "/services/industrial-software" },
         { "label": "Edge AI", "href": "/services/edge-ai" },
         { "label": "XR and spatial", "href": "/services/xr-spatial-computing" },
-        { "label": "Product engineering", "href": "/services/product-engineering" }
+        { "label": "Product engineering", "href": "/services/product-engineering" },
+        { "label": "Branding", "href": "/services/digital-branding" },
+        { "label": "Websites", "href": "/services/website-development" },
+        { "label": "Digital marketing", "href": "/services/digital-marketing" }
       ],
       "separator": " · ",
       "body": "The disciplines feed each other. The skills that fit a vision model onto an edge computer are the same ones that put a language model on a phone in Valam. Running Viduthi day to day shows us what billing, payments, and support really demand, and that shapes every platform we build for clients.",

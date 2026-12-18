@@ -74,13 +74,17 @@
     "Digital twins",
     "Spatial computing and extended reality (XR)",
     "Legacy system modernization",
-    "Mobile app and SaaS product engineering"
+    "Mobile app and SaaS product engineering",
+    "Brand identity and design systems",
+    "Website design and development",
+    "Search engine and app store optimization",
+    "Digital marketing"
   ],
   "areaServed": "Worldwide",
   "languages": ["English"],
   "professionalService": {
-    "description": "Industrial software, edge AI, XR and spatial computing, and product engineering for manufacturing, logistics, energy, infrastructure, and consumer products.",
-    "serviceTypes": ["Industrial software development", "Edge AI engineering", "XR and spatial computing", "Product engineering"],
+    "description": "Industrial software, edge AI, XR and spatial computing, product engineering, digital branding, website development, and digital marketing for manufacturing, logistics, energy, infrastructure, and consumer products.",
+    "serviceTypes": ["Industrial software development", "Edge AI engineering", "XR and spatial computing", "Product engineering", "Digital branding", "Website design and development", "Digital marketing"],
     "catalogName": "Core disciplines"
   },
   "blog": {

@@ -2,7 +2,7 @@
   "faqs": [
     {
       "question": "What does Nika Red build?",
-      "answer": "Nika Red is a Chennai engineering studio with four disciplines: industrial software and integration, edge AI and machine learning, XR and spatial computing, and product engineering for mobile apps and SaaS. We also build and run our own products: Valam, Maligai, Viduthi, and Alavi."
+      "answer": "Nika Red is a Chennai engineering studio with seven disciplines: industrial software and integration, edge AI and machine learning, XR and spatial computing, product engineering for mobile apps and SaaS, digital branding, website design and development, and digital marketing. We also build and run our own products: Valam, Maligai, Viduthi, and Alavi."
     },
     {
       "question": "Where is Nika Red located and who do you work with?",
@@ -62,6 +62,27 @@
         "title": "Product engineering",
         "body": "Mobile apps and SaaS platforms from idea to launch, built by the team that ships and runs Valam, Maligai, Viduthi, and Alavi.",
         "link": { "label": "Product engineering →", "href": "/services/product-engineering" }
+      },
+      {
+        "number": "05",
+        "icon": "palette",
+        "title": "Digital branding",
+        "body": "Names, logos, and design systems made for screens first, from a 48-pixel app icon to store listings and share cards.",
+        "link": { "label": "Digital branding →", "href": "/services/digital-branding" }
+      },
+      {
+        "number": "06",
+        "icon": "web",
+        "title": "Websites",
+        "body": "Fast, search-friendly company and product sites that load quickly on a phone and that your team can edit without a developer.",
+        "link": { "label": "Website design and development →", "href": "/services/website-development" }
+      },
+      {
+        "number": "07",
+        "icon": "campaign",
+        "title": "Digital marketing",
+        "body": "SEO, app store optimization, and paid campaigns with tracking set up first, so every channel is judged by the customers it brings.",
+        "link": { "label": "Digital marketing →", "href": "/services/digital-marketing" }
       }
     ]
   },
