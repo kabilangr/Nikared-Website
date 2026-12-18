@@ -13,7 +13,8 @@
   "timezoneLabel": "Timezone",
   "details": [
     { "label": "Response time", "value": "{responseTime}" },
-    { "label": "Disciplines", "value": "Software · AI · XR · Apps" },
+    { "label": "First step", "value": "A call with an engineer" },
+    { "label": "Disciplines", "value": "Software · AI · XR · Apps · Brand · Web · Marketing" },
     { "label": "Deployment model", "value": "Cloud · On-prem · Edge" }
   ]
 }
