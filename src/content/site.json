@@ -14,13 +14,13 @@
   "region": "Tamil Nadu",
   "country": "India",
   "countryCode": "IN",
-  "tagline": "Industrial Software, Edge AI, and XR Engineering Studio",
+  "tagline": "Industrial Software, Edge AI, XR, Branding, and Digital Marketing Studio",
   "slogan": "Industrial Intelligence, Forged in Code",
-  "description": "Nika Red is a Chennai engineering studio building industrial software, edge AI, and XR, and the maker of Valam, Maligai, Viduthi, Alavi, and Puttagam.",
-  "defaultTitle": "Nika Red | Industrial Software, Edge AI, and XR Studio",
+  "description": "Nika Red is a Chennai studio for industrial software, edge AI, XR, branding, websites, and digital marketing, and the maker of Valam, Alavi, and Puttagam.",
+  "defaultTitle": "Nika Red | Industrial Software, AI, XR, Branding, Marketing",
   "titleTemplate": "%s | Nika Red",
   "llms": {
-    "details": "Nika Red Private Limited builds custom industrial software, edge AI, and XR for manufacturers, logistics operators, energy and infrastructure companies, and heavy machinery OEMs. The same team designs, ships, and runs its own consumer apps for India. Every page listed below is server-rendered HTML.",
+    "details": "Nika Red Private Limited builds custom industrial software, edge AI, and XR for manufacturers, logistics operators, energy and infrastructure companies, and heavy machinery OEMs, and offers digital branding, website design and development, and digital marketing. The same team designs, ships, and runs its own consumer apps for India. Every page listed below is server-rendered HTML.",
     "sections": {
       "services": "Services",
       "industries": "Industries",
@@ -40,7 +40,7 @@
     "url": "/logo.png",
     "width": 1776,
     "height": 1049,
-    "alt": "Nika Red: Industrial Software, Edge AI, and XR Engineering Studio"
+    "alt": "Nika Red: Industrial Software, Edge AI, XR, Branding, and Digital Marketing Studio"
   },
   "keywords": [
     "industrial software studio",

@@ -22,7 +22,7 @@
     }
   ],
   "hero": {
-    "chip": "Chennai studio for industrial software, edge AI, and XR",
+    "chip": "Chennai studio for industrial software, edge AI, XR, branding, and marketing",
     "title": { "text": "Industrial Intelligence,", "accent": "Forged in Code", "break": true },
     "intro": "Nika Red is a Chennai engineering studio. We connect factory floors to the business, put AI on the machines that need it, and give technicians spatial tools for complex equipment. We also design, ship, and run our own products.",
     "primary": { "label": "Start a project", "href": "/contact" },
