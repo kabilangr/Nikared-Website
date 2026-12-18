@@ -3,10 +3,8 @@ import { Fragment } from "react";
 import type { LinkItem, Rich, Title } from "@/lib/content/text";
 
 /** Renders a Title: "{text} <accent>{after}". */
-export function TitleText({ title, accentStyle }: { title: Title; accentStyle?: React.CSSProperties }) {
-  const accent = title.accent && (
-    <span className={accentStyle ? undefined : "text-primary italic"} style={accentStyle}>{title.accent}</span>
-  );
+export function TitleText({ title }: { title: Title }) {
+  const accent = title.accent && <span className="text-primary italic">{title.accent}</span>;
   return (
     <>
       {title.text}

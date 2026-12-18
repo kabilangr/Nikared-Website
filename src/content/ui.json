@@ -4,6 +4,7 @@
     "logoAlt": "Nika Red",
     "openMenu": "Open navigation",
     "closeMenu": "Close navigation",
+    "cta": "Start a project",
     "links": [
       { "label": "Services", "href": "/services" },
       { "label": "Products", "href": "/products" },
@@ -13,7 +14,7 @@
       { "label": "Contact", "href": "/contact" }
     ]
   },
-  "themeToggle": { "label": "Switch to {mode} mode", "light": "light", "dark": "dark" },
+  "themeToggle": { "label": "Switch to {mode} mode", "light": "light", "dark": "dark", "neutral": "Switch color theme" },
   "footer": {
     "ariaLabel": "Footer",
     "services": { "heading": "Services", "all": { "label": "All services", "href": "/services" } },
@@ -77,14 +78,13 @@
       "name": { "label": "Name *", "placeholder": "Your name" },
       "email": { "label": "Email *", "placeholder": "you@company.com" },
       "subject": { "label": "What are you looking to build? *" },
-      "message": { "label": "Message *", "placeholder": "A few lines about what you're building" }
+      "message": { "label": "Message *", "placeholder": "What you run today, what is getting in the way, and roughly when you need it" }
     },
     "sending": "Sending...",
-    "send": "Send message",
+    "send": "Send to an engineer",
     "retry": "Try again",
     "sent": "Message sent. We'll be in touch within 24 to 48 hours.",
-    "failed": "Couldn't send that. {error}",
-    "unknownError": "Unknown error",
+    "failed": "Couldn't send your message. Your text is still here, so try again, or write to {email}.",
     "mailFallback": "Opening your email app with your message. If nothing opens, write to {email}.",
     "mailSubject": "Project inquiry: {topic}",
     "defaultTopic": "Project inquiry",

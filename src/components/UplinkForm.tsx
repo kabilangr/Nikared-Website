@@ -74,14 +74,14 @@ export default function UplinkForm() {
       setEmail("");
       setSubject("");
       setMessage("");
-
-      setTimeout(() => setStatus(""), 5000);
+      // The confirmation stays until the visitor starts another message, so a
+      // glance away never leaves an empty form that invites a resend.
     } catch (error: unknown) {
-      const msg = error instanceof Error ? error.message : T.unknownError;
+      // Raw backend errors go to the console only; visitors get a recovery path.
       console.error("Message send error:", error);
       setStatusColor("var(--on-error-container)");
       setFailed(true);
-      setStatus(fill(T.failed, { error: msg }));
+      setStatus(fill(T.failed, { email: SITE.email }));
     } finally {
       setIsSending(false);
     }
@@ -90,14 +90,16 @@ export default function UplinkForm() {
   const buttonLabel = isSending ? T.sending : failed ? T.retry : T.send;
 
   return (
-    <form id="uplink-form" onSubmit={handleSubmit} onFocus={() => { if (hasBackend) void loadSaveContact(); }} className="flex-col gap-12 mt-12" style={{ maxWidth: "80%" }}>
+    <form id="uplink-form" onSubmit={handleSubmit} onFocus={() => { if (hasBackend) void loadSaveContact(); }} onInput={() => { if (status && !isSending && !failed) setStatus(""); }} className="flex-col gap-12 mt-12" style={{ maxWidth: "80%" }}>
 
       <div>
-        <label htmlFor="access-id" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
+        <label htmlFor="contact-name" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
           {T.fields.name.label}
         </label>
         <input
-          id="access-id"
+          id="contact-name"
+          name="name"
+          autoComplete="name"
           type="text"
           placeholder={T.fields.name.placeholder}
           required
@@ -108,11 +110,14 @@ export default function UplinkForm() {
       </div>
 
       <div>
-        <label htmlFor="secure-frequency" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
+        <label htmlFor="contact-email" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
           {T.fields.email.label}
         </label>
         <input
-          id="secure-frequency"
+          id="contact-email"
+          name="email"
+          autoComplete="email"
+          inputMode="email"
           type="email"
           placeholder={T.fields.email.placeholder}
           required
@@ -123,11 +128,12 @@ export default function UplinkForm() {
       </div>
 
       <div>
-        <label htmlFor="mission-type" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
+        <label htmlFor="contact-topic" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
           {T.fields.subject.label}
         </label>
         <select
-          id="mission-type"
+          id="contact-topic"
+          name="topic"
           required
           value={subject}
           onChange={e => setSubject(e.target.value)}
@@ -142,11 +148,12 @@ export default function UplinkForm() {
       </div>
 
       <div>
-        <label htmlFor="payload" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
+        <label htmlFor="contact-message" className="label-sm" style={{ display: "block", marginBottom: "0.5rem" }}>
           {T.fields.message.label}
         </label>
         <textarea
-          id="payload"
+          id="contact-message"
+          name="message"
           placeholder={T.fields.message.placeholder}
           required
           rows={4}

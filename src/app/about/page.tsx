@@ -70,7 +70,7 @@ export default function About() {
           <div className="container" style={{ maxWidth: "1000px" }}>
             <div className="label-sm text-primary mb-8" style={{ letterSpacing: "0.2em", fontWeight: 700 }}>{mission.eyebrow}</div>
             <h2 className="display-lg mission-heading" style={{ fontSize: "3.5rem", lineHeight: 1.15 }}>
-              <TitleText title={mission.title} accentStyle={{ WebkitTextStroke: "1px var(--primary)", color: "transparent" }} />
+              <TitleText title={mission.title} />
             </h2>
             <p className="body-md" style={{ fontSize: "1.125rem", maxWidth: "70ch", marginTop: "2.5rem" }}>{mission.body}</p>
           </div>
@@ -88,7 +88,7 @@ export default function About() {
                   <h3 className="display-lg section-heading-lg" style={{ fontSize: "2.75rem" }}>{engineering.title}</h3>
                   <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{engineering.icon}</span>
                 </div>
-                <p className="body-md">{engineering.body}</p>
+                <p className="body-md" style={{ maxWidth: "68ch" }}>{engineering.body}</p>
               </div>
               <div className="flex gap-12 mt-12" style={{ flexWrap: "wrap" }}>
                 {engineering.facts.map((f) => (
@@ -213,7 +213,7 @@ export default function About() {
                 <TitleText title={audience.title} />
               </h2>
               {audience.paragraphs.map((para, i) => (
-                <p key={i} className={i === 0 ? "body-md mb-4" : "body-md"} style={i === 0 ? { fontSize: "1.0625rem" } : undefined}>{para}</p>
+                <p key={i} className={i === 0 ? "body-md mb-4" : "body-md"} style={i === 0 ? { fontSize: "1.0625rem", maxWidth: "68ch" } : { maxWidth: "68ch" }}>{para}</p>
               ))}
               <ContentLink link={audience.link} className="tech-link label-md" style={{ textDecoration: "none", display: "inline-block", marginTop: "2rem" }} />
             </div>

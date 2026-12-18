@@ -42,7 +42,7 @@ export default function Services() {
                 <div className="service-row-main">
                   <div className="flex items-center gap-4 mb-8">
                     <span aria-hidden="true" className="material-symbols-outlined text-primary service-icon" style={{ fontSize: "3rem" }}>{s.icon}</span>
-                    <span className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", lineHeight: 1 }}>{s.number}</span>
+                    <span aria-hidden="true" className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", lineHeight: 1 }}>{s.number}</span>
                   </div>
                   <h2 className="label-md text-primary mb-4 card-heading-lg" style={{ fontSize: "2rem" }}>
                     <Link href={`/services/${s.slug}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name}</Link>
@@ -51,7 +51,7 @@ export default function Services() {
                   <p className="audience-note" style={{ marginTop: 0, marginBottom: "2rem" }}>{s.audience}</p>
                   <Link href={`/services/${s.slug}`} className="btn-secondary label-md" style={{ textDecoration: "none" }}>{fill(copy.explore, { name: s.shortName })}</Link>
                 </div>
-                <div className="kinetic-card-low service-row-side">
+                <div className="service-row-side">
                   <p className="label-sm mb-4">{copy.deliverablesLabel}</p>
                   <ul className="service-deliverables">
                     {s.deliverables.map((d) => <li key={d.title}>{d.title}</li>)}

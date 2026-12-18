@@ -108,11 +108,11 @@ export default function Home() {
                     <span key={t} className="label-sm ghost-border" style={{ padding: "0.5rem 1rem" }}>{t}</span>
                   ))}
                 </div>
-                <div className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", textAlign: "right", zIndex: 5, position: "relative" }}>{ops.number}</div>
+                <div aria-hidden="true" className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", textAlign: "right", zIndex: 5, position: "relative" }}>{ops.number}</div>
               </div>
 
               <div className="kinetic-card-low hoverable grid-asymmetric-right" style={{ position: "relative", zIndex: 10 }}>
-                <div className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", zIndex: 5, position: "relative" }}>{edge.number}</div>
+                <div aria-hidden="true" className="label-md service-number" style={{ fontSize: "4rem", color: "var(--ghost-number)", zIndex: 5, position: "relative" }}>{edge.number}</div>
                 <div className="align-end-desktop" style={{ textAlign: "right", position: "relative", zIndex: 10 }}>
                   <div className="flex justify-between items-start mb-8" style={{ flexDirection: "row-reverse" }}>
                     <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{edge.icon}</span>
@@ -125,14 +125,20 @@ export default function Home() {
 
               <div className="flex gap-12 service-flex-row" style={{ alignItems: "stretch", position: "relative", zIndex: 10 }}>
                 <div className="kinetic-card tech-accent hoverable flex-col" style={{ flex: 1, position: "relative", zIndex: 10 }}>
-                  <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem", marginBottom: "2rem" }}>{xr.icon}</span>
+                  <div className="flex justify-between items-start" style={{ marginBottom: "2rem" }}>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{xr.icon}</span>
+                    <span aria-hidden="true" className="label-md service-number" style={{ fontSize: "2.5rem", color: "var(--ghost-number)", lineHeight: 1 }}>{xr.number}</span>
+                  </div>
                   <h3 className="label-md text-primary mb-4 card-heading-lg" style={CARD_H3}>{xr.title}</h3>
                   <p className="body-md" style={{ color: "var(--text-strong)", fontWeight: 500 }}>{xr.body}</p>
                   <ContentLink link={xr.link} className="tech-link label-md" style={{ textDecoration: "none", marginTop: "1.5rem" }} />
                 </div>
                 <div className="kinetic-card-low hoverable flex-col" style={{ flex: 1.5, position: "relative", overflow: "hidden" }}>
                   <div style={{ zIndex: 10, position: "relative" }}>
-                    <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem", marginBottom: "2rem", display: "block" }}>{product.icon}</span>
+                    <div className="flex justify-between items-start" style={{ marginBottom: "2rem" }}>
+                      <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "3rem" }}>{product.icon}</span>
+                      <span aria-hidden="true" className="label-md service-number" style={{ fontSize: "2.5rem", color: "var(--ghost-number)", lineHeight: 1 }}>{product.number}</span>
+                    </div>
                     <h3 className="label-md text-primary mb-4 card-heading-lg" style={CARD_H3}>{product.title}</h3>
                     <p className="body-md" style={{ color: "var(--text-strong)", fontWeight: 500 }}>{product.body}</p>
                     <ContentLink link={product.link} className="tech-link label-md" style={{ textDecoration: "none", marginTop: "1.5rem", display: "inline-block" }} />
@@ -157,7 +163,7 @@ export default function Home() {
                     <div key={d.title} className="kinetic-card-low hoverable flex-col">
                       <div className="flex justify-between items-start mb-8">
                         <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "2.5rem" }}>{d.icon}</span>
-                        <span className="label-md service-number" style={{ fontSize: "2.5rem", color: "var(--ghost-number)", lineHeight: 1 }}>{d.number}</span>
+                        <span aria-hidden="true" className="label-md service-number" style={{ fontSize: "2.5rem", color: "var(--ghost-number)", lineHeight: 1 }}>{d.number}</span>
                       </div>
                       <h3 className="label-md text-primary mb-4" style={{ fontSize: "1.5rem" }}>{d.title}</h3>
                       <p className="body-md" style={{ color: "var(--text-strong)", fontWeight: 500 }}>{d.body}</p>
@@ -198,7 +204,7 @@ export default function Home() {
                   <TitleText title={overview.title} />
                 </h2>
                 {overview.paragraphs.map((para, i) => (
-                  <p key={i} className={`body-md${i < overview.paragraphs.length - 1 ? " mb-4" : ""}`} style={{ fontSize: "1.0625rem" }}>{para}</p>
+                  <p key={i} className={`body-md${i < overview.paragraphs.length - 1 ? " mb-4" : ""}`} style={{ fontSize: "1.0625rem", maxWidth: "68ch" }}>{para}</p>
                 ))}
               </div>
               <div className="flex-col gap-4">
@@ -251,7 +257,7 @@ export default function Home() {
                   </address>
                   <div className="body-md">
                     <span className="label-sm block mb-2">{contact.emailLabel}</span>
-                    {SITE.email}
+                    <a href={`mailto:${SITE.email}`} className="tech-link">{SITE.email}</a>
                   </div>
                 </div>
 

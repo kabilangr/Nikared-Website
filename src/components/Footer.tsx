@@ -14,7 +14,6 @@ export default function Footer() {
       className="container"
       style={{
         borderTop: "1px solid var(--ghost-border)",
-        opacity: 0.9,
         paddingTop: "3rem",
         paddingBottom: "2rem",
         marginTop: "5rem",
@@ -51,7 +50,7 @@ export default function Footer() {
           {f.legal.links.map((l) => <ContentLink key={l.href} link={l} className="tech-link body-md" />)}
         </div>
       </nav>
-      <div className="label-md" style={{ color: "var(--text-strong)", marginTop: "2.5rem" }}>
+      <div className="body-md footer-copyright">
         {f.copyright}
       </div>
     </footer>

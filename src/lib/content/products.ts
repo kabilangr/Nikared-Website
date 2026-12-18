@@ -68,12 +68,17 @@ export function productHost(p: Product) {
 }
 
 /**
- * Main outbound link for a product: its website, or failing that its first
- * live store listing. Undefined for products that have not launched.
+ * Main outbound link for a product. A single live Google Play listing comes
+ * first, because a visitor who wants the app should land on the store, not on
+ * another website. Otherwise the product site, then any live listing.
+ * Undefined for products that have not launched.
  */
 export function productLink(p: Product): { href: string; label: string } | undefined {
+  const live = p.platforms.filter((pl) => pl.status === "Live" && pl.href);
+  const play = live.filter((pl) => pl.href!.includes("play.google.com"));
+  if (play.length === 1) return { href: play[0].href!, label: ui.product.googlePlay };
   if (p.url) return { href: p.url, label: fill(ui.product.visit, { host: productHost(p) ?? "" }) };
-  const store = p.platforms.find((pl) => pl.status === "Live" && pl.href);
+  const store = live[0];
   if (!store?.href) return undefined;
   return { href: store.href, label: store.href.includes("play.google.com") ? ui.product.googlePlay : fill(ui.product.open, { name: p.name }) };
 }

@@ -27,6 +27,10 @@
 
     --primary: #ff4433;
     --primary-deep: #e4362a;
+    /* Filled buttons carry white text: #ff4433 gives only 3.4:1, so fills use
+       the deeper red (4.97:1) and keep the bright red for text and accents. */
+    --primary-fill: #d62b1e;
+    --primary-fill-hover: #b8261a;
     --secondary: #4c8dff;
 
     --text-strong: #f5f6f7;
@@ -62,11 +66,13 @@
 
     --primary: #d62b1e;
     --primary-deep: #b8261a;
+    --primary-fill: #d62b1e;
+    --primary-fill-hover: #a32116;
     --secondary: #1d4ed8;
 
     --text-strong: #14161a;
     --on-surface-variant: #565b63;
-    --placeholder: #9aa0a8;
+    --placeholder: #6b7078;
 
     --ghost-border: rgba(20, 22, 26, 0.12);
     --electric-glow: rgba(214, 43, 30, 0.1);
@@ -80,7 +86,8 @@
     --wash-b: rgba(29, 78, 216, 0.12);
     --light-leak-a: rgba(214, 43, 30, 0.14);
     --light-leak-b: rgba(29, 78, 216, 0.1);
-    --canvas-opacity: 0.99;
+    /* Dark links on white read through body copy; keep the field quieter. */
+    --canvas-opacity: 0.5;
 
     --error-container: #ffdad6;
     --on-error-container: #93000a;
@@ -119,6 +126,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), serif;
     color: var(--text-strong);
     font-weight: 560;
+    text-wrap: balance;
 }
 
 .display-lg {
@@ -150,6 +158,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-inter), sans-serif;
     font-size: 1rem;
     color: var(--on-surface-variant);
+    text-wrap: pretty;
 }
 
 /* Material Symbols */
@@ -180,7 +189,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Buttons */
 .btn-primary {
-    background: var(--primary);
+    background: var(--primary-fill);
     color: #ffffff;
     border: none;
     border-radius: var(--radius-pill);
@@ -192,7 +201,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary:hover {
-    background: var(--primary-deep);
+    background: var(--primary-fill-hover);
     box-shadow: 0 0 0 4px var(--glow-color);
 }
 
@@ -242,6 +251,14 @@ h1, h2, h3, h4, h5, h6 {
     flex-shrink: 0;
 }
 
+.theme-toggle .material-symbols-outlined { font-size: 1.25rem; }
+/* Dark theme offers light mode and vice versa. */
+/* Scoped under .theme-toggle so the icon font's own display rule, which
+   loads later, cannot show both glyphs. */
+.theme-toggle .theme-icon-to-dark { display: none; }
+:root[data-theme="light"] .theme-toggle .theme-icon-to-light { display: none; }
+:root[data-theme="light"] .theme-toggle .theme-icon-to-dark { display: inline-block; }
+
 .theme-toggle:hover {
     border-color: var(--secondary);
     color: var(--secondary);
@@ -275,8 +292,11 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
 }
 
-.tech-accent {
-    border-top: 2px solid var(--primary);
+/* Accent cards get a full red-tinted outline: a bar on one side of a
+   rounded card reads as a stuck-on stripe. */
+.tech-accent,
+:root[data-theme="light"] .kinetic-card.tech-accent {
+    border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
 }
 
 /* Layout specific styles */
@@ -336,8 +356,34 @@ header nav a {
     transition: color 0.2s;
 }
 
-header nav a:hover {
+header nav a:hover,
+header nav a.is-active {
     color: var(--secondary);
+}
+
+.btn-compact {
+    font-size: 0.8125rem;
+    padding: 0.625rem 1.25rem;
+    text-decoration: none;
+}
+
+/* Drawer links: full-width rows, active page in the interactive blue. */
+.drawer-link {
+    color: var(--text-strong);
+    text-decoration: none;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ghost-border);
+    width: 100%;
+    text-align: center;
+}
+.drawer-link.is-active { color: var(--secondary); }
+.drawer-cta {
+    margin-top: 1rem;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
 }
 
 /* Mobile hamburger button */
@@ -474,6 +520,12 @@ select {
     font-size: 0.9375rem;
     appearance: none;
     cursor: pointer;
+    /* appearance: none drops the native arrow; draw one so it reads as a menu */
+    padding-right: 1.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%238a9099' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.25rem center;
+    background-size: 12px 8px;
 }
 
 select option {
@@ -484,6 +536,18 @@ select option {
 input:focus, textarea:focus, select:focus {
     border-bottom-color: var(--primary);
     box-shadow: 0 1px 0 var(--primary);
+}
+
+/* Keyboard focus: one visible ring for every control instead of browser
+   defaults, which vanish against the red pill buttons. */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 4px;
+    border-radius: 2px;
 }
 
 input::placeholder, textarea::placeholder {
@@ -575,13 +639,15 @@ input::placeholder, textarea::placeholder {
     border-radius: var(--radius-md);
 }
 
-/* Scroll-reveal animation */
-.reveal {
+/* Scroll-reveal animation. Content is hidden only once the head script has
+   marked <html class="js">, so without JavaScript nothing stays invisible. */
+.js .reveal {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
+.js .reveal.visible,
 .reveal.visible {
     opacity: 1;
     transform: translateY(0);
@@ -616,7 +682,10 @@ input::placeholder, textarea::placeholder {
         opacity: 1;
         transform: none;
     }
+    .js .reveal,
     .reveal {
+        opacity: 1;
+        transform: none;
         transition: none;
     }
 }
@@ -955,7 +1024,7 @@ input::placeholder, textarea::placeholder {
 
     /* Status chip: even smaller */
     .status-chip {
-        font-size: 0.625rem;
+        font-size: 0.6875rem;
         padding: 0.35rem 0.75rem;
     }
 
@@ -1126,7 +1195,7 @@ input::placeholder, textarea::placeholder {
 /* Footer columns */
 .footer-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2rem;
 }
 .footer-col { display: flex; flex-direction: column; gap: 0.625rem; }
@@ -1231,13 +1300,30 @@ input::placeholder, textarea::placeholder {
     color: var(--text-strong);
 }
 .prose-callout {
-    background: var(--surface-container-low);
-    border: 1px solid var(--ghost-border);
-    border-left: 3px solid var(--secondary);
+    --callout-accent: var(--secondary);
+    /* A light wash over the raised surface keeps the red label above 4.5:1. */
+    background: color-mix(in srgb, var(--callout-accent) 4%, var(--surface-container-high));
+    border: 1px solid color-mix(in srgb, var(--callout-accent) 35%, var(--ghost-border));
     border-radius: var(--radius-sm);
     padding: 1.25rem 1.5rem;
 }
 .prose-callout p + p { margin-top: 0.5rem; }
+
+/* FAQ: sentence-case questions in the body face, answers at a readable measure. */
+.faq-question {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: var(--text-strong);
+}
+.faq-answer { max-width: 70ch; }
+.footer-copyright {
+    margin-top: 2.5rem;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+}
 .prose-callout p:last-child { color: var(--text-strong); }
 /* Research projects on service pages. */
 .research-card { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -1251,7 +1337,7 @@ input::placeholder, textarea::placeholder {
 .research-links { flex-wrap: wrap; }
 @media (max-width: 700px) { .research-facts { grid-template-columns: 1fr; } }
 
-.prose-service { border-left-color: var(--primary); margin-top: 3rem; }
+.prose-service { --callout-accent: var(--primary); margin-top: 3rem; }
 .prose-service .tech-link { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1024px) {
@@ -1283,7 +1369,13 @@ input::placeholder, textarea::placeholder {
     gap: var(--spacing-12);
     align-items: start;
 }
-.service-row-side { padding: 1.75rem; }
+/* Deliverables sit beside the description as a divided column, not a card
+   inside the card. */
+.service-row-side {
+    border-left: 1px solid var(--ghost-border);
+    padding: 0.25rem 0 0.25rem var(--spacing-10);
+    align-self: stretch;
+}
 
 /* ---------- Products ---------- */
 .product-mark { display: flex; align-items: center; gap: 1rem; }
@@ -1365,14 +1457,18 @@ input::placeholder, textarea::placeholder {
     color: var(--on-surface-variant);
     white-space: nowrap;
 }
-.platform-status.is-live { background: rgba(34, 197, 94, 0.15); color: #16a34a; }
-.platform-status.is-soon { background: rgba(232, 176, 60, 0.18); color: #b7791f; }
+/* Status text is 11px, so each theme gets a shade that clears 4.5:1 on its tint. */
+.platform-status.is-live { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+.platform-status.is-soon { background: rgba(232, 176, 60, 0.18); color: #f0b952; }
+:root[data-theme="light"] .platform-status.is-live { color: #166534; }
+:root[data-theme="light"] .platform-status.is-soon { color: #854d0e; }
 .product-mark-badge { margin-top: 0.375rem; line-height: 1; }
 
 @media (max-width: 1024px) {
     .service-row,
     .product-feature,
     .product-hero { grid-template-columns: 1fr; gap: 2.5rem; }
+    .service-row-side { padding: 1.5rem 0 0; border-left: none; border-top: 1px solid var(--ghost-border); }
     .product-feature.is-reverse .product-feature-text { order: 0; }
     .product-hero-title { font-size: 2.75rem; }
 }
@@ -1388,7 +1484,6 @@ input::placeholder, textarea::placeholder {
     .product-feature-title { font-size: 1.75rem; }
     .product-hero-title { font-size: 2.125rem; }
     .product-name { font-size: 1.375rem; }
-    .service-row-side { padding: 1.25rem; }
     .product-actions > a { width: 100%; text-align: center; }
     .phone-frame { width: min(240px, 100%); }
 }

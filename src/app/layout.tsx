@@ -7,7 +7,7 @@ import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { materialSymbolsHref } from "@/lib/icons";
 import { pageCard } from "@/lib/metadata";
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();`;
 
 const inter = Inter({
   subsets: ["latin"],

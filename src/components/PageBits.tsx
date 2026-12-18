@@ -130,8 +130,8 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
     <div className="flex-col gap-4">
       {faqs.map((faq) => (
         <div key={faq.question} className="kinetic-card-low" style={{ padding: "1.5rem 2rem" }}>
-          <h3 className="label-md mb-2" style={{ color: "var(--text-strong)", fontSize: "1.25rem", textTransform: "none" }}>{faq.question}</h3>
-          <p className="body-md">{faq.answer}</p>
+          <h3 className="faq-question mb-2">{faq.question}</h3>
+          <p className="body-md faq-answer">{faq.answer}</p>
         </div>
       ))}
     </div>

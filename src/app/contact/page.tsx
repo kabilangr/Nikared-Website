@@ -37,7 +37,7 @@ export default function Contact() {
                 </address>
                 <div className="body-md">
                   <span className="label-sm block mb-2">{copy.emailLabel}</span>
-                  {SITE.email}
+                  <a href={`mailto:${SITE.email}`} className="tech-link">{SITE.email}</a>
                 </div>
                 <div className="body-md">
                   <span className="label-sm block mb-2">{copy.timezoneLabel}</span>

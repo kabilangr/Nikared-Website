@@ -24,7 +24,7 @@
   "hero": {
     "chip": "Chennai studio for industrial software, edge AI, XR, branding, and marketing",
     "title": { "text": "Industrial Intelligence,", "accent": "Forged in Code", "break": true },
-    "intro": "Nika Red is a Chennai engineering studio. We connect factory floors to the business, put AI on the machines that need it, and give technicians spatial tools for complex equipment. We create the brands, websites, and digital marketing that help customers find you. We also design, ship, and run our own products.",
+    "intro": "Nika Red is a Chennai engineering studio. We connect factory floors to the business, put AI on the machines that need it, and give technicians spatial tools for complex equipment. We also build the apps, brands, websites, and marketing that put products in front of customers, and we run four apps of our own on Google Play.",
     "primary": { "label": "Start a project", "href": "/contact" },
     "secondary": { "label": "Explore services", "href": "/services" },
     "logoAlt": "Nika Red Engineering Studio Logo"
@@ -52,12 +52,14 @@
         "link": { "label": "Edge AI and machine learning →", "href": "/services/edge-ai" }
       },
       {
+        "number": "03",
         "icon": "view_in_ar",
         "title": "Augmented workforce",
         "body": "AR work instructions, digital twins, and VR training that help technicians learn and service complex equipment safely.",
         "link": { "label": "XR and spatial computing →", "href": "/services/xr-spatial-computing" }
       },
       {
+        "number": "04",
         "icon": "rocket_launch",
         "title": "Product engineering",
         "body": "Mobile apps and SaaS platforms from idea to launch, built by the team that ships and runs Valam, Maligai, Viduthi, and Alavi.",
@@ -116,7 +118,7 @@
   "faqTitle": { "text": "Common", "accent": "questions" },
   "contact": {
     "title": { "text": "Let's", "accent": "talk" },
-    "body": "Tell us what you're building. A Nika Red engineer will get back to you.",
+    "body": "Tell us what you're building. A Nika Red engineer, not a salesperson, will reply within 24 to 48 hours.",
     "locationLabel": "Location",
     "emailLabel": "Email",
     "meta": [
