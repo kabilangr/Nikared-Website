@@ -1023,5 +1023,359 @@
         "text": "Ari is not a product, and it is not for sale. It is how we test our edge AI work: build it, run it, and learn where small models and small devices are enough."
       }
     ]
+  },
+  {
+    "slug": "building-a-fast-search-friendly-company-website",
+    "metaTitle": "Building a Fast, Search-Friendly Company Website",
+    "title": "How We Built a Fast, Search-Friendly Company Website",
+    "description": "The decisions behind the Nika Red website: static pages, copy kept out of components, a trimmed icon font, structured data, and share cards for every page.",
+    "date": "2026-12-18",
+    "category": "Websites",
+    "service": "website-development",
+    "tags": [
+      "website development",
+      "technical SEO",
+      "Next.js",
+      "web performance",
+      "structured data"
+    ],
+    "coverAlt": "Illustration of content files flowing through a build step into static HTML pages, with a page weight gauge reading 30 KB for the icon font and a search result card beside it.",
+    "body": [
+      {
+        "type": "p",
+        "text": "A company website has two audiences that matter more than they used to. The first is a person on a phone, often on mobile data, deciding in a few seconds whether you are worth a closer look. The second is software: search engines, link previews in chat apps, and AI assistants that read your pages and summarize them for someone else. A site that serves both well is fast, says clearly what the business does, and describes itself in ways machines can read."
+      },
+      {
+        "type": "p",
+        "text": "This is how we built the site you are reading, and why. None of it depends on our particular framework. The same choices apply to most company and product sites."
+      },
+      {
+        "type": "h2",
+        "text": "Static pages first"
+      },
+      {
+        "type": "p",
+        "text": "Every page on this site is generated as plain HTML when the site is built, then served from GitHub Pages. There is no application server to patch or scale, pages arrive quickly from a CDN, and crawlers receive the full text of every page without running any JavaScript. We use Next.js with static export, but the principle is what counts: if a page is the same for every visitor, build it once instead of on every request."
+      },
+      {
+        "type": "p",
+        "text": "The trade-off is that anything interactive needs a service behind it. The contact form, for example, writes to Firebase. That is a reasonable price for a site that is mostly content, and it keeps the moving parts small."
+      },
+      {
+        "type": "callout",
+        "title": "Static does not mean frozen",
+        "text": "A push to the main branch triggers a GitHub Actions workflow that rebuilds and redeploys the site. Updating copy is a commit, and the change is live in a few minutes."
+      },
+      {
+        "type": "h2",
+        "text": "Keep the copy out of the components"
+      },
+      {
+        "type": "p",
+        "text": "All of the site's text lives in JSON content files: page copy, service and industry pages, products, and blog posts. The components only handle layout. That separation pays off in two ways. Copy can be edited without touching layout code, and every page's title, description, and keywords sit next to the text they describe, where they are easy to review together."
+      },
+      {
+        "type": "p",
+        "text": "It also means one source feeds many outputs. When we add a service, the same entry produces its page, its card on the services hub, its link in the footer, its entry in the sitemap, its structured data, and its line in llms.txt. Nothing has to be remembered and updated by hand, so nothing falls out of step."
+      },
+      {
+        "type": "h2",
+        "text": "Watch what every page loads"
+      },
+      {
+        "type": "p",
+        "text": "Most slow sites are not slow because of their own code. They are slow because of what they pull in. A few changes made a large difference here:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The site uses Material Symbols for icons. The full icon font is over a megabyte. At build time we collect the icon names used in the content files and request only those, which brings the download to about 30 KB.",
+          "Firebase is needed only by the contact form, so it is imported the first time someone interacts with the form instead of on every page load.",
+          "Product logos lower on the home page load lazily, so the browser spends its first moments on what is actually on screen.",
+          "Web fonts are downloaded at build time and served from the site itself, which avoids an extra connection to a font provider before text can render."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Give every page one clear job"
+      },
+      {
+        "type": "p",
+        "text": "Each page has a title written for search, of about 50 characters before the brand name, and a description of roughly 140 to 160 characters that says what the page offers. Each has a single H1 that matches what the page is about. These are small details, but they decide what appears in a search result, and a vague title loses the click even when the page ranks."
+      },
+      {
+        "type": "h2",
+        "text": "Describe the business in structured data"
+      },
+      {
+        "type": "p",
+        "text": "Schema.org JSON-LD tells search engines what a page represents rather than leaving them to infer it. This site describes the organization and its address, the website, the professional services offered with each service listed, individual service pages, frequently asked questions, breadcrumbs, and articles on the blog. Every block is generated from the same content files as the visible page, so the structured data never contradicts what visitors read."
+      },
+      {
+        "type": "h2",
+        "text": "Plan for the link preview"
+      },
+      {
+        "type": "p",
+        "text": "Many people first see a page as a preview card in WhatsApp, Slack, or LinkedIn. A script generates a 1200 by 630 share image for every page from its title and description, and the page metadata picks it up automatically. A clear card with a readable title is more likely to be opened than a generic logo, and it costs nothing once the script exists."
+      },
+      {
+        "type": "h2",
+        "text": "Make it easy for AI assistants"
+      },
+      {
+        "type": "p",
+        "text": "AI assistants increasingly answer questions about companies by reading their sites. Server-rendered HTML with clear headings already helps. We also publish an llms.txt file: a plain list of the site's pages, each with a one-line description. It is optional and Google Search ignores it, but it is cheap to generate from the same content files and gives other tools a clean map of the site."
+      },
+      {
+        "type": "h2",
+        "text": "A checklist for your own site"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Serve pages that are the same for everyone as static HTML.",
+          "Keep copy and page metadata in content files, separate from layout.",
+          "Generate the sitemap, structured data, and navigation from that same content.",
+          "Audit every third-party script and font, and load each one only where it is needed.",
+          "Write a specific title and description for every page, with one H1.",
+          "Give every page a share image, and test how its link preview looks.",
+          "Rebuild and deploy automatically, so updating the site is as easy as editing a file."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "designing-an-app-icon-that-works-at-48-pixels",
+    "title": "Designing an App Icon That Works at 48 Pixels",
+    "description": "People meet most apps as a 48-pixel icon in a crowded grid. How to design one that stays recognizable on home screens, in store results, and in notifications.",
+    "date": "2026-12-18",
+    "category": "Digital Branding",
+    "service": "digital-branding",
+    "tags": [
+      "app icon design",
+      "branding",
+      "Android",
+      "iOS",
+      "Google Play"
+    ],
+    "coverAlt": "Illustration of the same app icon shown at 512, 96, and 48 pixels, with a circular safe zone guide and a white notification silhouette beside it.",
+    "body": [
+      {
+        "type": "p",
+        "text": "For an app, the icon is the brand most people actually see. It sits in a grid of twenty others on a home screen, in a column of search results in the Play Store, in the share sheet, and in the settings list where someone decides which apps to keep. In most of those places it is around 48 pixels wide, and often smaller. A logo that looks confident on a presentation slide can become an unreadable smudge at that size."
+      },
+      {
+        "type": "p",
+        "text": "These are the checks we use when designing an icon, for our own apps and for clients. The same constraints apply to every app on Google Play and the App Store."
+      },
+      {
+        "type": "h2",
+        "text": "Judge it at the smallest size"
+      },
+      {
+        "type": "p",
+        "text": "Draw the icon large, at 512 or 1024 pixels, but make every decision while looking at it at 48 and 24. Detail that disappears at small sizes is not detail; it is noise. Fine lines, small text, and subtle gradients all collapse. A useful test is to place the icon on a real home screen screenshot, step back from the monitor, and ask whether you can still find it and tell what it is."
+      },
+      {
+        "type": "h2",
+        "text": "One idea, not the whole logo"
+      },
+      {
+        "type": "p",
+        "text": "Company logos are often a wordmark plus a symbol, sometimes with a tagline. An icon has room for one of those, and almost never the wordmark. Pick a single shape that carries the brand: the symbol on its own, a strong initial, or a simple object that says what the app does. If you use letters, one or two at most, set heavy enough to survive being shrunk."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Remove anything that only works at large sizes: taglines, outlines thinner than a few pixels, small secondary shapes.",
+          "Prefer solid shapes and strong contrast between foreground and background.",
+          "Use color to be recognized, not to describe. A distinctive background color is often what people remember."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Let the platform shape it"
+      },
+      {
+        "type": "p",
+        "text": "Neither store shows your icon exactly as you upload it, and designing for the final shape avoids surprises."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Google Play asks for a 512 by 512 PNG, filled edge to edge, and applies its own rounded corners. Do not add your own corner radius or drop shadow.",
+          "Android adaptive icons separate a foreground layer from a background layer. Launchers crop them into circles, squircles, or rounded squares, so keep the important part of the foreground inside the central safe zone.",
+          "Recent Android versions can show themed icons, which use a monochrome version of your mark tinted to match the wallpaper. Supply that layer, or your icon will look out of place for people who turn the feature on.",
+          "The Android status bar shows notification icons as a flat white silhouette. A full-color icon becomes a white square, so design a simple single-color version.",
+          "The App Store asks for a 1024 by 1024 image with no transparency, and iOS applies its own corner mask."
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "Build the variants together",
+        "text": "Treat the store icon, the adaptive layers, the monochrome themed layer, and the notification silhouette as one design. If you draw the silhouette last, you often find the main icon depends on detail that cannot be simplified."
+      },
+      {
+        "type": "h2",
+        "text": "Test it in context"
+      },
+      {
+        "type": "p",
+        "text": "An icon is never seen alone, so do not approve it alone. Before deciding, look at it:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "On light and dark wallpapers, and in both light and dark system themes.",
+          "In a screenshot of store search results, next to the apps people will compare it with.",
+          "As a themed icon and as a notification, on a real device.",
+          "At 24 pixels, in the share sheet and the settings app list."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Looking at competitors is especially revealing. If every app in your category uses a blue background and a white glyph, a different color may do more for recognition than any refinement of the shape."
+      },
+      {
+        "type": "h2",
+        "text": "Make it the start of a system"
+      },
+      {
+        "type": "p",
+        "text": "The icon's color and shape usually become the core of everything else: store screenshots, the feature graphic, the website's share cards, and the colors inside the app itself. Write those decisions down as design tokens, the exact colors, corner radii, and type choices, so the app, the store listing, and the website all draw from the same source. That consistency is what makes a small brand look established."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Decide at 48 and 24 pixels, not at full size.",
+          "Use one idea: a symbol, an initial, or a simple object.",
+          "Upload a full-bleed square and let each platform apply its own mask.",
+          "Keep the essential shape inside the adaptive icon safe zone.",
+          "Provide a monochrome layer for themed icons and a silhouette for notifications.",
+          "Review it in real contexts, next to competitors, before approving."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "google-play-store-listing-what-to-fix-first",
+    "metaTitle": "Play Store Listing Optimization: What to Fix First",
+    "title": "Google Play Store Listing Optimization: What to Fix First",
+    "description": "Your Play Store listing is your app's landing page. Where to start: conversion data, title and descriptions, screenshots, experiments, localization, and reviews.",
+    "date": "2026-12-18",
+    "category": "Digital Marketing",
+    "service": "digital-marketing",
+    "tags": [
+      "app store optimization",
+      "Google Play",
+      "ASO",
+      "app marketing",
+      "localization"
+    ],
+    "coverAlt": "Illustration of a phone showing a store listing with an icon, title, and screenshots, next to a funnel from listing visitors to installs and two screenshot variants in an A/B test.",
+    "body": [
+      {
+        "type": "p",
+        "text": "For an Android app, the Google Play listing does the job a landing page does for a website. Whether someone found the app through search, an ad, or a friend's link, they usually decide on the listing, often from the icon, the title, and the first two or three screenshots. Improving it raises the return on every other marketing effort, because more of the people you already reach go on to install."
+      },
+      {
+        "type": "p",
+        "text": "This is the order in which we work through a listing, starting with the changes that tend to matter most."
+      },
+      {
+        "type": "h2",
+        "text": "Measure before you change anything"
+      },
+      {
+        "type": "p",
+        "text": "Play Console reports how many people viewed your store listing and how many of them installed, broken down by country and by how they arrived, such as search, browsing, or an external link. Note those numbers before changing anything. Without a baseline, you cannot tell whether a new set of screenshots helped, and you will end up judging changes by taste."
+      },
+      {
+        "type": "p",
+        "text": "If you run ads or share links, add campaign parameters to the Play Store URLs so installs from each channel can be told apart."
+      },
+      {
+        "type": "h2",
+        "text": "Title and short description"
+      },
+      {
+        "type": "p",
+        "text": "The app title allows 30 characters and the short description 80. Both are read by people and by Play search, so use them to say plainly what the app does, in the words people actually search with. A common pattern is the brand name followed by a short phrase describing the job, such as a name plus \"budget and expense tracker\"."
+      },
+      {
+        "type": "callout",
+        "title": "Stay within Google Play's metadata policy",
+        "text": "Google Play does not allow terms that suggest store performance or promotions, such as \"best\", \"#1\", \"top\", or \"free\", in the app title, icon, or developer name, and it restricts emoji, repeated special characters, and all-caps text used for emphasis. Listings that break these rules can be rejected, so write for clarity, not for attention."
+      },
+      {
+        "type": "h2",
+        "text": "Full description"
+      },
+      {
+        "type": "p",
+        "text": "The full description can run to 4,000 characters and is indexed for search. Open with what the app does and who it is for, then describe the main features in short, scannable paragraphs. Mention the phrases people search for naturally, where they fit. Repeating keywords unnaturally is against Play's policy and reads badly to the people who do scroll down."
+      },
+      {
+        "type": "h2",
+        "text": "Screenshots and the feature graphic"
+      },
+      {
+        "type": "p",
+        "text": "Most visitors never expand the description. They look at the screenshots, and mostly at the first few. Treat each one as a single message: a real screen from the app with a short caption that states the benefit. Lead with the main job the app does, not the login screen or the settings."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Put the most important screenshot first, and make sure the first two make sense on their own.",
+          "Keep captions short and large enough to read on a phone.",
+          "Show the app as it really looks. Mockups that do not match the app lead to uninstalls and poor reviews.",
+          "Create a 1024 by 500 feature graphic. Play uses it in promotional placements and alongside a promo video if you add one."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Test one change at a time"
+      },
+      {
+        "type": "p",
+        "text": "Play Console's store listing experiments show different versions of the icon, screenshots, feature graphic, or descriptions to a share of visitors and report which one leads to more installs. Change one element per experiment, so you know what caused the result, and let it run until the console reports a clear winner. Small apps with modest traffic need longer experiments, so start with the elements most likely to make a big difference: the icon and the first screenshot."
+      },
+      {
+        "type": "h2",
+        "text": "Speak your users' language"
+      },
+      {
+        "type": "p",
+        "text": "Play lets you translate the listing and create custom store listings for specific countries. In a market like India, a listing in Tamil, Hindi, or another regional language can connect with people that an English-only listing misses, as long as the app itself supports that language. Custom store listings can also be tied to a dedicated URL, so an ad campaign can send people to a listing written for that audience."
+      },
+      {
+        "type": "h2",
+        "text": "Ratings and replies"
+      },
+      {
+        "type": "p",
+        "text": "Ratings sit right next to the install button and affect both conversion and visibility. Use Google's In-App Review API to ask for a rating at a natural moment, such as after someone completes a task successfully, never in the middle of one. Reply to reviews, especially critical ones. A clear, helpful reply is read by many future visitors, not just by the person who wrote the review."
+      },
+      {
+        "type": "h2",
+        "text": "Where to start"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Record listing visitors, installs, and conversion rate by country and source.",
+          "Rewrite the title and short description to state the app's job plainly, within policy.",
+          "Rebuild the first three screenshots around the app's main benefit.",
+          "Run experiments on the icon and first screenshot, one change at a time.",
+          "Translate the listing for the languages your users speak.",
+          "Ask for reviews at the right moment, and reply to them."
+        ]
+      }
+    ]
   }
 ]

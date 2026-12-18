@@ -391,6 +391,107 @@ ${text(880, 440, "STAYS ON THE DEVICE", { size: 13, anchor: "middle" })}`,
   );
 };
 
+covers["building-a-fast-search-friendly-company-website"] = () => {
+  // Content files -> build -> static pages, with a page-weight gauge and a search result.
+  const files = [0, 1, 2]
+    .map((i) => {
+      const x = 110, y = 170 + i * 104;
+      return `<path d="M${x} ${y}h70l22 22v56h-92z" stroke="${C.muted}" stroke-width="2.5" fill="${C.panel}"/>
+<path d="M${x + 70} ${y}v22h22" stroke="${C.muted}" stroke-width="2"/>
+${text(x + 46, y + 56, ".JSON", { size: 12, anchor: "middle", fill: C.strong })}`;
+    })
+    .join("");
+  const pages = [0, 1, 2]
+    .map((i) => {
+      const x = 560 + i * 34, y = 180 + i * 34;
+      return `<rect x="${x}" y="${y}" width="190" height="230" rx="12" stroke="${i === 2 ? C.strong : C.line}" stroke-width="2.5" fill="${C.panel}"/>`;
+    })
+    .join("");
+  return frame(
+    { label: "WEBSITES", glowR: [980, 160], glowB: [240, 520] },
+    `${files}
+<path d="M215 324H330" stroke="${C.line}" stroke-width="2" stroke-dasharray="4 7"/>
+<rect x="340" y="272" width="110" height="104" rx="16" stroke="${C.red}" stroke-width="2.5" fill="${C.red}" fill-opacity="0.1"/>
+${text(395, 330, "BUILD", { size: 14, anchor: "middle", fill: C.red, weight: 700 })}
+<path d="M450 324H545" stroke="${C.strong}" stroke-width="2.5"/>
+<path d="M532 314l14 10-14 10" stroke="${C.strong}" stroke-width="2.5"/>
+${pages}
+${text(718, 290, "HTML", { size: 15, anchor: "middle", fill: C.strong, weight: 700 })}
+<rect x="650" y="316" width="130" height="8" rx="4" fill="${C.muted}" fill-opacity="0.5"/>
+<rect x="650" y="340" width="100" height="8" rx="4" fill="${C.muted}" fill-opacity="0.5"/>
+<rect x="650" y="364" width="116" height="8" rx="4" fill="${C.muted}" fill-opacity="0.5"/>
+<rect x="880" y="190" width="230" height="120" rx="14" stroke="${C.blue}" stroke-width="2.5" fill="${C.blue}" fill-opacity="0.06"/>
+<rect x="902" y="216" width="150" height="10" rx="5" fill="${C.blue}"/>
+<rect x="902" y="244" width="186" height="7" rx="3.5" fill="${C.muted}" fill-opacity="0.5"/>
+<rect x="902" y="264" width="160" height="7" rx="3.5" fill="${C.muted}" fill-opacity="0.5"/>
+${text(995, 340, "SEARCH RESULT", { size: 12, anchor: "middle" })}
+<path d="M900 480A95 95 0 0 1 1090 480" stroke="${C.line}" stroke-width="10"/>
+<path d="M900 480A95 95 0 0 1 920 421" stroke="${C.red}" stroke-width="10"/>
+${text(995, 470, "30 KB", { size: 22, anchor: "middle", fill: C.strong, weight: 700, spacing: 1 })}
+${text(995, 510, "ICON FONT", { size: 12, anchor: "middle" })}`,
+  );
+};
+
+covers["designing-an-app-icon-that-works-at-48-pixels"] = () => {
+  // The same mark at three sizes, a safe-zone guide, and a notification silhouette.
+  const mark = (x, y, s, fill = C.red) =>
+    `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * 0.22}" fill="${fill}" fill-opacity="0.16" stroke="${fill}" stroke-width="2.5"/>
+<path d="M${x + s * 0.3} ${y + s * 0.7}V${y + s * 0.3}L${x + s * 0.7} ${y + s * 0.7}V${y + s * 0.3}" stroke="${C.strong}" stroke-width="${Math.max(3, s * 0.08)}"/>`;
+  return frame(
+    { label: "DIGITAL BRANDING", glowR: [330, 330], glowB: [1000, 520] },
+    `${mark(130, 170, 280)}
+<circle cx="270" cy="310" r="105" stroke="${C.blue}" stroke-width="2" stroke-dasharray="6 8"/>
+${text(270, 500, "512 PX", { size: 13, anchor: "middle" })}
+${text(270, 524, "SAFE ZONE", { size: 12, anchor: "middle", fill: C.blue })}
+${mark(500, 262, 96)}
+${text(548, 400, "96", { size: 13, anchor: "middle" })}
+${mark(660, 286, 48)}
+${text(684, 400, "48", { size: 13, anchor: "middle", fill: C.strong })}
+${mark(760, 298, 24)}
+${text(772, 400, "24", { size: 13, anchor: "middle" })}
+<path d="M480 450H800" stroke="${C.line}" stroke-width="2"/>
+<rect x="880" y="250" width="230" height="132" rx="18" stroke="${C.line}" stroke-width="2.5" fill="${C.panel}"/>
+<path d="M914 342V290L946 342V290" stroke="#ffffff" stroke-width="5"/>
+<rect x="972" y="292" width="110" height="9" rx="4.5" fill="${C.muted}" fill-opacity="0.6"/>
+<rect x="972" y="318" width="80" height="9" rx="4.5" fill="${C.muted}" fill-opacity="0.4"/>
+${text(995, 420, "NOTIFICATION", { size: 12, anchor: "middle" })}`,
+  );
+};
+
+covers["google-play-store-listing-what-to-fix-first"] = () => {
+  // A phone listing, a visitors-to-installs funnel, and an A/B screenshot test.
+  const shots = [0, 1, 2]
+    .map((i) => `<rect x="${172 + i * 66}" y="330" width="56" height="110" rx="8" stroke="${i === 0 ? C.red : C.line}" stroke-width="2" fill="${i === 0 ? C.red : C.muted}" fill-opacity="${i === 0 ? 0.14 : 0.06}"/>`)
+    .join("");
+  const bars = [
+    [520, 300, C.muted, "VISITORS"],
+    [560, 220, C.blue, "INSTALLS"],
+  ]
+    .map(([y, w, c, l], i) => `<rect x="${520 + (300 - w) / 2}" y="${200 + i * 90}" width="${w}" height="54" rx="10" fill="${c}" fill-opacity="0.15" stroke="${c}" stroke-width="2.5"/>
+${text(670, 233 + i * 90, l, { size: 13, anchor: "middle", fill: C.strong, weight: 700 })}`)
+    .join("");
+  return frame(
+    { label: "DIGITAL MARKETING", glowR: [980, 420], glowB: [260, 180] },
+    `<rect x="140" y="130" width="300" height="400" rx="34" stroke="${C.strong}" stroke-width="2.5" fill="${C.panel}" fill-opacity="0.8"/>
+<rect x="172" y="176" width="72" height="72" rx="16" fill="${C.red}" fill-opacity="0.2" stroke="${C.red}" stroke-width="2.5"/>
+<rect x="262" y="186" width="140" height="11" rx="5.5" fill="${C.strong}"/>
+<rect x="262" y="210" width="100" height="8" rx="4" fill="${C.muted}" fill-opacity="0.6"/>
+<rect x="172" y="272" width="236" height="34" rx="17" fill="${C.blue}" fill-opacity="0.9"/>
+${text(290, 294, "INSTALL", { size: 13, anchor: "middle", fill: "#ffffff", weight: 700 })}
+${shots}
+${text(290, 480, "STORE LISTING", { size: 12, anchor: "middle" })}
+${bars}
+<path d="M670 260V280M670 350V370" stroke="${C.line}" stroke-width="2"/>
+${text(670, 400, "CONVERSION", { size: 12, anchor: "middle" })}
+<rect x="900" y="200" width="80" height="150" rx="10" stroke="${C.line}" stroke-width="2.5" fill="${C.muted}" fill-opacity="0.06"/>
+<rect x="1010" y="200" width="80" height="150" rx="10" stroke="${C.red}" stroke-width="2.5" fill="${C.red}" fill-opacity="0.14"/>
+${text(940, 384, "A", { size: 18, anchor: "middle", fill: C.muted, weight: 700 })}
+${text(1050, 384, "B", { size: 18, anchor: "middle", fill: C.red, weight: 700 })}
+<path d="M1036 420l10 10 18-20" stroke="${C.red}" stroke-width="3"/>
+${text(995, 470, "EXPERIMENT", { size: 12, anchor: "middle" })}`,
+  );
+};
+
 const outDir = path.join(process.cwd(), "public", "blog", "covers");
 await mkdir(outDir, { recursive: true });
 for (const [slug, make] of Object.entries(covers)) {

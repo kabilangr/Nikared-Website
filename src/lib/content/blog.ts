@@ -24,7 +24,7 @@ export type Post = {
   /** ISO date (YYYY-MM-DD). */
   date: string;
   updated?: string;
-  category: "Industrial Software" | "Edge AI" | "XR & Spatial" | "Product Engineering";
+  category: "Industrial Software" | "Edge AI" | "XR & Spatial" | "Product Engineering" | "Digital Branding" | "Websites" | "Digital Marketing";
   /** Derived from word count at ~220 wpm. */
   readingMinutes: number;
   /** Service slug this post relates to, for cross-linking. */

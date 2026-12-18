@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.07"/></pattern>
+  <radialGradient id="gr"><stop offset="0" stop-color="#ff4433" stop-opacity="0.28"/><stop offset="1" stop-color="#ff4433" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gb"><stop offset="0" stop-color="#4c8dff" stop-opacity="0.22"/><stop offset="1" stop-color="#4c8dff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="#131417"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="980" cy="160" r="420" fill="url(#gr)"/>
+<circle cx="240" cy="520" r="420" fill="url(#gb)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 170h70l22 22v56h-92z" stroke="#a4a9b1" stroke-width="2.5" fill="#1b1c20"/>
+<path d="M180 170v22h22" stroke="#a4a9b1" stroke-width="2"/>
+<text x="156" y="226" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="500" letter-spacing="2" fill="#f5f6f7" text-anchor="middle">.JSON</text><path d="M110 274h70l22 22v56h-92z" stroke="#a4a9b1" stroke-width="2.5" fill="#1b1c20"/>
+<path d="M180 274v22h22" stroke="#a4a9b1" stroke-width="2"/>
+<text x="156" y="330" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="500" letter-spacing="2" fill="#f5f6f7" text-anchor="middle">.JSON</text><path d="M110 378h70l22 22v56h-92z" stroke="#a4a9b1" stroke-width="2.5" fill="#1b1c20"/>
+<path d="M180 378v22h22" stroke="#a4a9b1" stroke-width="2"/>
+<text x="156" y="434" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="500" letter-spacing="2" fill="#f5f6f7" text-anchor="middle">.JSON</text>
+<path d="M215 324H330" stroke="#3a3c42" stroke-width="2" stroke-dasharray="4 7"/>
+<rect x="340" y="272" width="110" height="104" rx="16" stroke="#ff4433" stroke-width="2.5" fill="#ff4433" fill-opacity="0.1"/>
+<text x="395" y="330" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#ff4433" text-anchor="middle">BUILD</text>
+<path d="M450 324H545" stroke="#f5f6f7" stroke-width="2.5"/>
+<path d="M532 314l14 10-14 10" stroke="#f5f6f7" stroke-width="2.5"/>
+<rect x="560" y="180" width="190" height="230" rx="12" stroke="#3a3c42" stroke-width="2.5" fill="#1b1c20"/><rect x="594" y="214" width="190" height="230" rx="12" stroke="#3a3c42" stroke-width="2.5" fill="#1b1c20"/><rect x="628" y="248" width="190" height="230" rx="12" stroke="#f5f6f7" stroke-width="2.5" fill="#1b1c20"/>
+<text x="718" y="290" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#f5f6f7" text-anchor="middle">HTML</text>
+<rect x="650" y="316" width="130" height="8" rx="4" fill="#a4a9b1" fill-opacity="0.5"/>
+<rect x="650" y="340" width="100" height="8" rx="4" fill="#a4a9b1" fill-opacity="0.5"/>
+<rect x="650" y="364" width="116" height="8" rx="4" fill="#a4a9b1" fill-opacity="0.5"/>
+<rect x="880" y="190" width="230" height="120" rx="14" stroke="#4c8dff" stroke-width="2.5" fill="#4c8dff" fill-opacity="0.06"/>
+<rect x="902" y="216" width="150" height="10" rx="5" fill="#4c8dff"/>
+<rect x="902" y="244" width="186" height="7" rx="3.5" fill="#a4a9b1" fill-opacity="0.5"/>
+<rect x="902" y="264" width="160" height="7" rx="3.5" fill="#a4a9b1" fill-opacity="0.5"/>
+<text x="995" y="340" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="500" letter-spacing="2" fill="#a4a9b1" text-anchor="middle">SEARCH RESULT</text>
+<path d="M900 480A95 95 0 0 1 1090 480" stroke="#3a3c42" stroke-width="10"/>
+<path d="M900 480A95 95 0 0 1 920 421" stroke="#ff4433" stroke-width="10"/>
+<text x="995" y="470" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" letter-spacing="1" fill="#f5f6f7" text-anchor="middle">30 KB</text>
+<text x="995" y="510" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="500" letter-spacing="2" fill="#a4a9b1" text-anchor="middle">ICON FONT</text>
+</g>
+<rect x="60" y="58" width="36" height="3" rx="1.5" fill="#ff4433"/>
+<text x="110" y="65" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" letter-spacing="3" fill="#ff4433" text-anchor="start">WEBSITES</text>
+<text x="1140" y="590" font-family="Menlo, 'SF Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="500" letter-spacing="3" fill="#6b7078" text-anchor="end">NIKARED.COM</text>
+</svg>
