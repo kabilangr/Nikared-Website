@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T14:09:25Z",
+  "title": "Design System: Nika Red",
+  "extensions": {
+    "colorMeta": {
+      "flame-red": {
+        "role": "primary",
+        "displayName": "Flame Red",
+        "canonical": "#ff4433",
+        "tonalRamp": [
+          "#3d0d08",
+          "#6e140c",
+          "#a51d10",
+          "#d62b1e",
+          "#ff4433",
+          "#ff7466",
+          "#ffa79d",
+          "#ffdcd7"
+        ]
+      },
+      "ember-fill": {
+        "role": "primary",
+        "displayName": "Ember Fill",
+        "canonical": "#d62b1e",
+        "tonalRamp": [
+          "#3a0b07",
+          "#62130c",
+          "#8f1c12",
+          "#b8261a",
+          "#d62b1e",
+          "#e8584c",
+          "#f29a92",
+          "#fbdcd9"
+        ]
+      },
+      "signal-blue": {
+        "role": "secondary",
+        "displayName": "Signal Blue",
+        "canonical": "#4c8dff",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#11306e",
+          "#1d4ed8",
+          "#2f6bf0",
+          "#4c8dff",
+          "#7eaeff",
+          "#b3cfff",
+          "#e3edff"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#131417",
+        "tonalRamp": [
+          "#131417",
+          "#1b1c20",
+          "#222327",
+          "#2b2c31",
+          "#565b63",
+          "#a4a9b1",
+          "#ecedf0",
+          "#f5f6f7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1s and the largest section headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s and large card titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and FAQ questions, sentence case."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, navigation, card kickers."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Chips, footer headings, metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-glow",
+        "value": "0 0 48px rgba(255, 68, 51, 0.16)",
+        "purpose": "One resting feature card per section."
+      },
+      {
+        "name": "hover-lift",
+        "value": "0 0 56px rgba(255, 68, 51, 0.14)",
+        "purpose": "Hoverable cards on hover, with translateY(-2px)."
+      },
+      {
+        "name": "button-ring",
+        "value": "0 0 0 4px rgba(255, 68, 51, 0.14)",
+        "purpose": "Primary button hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "mark-strike",
+        "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Logo arrival, once per load."
+      },
+      {
+        "name": "reveal",
+        "value": "0.65s ease",
+        "purpose": "Sections rise 28px and fade in once on scroll."
+      },
+      {
+        "name": "ui-transition",
+        "value": "0.2s ease",
+        "purpose": "Hover color and border changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "nav",
+        "value": "900px"
+      },
+      {
+        "name": "md",
+        "value": "700px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "xs",
+        "value": "400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action, such as Start a project or Send message.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Start a project</a>",
+      "css": ".ds-btn-primary{display:inline-block;background:#d62b1e;color:#fff;border-radius:999px;padding:1rem 2rem;font:600 0.8125rem/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,box-shadow .2s}.ds-btn-primary:hover{background:#b8261a;box-shadow:0 0 0 4px rgba(255,68,51,.14)}.ds-btn-primary:focus-visible{outline:2px solid #4c8dff;outline-offset:3px}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second choice beside a primary button.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Explore services</a>",
+      "css": ".ds-btn-secondary{display:inline-block;background:transparent;color:#f5f6f7;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:1rem 2rem;font:600 0.8125rem/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s}.ds-btn-secondary:hover{border-color:#4c8dff;color:#4c8dff}.ds-btn-secondary:focus-visible{outline:2px solid #4c8dff;outline-offset:3px}.ds-btn-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Short status or positioning line above a hero heading.",
+      "html": "<span class=\"ds-chip\">Chennai studio</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(76,141,255,.12);color:#4c8dff;border-radius:999px;padding:.375rem .875rem;font:600 .6875rem/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}.ds-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:#ff4433}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Raised tonal surface for services, products, and features.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Websites</h3><p class=\"ds-card-body\">Fast, search-friendly company and product sites.</p></article>",
+      "css": ".ds-card{background:#222327;border-radius:18px;padding:3rem;transition:box-shadow .25s,transform .25s}.ds-card:hover{box-shadow:0 0 56px rgba(255,68,51,.14);transform:translateY(-2px)}.ds-card:focus-within{outline:2px solid #4c8dff;outline-offset:3px}.ds-card-title{margin:0 0 .75rem;font:600 1.25rem/1.3 Inter,sans-serif;color:#f5f6f7}.ds-card-body{margin:0;font:400 1rem/1.6 Inter,sans-serif;color:#a4a9b1}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "",
+      "description": "Underline field used in the contact form.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email *</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field{display:block}.ds-field-label{display:block;margin-bottom:.5rem;font:600 .6875rem/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4c8dff}.ds-input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.12);color:#f5f6f7;padding:.5rem 0;font:400 1rem Inter,sans-serif;outline:none}.ds-input::placeholder{color:#6b7078}.ds-input:hover{border-bottom-color:rgba(255,255,255,.24)}.ds-input:focus{border-bottom-color:#ff4433;box-shadow:0 1px 0 #ff4433}.ds-input:focus-visible{outline:2px solid #4c8dff;outline-offset:4px}"
+    },
+    {
+      "name": "Accent Headline",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Fraunces headline with one filled Flame Red italic phrase.",
+      "html": "<h2 class=\"ds-headline\">Industrial Intelligence, <em>Forged in Code</em></h2>",
+      "css": ".ds-headline{margin:0;font:560 2.75rem/1.1 Fraunces,serif;color:#f5f6f7;text-wrap:balance}.ds-headline em{color:#ff4433;font-style:italic}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Struck Flame",
+    "overview": "The brand mark is a red and violet swirl that arrives once on load, like a match being struck (the `mark-signature` animation). Everything else on the site follows from that moment: a single warm flame against a calm night or paper surface. Red is the heat, used for action and emphasis. Blue is the signal, used for links and anything interactive. The rest is a strict neutral scale that lets real product screens, engineering numbers, and plain sentences do the persuading.\n\nThe system is warm editorial engineering. A soft, optical-size serif (Fraunces) carries headlines and gives the studio a voice. A precise sans (Inter) carries everything you read or press. Surfaces are separated by tone, not by lines, and lift gently with a red ambient glow when you hover them. Both light and dark themes are first-class; every color is a variable on `<html data-theme>`, and the dark theme is the default.\n\nMotion is reserved. The mark strikes once, sections rise into view once, and the home page carries one interactive particle field. Nothing loops for decoration elsewhere, and every motion has a reduced-motion fallback that shows the finished state.",
+    "keyCharacteristics": [
+      "One flame: red for action and emphasis, blue for interaction, neutrals for everything else.",
+      "Serif voice over sans precision: Fraunces headlines, Inter body and labels.",
+      "Tonal surfaces with soft red glow on hover; no hard drop shadows.",
+      "Rounded, never sharp: 10, 18, and 32px radii and full pills, echoing the curved mark.",
+      "Real proof over decoration: phone screenshots, numbers, and product names."
+    ],
+    "rules": [
+      {
+        "name": "The Two Accents Rule",
+        "body": "Red and blue are the only hues in the interface. Product accent colors live inside product marks and screenshots, and the green and amber availability pills are the one functional exception (live and coming soon).",
+        "section": "colors"
+      },
+      {
+        "name": "The Fill Is Not the Flame Rule",
+        "body": "White text never sits on #ff4433. Filled buttons use Ember Fill (#d62b1e) so labels clear 4.5:1; the bright red stays for text, icons, and glow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Ember Rule",
+        "body": "A headline may set one closing phrase in Flame Red italic (`TitleText` accent). It is emphasis, so it stays filled and legible, never outlined.",
+        "section": "typography"
+      },
+      {
+        "name": "The Labels Shout, Sentences Don't Rule",
+        "body": "Uppercase tracking belongs to short labels only. Questions, sentences, and anything over one line stay in sentence case with normal tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Air Rule",
+        "body": "Shadows are zero-offset, soft, red-tinted glows. No hard offset shadows and no grey drop shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Whole Outline Rule",
+        "body": "An accent outline goes all the way round. A colored bar down one side of a rounded box is never used; accent cards (`tech-accent`) and callouts carry a full 1px tinted border and a light wash instead.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use Ember Fill (#d62b1e) behind white button labels and keep #ff4433 for text, icons, and glow.",
+      "**Do** set one accent phrase per headline in Flame Red italic, filled.",
+      "**Do** separate surfaces by tone and lift on hover with a soft red glow.",
+      "**Do** round every container (10, 18, 32px) and use full pills for buttons and chips.",
+      "**Do** keep body copy at a readable measure (about 68 to 72ch) and labels short.",
+      "**Do** give every motion a reduced-motion state that shows the finished result.",
+      "**Do** show real product screens and real numbers as the visual proof."
+    ],
+    "donts": [
+      "**Don't** put white text on #ff4433.",
+      "**Don't** add a colored bar down one side of a rounded box; use a full outline or a tint.",
+      "**Don't** nest a card inside a card.",
+      "**Don't** set sentences or questions in uppercase tracked labels.",
+      "**Don't** hide or replace the system cursor.",
+      "**Don't** introduce hues beyond red and blue in interface chrome.",
+      "**Don't** use hard offset or grey drop shadows.",
+      "**Don't** outline headline text; accents stay filled."
+    ]
+  }
+}
