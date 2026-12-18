@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Engineering Blog",
-    "seoTitle": "Engineering Blog: Industrial Software and Edge AI",
-    "description": "Practical articles on SCADA modernization, edge AI, predictive maintenance, digital twins, AR, on-device AI, and payments from the engineers at Nika Red.",
+    "seoTitle": "Blog: Industrial Software, AI, Websites, and Marketing",
+    "description": "Practical articles on SCADA, edge AI, digital twins, AR, on-device AI, payments, websites, app icons, and Play Store marketing from the team at Nika Red.",
     "path": "/blog"
   },
   "crumb": "Blog",
@@ -10,7 +10,7 @@
   "hero": {
     "eyebrow": "Field notes",
     "title": { "text": "Engineering", "accent": "blog" },
-    "intro": "What we have learned building software for factories, warehouses, and infrastructure, and from shipping our own apps. Practical guidance on industrial integration, edge AI, spatial computing, and product engineering, written by the people who do the work."
+    "intro": "What we have learned building software for factories, warehouses, and infrastructure, and from shipping our own apps. Practical guidance on industrial integration, edge AI, spatial computing, product engineering, websites, branding, and marketing, written by the people who do the work."
   },
   "cta": {
     "title": { "text": "Facing one of these", "accent": "problems", "after": "?" },
