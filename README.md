@@ -53,7 +53,7 @@ All text and data live in `src/content/` as JSON. Pages and components hold layo
 | `pages/<page>.json` | One file per page: its metadata, headings, and copy (`home`, `about`, `services`, `service-detail`, `industries`, `industry-detail`, `products`, `product-detail`, `product-privacy`, `blog`, `blog-post`, `contact`, `privacy`, `terms`) |
 | `products.json` | Every product: copy, features, platforms, store links, privacy policy URL, and its card on the about page |
 | `services.json`, `industries.json` | Service and industry pages. Dynamic `[slug]` routes and the sitemap pick up new entries automatically. A service's optional `research` block lists research projects on its page (Ari is on Edge AI) |
-| `blog.json` | Blog posts as typed blocks. Each post needs a cover at `public/blog/covers/<slug>.svg` and `.png`: add a cover function for the slug in `scripts/blog-covers.mjs`, then run the script. Add `metaTitle` when the headline is longer than about 49 characters, so search results don't cut it off |
+| `blog.json` | Blog posts as typed blocks. Each post needs a cover at `public/blog/covers/<slug>.svg` and `.png`: add a cover function for the slug in `scripts/blog-covers.mjs` using the style for its category (poster, isometric, phone, browser, flat, or collage), then run the script. Cover text is drawn as outlines from the font files in `scripts/fonts`, so only use figures that appear in the post. Add `metaTitle` when the headline is longer than about 49 characters, so search results don't cut it off |
 | `privacy-policies.json` | Privacy policies hosted here for products without their own site, served at `/products/<slug>/privacy` |
 
 Conventions used across the JSON:
