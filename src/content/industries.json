@@ -52,13 +52,21 @@
         "title": "Shop-floor and supervisor apps",
         "body": "Mobile and web apps for downtime logging, quality checklists, and shift handover that keep working offline and sync when the network returns.",
         "service": "product-engineering"
+      },
+      {
+        "title": "Websites for buyers and distributors",
+        "body": "Product catalogs, spec sheets, and inquiry forms that export buyers and distributors can find in search, with pages your team can update without a developer.",
+        "service": "website-development"
       }
     ],
     "services": [
       "industrial-software",
       "edge-ai",
       "xr-spatial-computing",
-      "product-engineering"
+      "product-engineering",
+      "digital-branding",
+      "website-development",
+      "digital-marketing"
     ],
     "systems": [
       "OPC UA",
@@ -173,13 +181,21 @@
         "title": "Floor and driver apps",
         "body": "Offline-capable apps for receiving, cycle counts, proof of delivery, and exception reporting, connected to the systems you already run.",
         "service": "product-engineering"
+      },
+      {
+        "title": "Lead generation for logistics services",
+        "body": "Search and LinkedIn campaigns that reach shippers looking for warehousing, freight, or last-mile capacity, with tracking that ties each inquiry to the channel it came from.",
+        "service": "digital-marketing"
       }
     ],
     "services": [
       "industrial-software",
       "edge-ai",
       "xr-spatial-computing",
-      "product-engineering"
+      "product-engineering",
+      "digital-branding",
+      "website-development",
+      "digital-marketing"
     ],
     "systems": [
       "WMS and TMS APIs",
@@ -294,13 +310,21 @@
         "title": "Field crew apps",
         "body": "Inspection, permit, and work order apps that work offline at remote sites and sync with photos and readings when back in coverage.",
         "service": "product-engineering"
+      },
+      {
+        "title": "One identity across bids and sites",
+        "body": "A consistent brand across proposals, project portfolios, site signage, and the website, so the company presents as one organization to clients, regulators, and investors.",
+        "service": "digital-branding"
       }
     ],
     "services": [
       "industrial-software",
       "edge-ai",
       "xr-spatial-computing",
-      "product-engineering"
+      "product-engineering",
+      "digital-branding",
+      "website-development",
+      "digital-marketing"
     ],
     "systems": [
       "Modbus TCP and RTU",
@@ -415,13 +439,21 @@
         "title": "Customer and dealer apps",
         "body": "Branded mobile apps for fleet status, service requests, and parts ordering, built and maintained as a product rather than a one-off project.",
         "service": "product-engineering"
+      },
+      {
+        "title": "Product launches and dealer marketing",
+        "body": "Launch pages, search campaigns, and co-branded templates for dealers, so a new machine carries the same message in every region it is sold.",
+        "service": "digital-marketing"
       }
     ],
     "services": [
       "edge-ai",
       "industrial-software",
       "product-engineering",
-      "xr-spatial-computing"
+      "xr-spatial-computing",
+      "digital-branding",
+      "website-development",
+      "digital-marketing"
     ],
     "systems": [
       "Machine controllers and CAN bus gateways",
